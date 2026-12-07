@@ -6,7 +6,7 @@
   <title>IEEE EMBS CUSB | Home Page Design Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
        IEEE EMBS Official Brand Tokens (mirrored from EMBS-PLATFORM globals.css)
@@ -121,24 +121,30 @@
     }
 
     /* =====================================================================
-       Top Navigation
+       Top Navigation — Floating Frosted Bar Over Full-Bleed Diagonal Hero
        ===================================================================== */
     .site-header {
-      position: sticky;
-      top: 0;
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
       z-index: 60;
-      height: 74px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      padding: 0 22px;
+      pointer-events: none;
     }
 
     .nav-inner {
-      max-width: 1320px;
-      height: 100%;
+      pointer-events: auto;
+      max-width: 1360px;
+      height: 64px;
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 16px 0 24px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(15, 28, 46, 0.08);
+      box-shadow: 0 8px 28px rgba(15, 28, 46, 0.06);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -208,162 +214,117 @@
     }
 
     /* =====================================================================
-       SECTION 1: HERO — Sculptural DNA Helix + Ephemeral Appearing Photos
+       SECTION 1: HERO — Full-Bleed Diagonal DNA Helix + Counter-Balanced Editorial Copy
        ===================================================================== */
     .hero {
       position: relative;
-      min-height: calc(100svh - 74px);
-      background: #ffffff url('assets/hero-dna-bg.webp?v=3') center / cover no-repeat;
+      min-height: 100svh;
+      background: #ffffff url('assets/hero-dna-bg.webp?v=4') center / cover no-repeat;
       border-bottom: 1px solid var(--border);
       display: flex;
-      align-items: center;
+      align-items: stretch;
       overflow: hidden;
     }
 
-    .hero-grid {
+    .hero-editorial {
       position: relative;
-      z-index: 2;
-      max-width: 1380px;
+      z-index: 24;
+      max-width: 1360px;
       width: 100%;
+      min-height: 100svh;
       margin: 0 auto;
-      padding: 0 28px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-      align-items: stretch;
-      gap: 24px;
-      min-height: calc(100svh - 74px);
+      padding: 122px 36px 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
     }
 
-    .hero-copy {
-      max-width: 620px;
-      position: relative;
-      z-index: 30;
-      align-self: center;
-      padding: 56px 0 84px;
+    .hero-top-right {
+      margin-left: auto;
+      max-width: 460px;
+      text-align: right;
+    }
+
+    .hero-desc {
+      font-size: clamp(1.02rem, 1.35vw, 1.24rem);
+      line-height: 1.48;
+      color: var(--ink-muted);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .hero-bottom-left {
+      max-width: 720px;
+      margin-top: auto;
     }
 
     .hero-title {
       font-family: var(--font-heading);
-      font-size: clamp(3.1rem, 5.7vw, 5.35rem);
-      font-weight: 800;
-      line-height: 1.02;
-      letter-spacing: -0.036em;
+      font-size: clamp(3.35rem, 6.4vw, 5.9rem);
+      font-weight: 300;
+      line-height: 0.99;
+      letter-spacing: -0.028em;
       color: var(--ieee-navy);
       text-wrap: balance;
     }
 
     .hero-title .accent-phrase {
       color: var(--embs-purple);
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -0.04em;
       display: block;
     }
 
-    .hero-desc {
-      margin-top: 24px;
-      font-size: 1.08rem;
-      line-height: 1.72;
-      color: var(--ink-muted);
-      max-width: 54ch;
+    .hero-title .accent-dot {
+      color: var(--ieee-blue);
+      font-style: normal;
+      margin-left: 0.02em;
     }
 
-    .hero-ctas {
-      margin-top: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .btn-primary {
+    .hero-scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%);
+      z-index: 26;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      height: 50px;
-      padding: 0 26px;
-      border-radius: 10px;
-      background: var(--ieee-navy);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.96rem;
-      text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 20px rgba(15, 28, 46, 0.16);
-    }
-
-    .btn-primary:hover {
-      background: var(--embs-purple);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(15, 28, 46, 0.22);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 50px;
-      padding: 0 22px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      justify-content: center;
       color: var(--ieee-navy);
-      font-weight: 600;
-      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 28, 46, 0.1);
+      backdrop-filter: blur(8px);
       text-decoration: none;
-      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      pointer-events: auto;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    .btn-secondary:hover {
+    .hero-scroll-cue:hover {
+      transform: translateX(-50%) translateY(2px);
       border-color: var(--embs-purple);
       color: var(--embs-purple);
-      transform: translateY(-1px);
     }
 
-    .hero-proof-strip {
-      margin-top: 42px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .proof-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .proof-value {
-      font-family: var(--font-heading);
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--ieee-navy);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    .proof-label {
-      font-size: 0.82rem;
-      line-height: 1.38;
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
-
-    /* Full-bleed Monumental IEEE EMBS Graphic DNA Helix (top to bottom)
+    /* Full-Bleed Hero Stage — Sweeping Diagonal Top-Left to Bottom-Right IEEE EMBS DNA Helix
        Interleaved depth stack:
        - back photo plane (z: 6) -> behind the DNA bars
-       - IEEE EMBS graphic helix (z: 12) -> static mid plane
-       - front photo plane (z: 16) -> foreground photos in front of the DNA bars */
+       - IEEE EMBS graphic helix canvas (z: 12) -> smooth 2D spin + float
+       - front photo plane (z: 16) -> foreground photos in front of the DNA bars
+       - editorial headline & CTAs (z: 24) -> crisp foreground copy in opposite corners
+       - interactive hovered node orb / Polaroid (z: 30-45) */
     .helix-stage {
-      position: relative;
-      margin-left: -100px;
-      margin-right: -100px;
-      width: calc(100% + 200px);
-      min-height: calc(100svh - 74px);
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       user-select: none;
-      overflow: visible;
+      overflow: hidden;
     }
 
     .ieee-helix-canvas {
@@ -666,7 +627,7 @@
     .photo-nodes-layer {
       position: absolute;
       inset: 0;
-      z-index: 20;
+      z-index: 35;
       pointer-events: none;
       display: none;
       overflow: visible;
@@ -683,9 +644,28 @@
     }
 
     /* Resting DNA bars & solid dots render at locked 60/120fps on #ieee-helix-canvas.
-       Only the hovered/focused node becomes visible in HTML on top of its canvas dot. */
-    .dna-photo-node {
+       Only the hovered/focused node becomes visible in HTML inside a 0x0 flexbox anchor
+       so expanding width/height stays mathematically centered on every single frame. */
+    .dna-node-anchor {
       position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .dna-node-anchor.is-active {
+      z-index: 45;
+    }
+
+    .dna-photo-node {
+      position: relative;
+      flex-shrink: 0;
       width: var(--node-d, 46px);
       height: var(--node-d, 46px);
       border-radius: 50%;
@@ -693,8 +673,7 @@
       border: 0px solid #ffffff;
       background: var(--node-color, #772583);
       box-shadow: none;
-      z-index: 30;
-      transform: translate(-50%, -50%) scale(1);
+      transform: scale(1);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -716,9 +695,9 @@
       visibility: visible;
       pointer-events: auto;
       transition:
-        width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.22s ease,
         border-width 0.22s ease,
         opacity 0.04s linear 0s,
@@ -781,43 +760,34 @@
       color: #e9d5ff;
     }
 
-    /* Polaroid Nodes mode: solid node reacts with crisp halo while Polaroid pops beside it */
-    .helix-stage.mode-photonodes .dna-photo-node:hover,
+    /* Polaroid Nodes mode: solid node reacts with crisp halo around exact anchor center */
     .helix-stage.mode-photonodes .dna-photo-node:focus-visible,
     .helix-stage.mode-photonodes .dna-photo-node.is-active {
-      z-index: 30;
-      transform: translate(-50%, -50%) scale(1.22);
+      transform: scale(1.22);
       box-shadow:
         0 0 0 3px #ffffff,
         0 0 0 6px var(--node-color, #772583),
         0 12px 26px rgba(0, 40, 85, 0.24);
     }
 
-    /* Expanding Nodes mode: circle node itself expands out into a big framed photo circle */
-    .helix-stage.mode-expandnodes .dna-photo-node:hover,
+    /* Expanding Nodes mode: grows symmetrically outward from the 0x0 anchor center (0px drift!) */
     .helix-stage.mode-expandnodes .dna-photo-node:focus-visible,
     .helix-stage.mode-expandnodes .dna-photo-node.is-active {
-      z-index: 45;
       width: var(--node-expand-d, 208px);
       height: var(--node-expand-d, 208px);
       border-width: 4px;
-      transform: translate(
-        calc(-50% + var(--ex-dx, 0px)),
-        calc(-50% + var(--ex-dy, 0px))
-      );
+      transform: scale(1);
       box-shadow:
         0 0 0 3px var(--node-color, #772583),
         0 24px 52px rgba(0, 40, 85, 0.3);
     }
 
-    .helix-stage.mode-expandnodes .dna-photo-node:hover img,
     .helix-stage.mode-expandnodes .dna-photo-node:focus-visible img,
     .helix-stage.mode-expandnodes .dna-photo-node.is-active img {
       opacity: 1;
       transform: scale(1);
     }
 
-    .helix-stage.mode-expandnodes .dna-photo-node:hover .node-expand-caption,
     .helix-stage.mode-expandnodes .dna-photo-node:focus-visible .node-expand-caption,
     .helix-stage.mode-expandnodes .dna-photo-node.is-active .node-expand-caption {
       opacity: 1;
@@ -2002,71 +1972,46 @@
        Responsive Rules (Tablet & Mobile 390px)
        ===================================================================== */
     @media (max-width: 960px) {
-      .site-header { height: 62px; }
-      .nav-inner { padding: 0 18px; }
-      .brand-link img { height: 32px; }
-      .btn-portal { height: 36px; padding: 0 13px; font-size: 0.82rem; }
+      .site-header {
+        top: 10px;
+        padding: 0 12px;
+      }
+      .nav-inner {
+        height: 54px;
+        padding: 0 12px 0 16px;
+        border-radius: 12px;
+      }
+      .brand-link img { height: 30px; }
+      .btn-portal { height: 34px; padding: 0 12px; font-size: 0.8rem; }
       .nav-links { display: none; }
 
       .hero {
-        min-height: calc(100svh - 62px);
-        align-items: stretch;
+        min-height: 100svh;
       }
-      .hero-grid {
-        grid-template-columns: 1fr;
-        min-height: calc(100svh - 62px);
-        padding: 0 20px;
-        gap: 0;
-        align-content: space-between;
+      .hero-editorial {
+        min-height: 100svh;
+        padding: 86px 20px 76px;
       }
-      .hero-copy {
-        padding: 24px 0 14px;
-      }
-      .hero-title {
-        font-size: clamp(2.45rem, 11vw, 3.35rem);
-        line-height: 1.01;
+      .hero-top-right {
+        max-width: 28ch;
       }
       .hero-desc {
-        margin-top: 14px;
-        font-size: 0.95rem;
-        line-height: 1.58;
+        font-size: 0.94rem;
+        line-height: 1.48;
       }
-      .hero-ctas {
-        margin-top: 20px;
-        gap: 10px;
+      .hero-title {
+        font-size: clamp(2.55rem, 11.2vw, 3.45rem);
+        line-height: 1.0;
       }
-      .btn-primary,
-      .btn-secondary {
-        height: 44px;
-        padding: 0 18px;
-        font-size: 0.88rem;
+      .hero-scroll-cue {
+        display: none;
       }
-      .hero-proof-strip {
-        margin-top: 20px;
-        padding-top: 14px;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .proof-value { font-size: 1.12rem; }
-      .proof-label { font-size: 0.74rem; }
-
-      /* Mobile first-viewport full-bleed interactive helix band */
       .helix-stage {
-        height: 320px;
-        min-height: 290px;
-        margin: 0 -20px;
-        width: calc(100% + 40px);
-        overflow: hidden;
         touch-action: pan-y;
-      }
-      .ieee-helix-canvas {
-        left: 0;
-        width: 100%;
       }
       .glitch-slot {
         width: calc(var(--gw, 122px) * 0.72);
       }
-      .helix-stage.mode-expandnodes .dna-photo-node:hover,
       .helix-stage.mode-expandnodes .dna-photo-node:focus-visible,
       .helix-stage.mode-expandnodes .dna-photo-node.is-active {
         border-width: 3px;
@@ -2244,65 +2189,50 @@
 
   <main id="top">
     <!-- ===================================================================
-         SECTION 1: HERO — Sculptural DNA Helix + Ephemeral Appearing Photos
+         SECTION 1: HERO — Full-Bleed Diagonal DNA Helix + Counter-Balanced Editorial Copy
          =================================================================== -->
     <section class="hero" aria-label="Introduction">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title">
-            You make us
-            <span class="accent-phrase">who we are.</span>
-          </h1>
-          <p class="hero-desc">
-            Egypt's first IEEE Engineering in Medicine and Biology Society Student Branch Chapter at Cairo University. Twelve specialized committees building real biomedical systems, hosting flagship summits, and pushing student research forward.
-          </p>
-          <div class="hero-ctas">
-            <a href="#what-is-embs" class="btn-primary">
-              <span>Discover EMBS</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="#what-we-do" class="btn-secondary" data-mock-route="/leaderboards">
-              <span>Live Leaderboards</span>
-            </a>
-          </div>
-          <div class="hero-proof-strip">
-            <div class="proof-item">
-              <span class="proof-value">1st</span>
-              <span class="proof-label">EMBS in Egypt</span>
-            </div>
-            <div class="proof-item">
-              <span class="proof-value">12</span>
-              <span class="proof-label">Committees</span>
-            </div>
-            <div class="proof-item">
-              <span class="proof-value">S23 to S27</span>
-              <span class="proof-label">Active Seasons</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Full-height Monumental IEEE EMBS Graphic DNA Helix + Depth-Interleaved Photos & Photo Nodes -->
-        <div class="helix-stage" id="helix-stage" aria-label="IEEE EMBS DNA double helix">
-          <div class="ephemeral-layer ephemeral-layer-back" id="ephemeral-layer-back"></div>
-          <canvas class="ieee-helix-canvas" id="ieee-helix-canvas" aria-hidden="true"></canvas>
-          <div class="ephemeral-layer ephemeral-layer-front" id="ephemeral-layer-front"></div>
-          <div class="photo-nodes-layer" id="photo-nodes-layer">
-            <div class="node-polaroid-popover" id="node-polaroid-popover" aria-hidden="true">
-              <div class="node-polaroid-img-wrap"><img id="node-polaroid-img" src="" alt="" /></div>
-              <div class="node-polaroid-caption">
-                <span class="node-polaroid-title" id="node-polaroid-title"></span>
-                <span class="node-polaroid-tag" id="node-polaroid-tag"></span>
-              </div>
+      <!-- Full-bleed Diagonal IEEE EMBS Graphic DNA Helix + Interactive Nodes / Tiles -->
+      <div class="helix-stage" id="helix-stage" aria-label="IEEE EMBS DNA double helix">
+        <div class="ephemeral-layer ephemeral-layer-back" id="ephemeral-layer-back"></div>
+        <canvas class="ieee-helix-canvas" id="ieee-helix-canvas" aria-hidden="true"></canvas>
+        <div class="ephemeral-layer ephemeral-layer-front" id="ephemeral-layer-front"></div>
+        <div class="photo-nodes-layer" id="photo-nodes-layer">
+          <div class="node-polaroid-popover" id="node-polaroid-popover" aria-hidden="true">
+            <div class="node-polaroid-img-wrap"><img id="node-polaroid-img" src="assets/polaroid-events.jpg" alt="" /></div>
+            <div class="node-polaroid-caption">
+              <span class="node-polaroid-title" id="node-polaroid-title"></span>
+              <span class="node-polaroid-tag" id="node-polaroid-tag"></span>
             </div>
           </div>
         </div>
       </div>
+
+      <div class="hero-editorial">
+        <div class="hero-top-right">
+          <p class="hero-desc">
+            Cairo University's IEEE EMBS chapter,<br />
+            building biomedical systems and research.
+          </p>
+        </div>
+
+        <div class="hero-bottom-left">
+          <h1 class="hero-title">
+            You make us
+            <span class="accent-phrase">who we are<span class="accent-dot">.</span></span>
+          </h1>
+        </div>
+      </div>
+
+      <a href="#trusted-by" class="hero-scroll-cue" aria-label="Scroll to Trusted by">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
     </section>
 
     <!-- ===================================================================
          SECTION 2: TRUSTED BY — Scrolling Partner & Institutional Logos
          =================================================================== -->
-    <section class="trusted-section" aria-label="Trusted by">
+    <section class="trusted-section" id="trusted-by" aria-label="Trusted by">
       <div class="trusted-header">
         <h2>Trusted by</h2>
       </div>
@@ -2658,7 +2588,7 @@
       const VIEW_H = 1160;
       const CX = 230;
       const STEP_Y = 76;
-      const ROWS = 24; // 3 full 2pi cycles so the diagonal helix bleeds past top & bottom with zero seam
+      const ROWS = 40; // 5 full 2pi cycles so the full-viewport diagonal ribbon bleeds cleanly off both corners
       const DOT_R = 25.5;
       const BAR_STROKE = 23;
       const GAP = 42;
@@ -2707,10 +2637,9 @@
       siteHelixCol.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(tileMarkup)}")`;
 
       function alignSiteHelixSpine() {
-        const rect = stage.getBoundingClientRect();
-        const colW = Math.max(240, rect.width - (window.innerWidth <= 960 ? 40 : 200));
-        const centerX = rect.left + rect.width * 0.5;
-        const helixW = Math.min(560, colW * 1.08);
+        const isMobile = window.innerWidth <= 960;
+        const centerX = isMobile ? window.innerWidth * 0.5 : window.innerWidth * 0.73;
+        const helixW = isMobile ? Math.min(360, window.innerWidth * 0.88) : Math.min(540, window.innerWidth * 0.42);
         siteHelixCol.style.left = `${centerX.toFixed(1)}px`;
         siteHelixCol.style.width = `${helixW.toFixed(1)}px`;
         siteHelixCol.style.backgroundSize = `${helixW.toFixed(1)}px auto`;
@@ -2758,9 +2687,13 @@
       }
 
       const photoNodeRecords = [];
+      const animatedNodeAnchors = new Set();
 
       function createNodeRecord(rowIdx, strand, color, idx) {
         const moment = MOMENTS[(idx * 3 + rowIdx) % MOMENTS.length];
+        const anchor = document.createElement('div');
+        anchor.className = 'dna-node-anchor';
+
         const a = document.createElement('a');
         a.href = '#what-we-do';
         a.className = 'dna-photo-node';
@@ -2774,18 +2707,25 @@
             <span class="node-expand-tag">${moment.tag}</span>
           </span>
         `;
-        photoNodesLayer.appendChild(a);
+        anchor.appendChild(a);
+        photoNodesLayer.appendChild(anchor);
         const rec = {
           rowIdx,
           strand,
           color,
           moment,
+          anchor,
           el: a,
           x: 0,
           y: 0,
           d: 46,
           exDx: 0,
           exDy: 0,
+          curOx: 0,
+          curOy: 0,
+          targetMagX: 0,
+          targetMagY: 0,
+          openedAt: 0,
           isFront: true,
           behindCrossing: false,
           rot: idx % 2 === 0 ? -3.5 : 3.2
@@ -2834,26 +2774,25 @@
 
       function updateStageMetrics() {
         const sRect = stage.getBoundingClientRect();
-        const hRect = heroSection ? heroSection.getBoundingClientRect() : sRect;
         const w = Math.max(1, sRect.width);
         const h = Math.max(1, sRect.height);
         const isMobile = window.innerWidth <= 960;
-        const baseColW = Math.max(240, w - (isMobile ? 40 : 200));
 
-        // Bold diagonal IEEE EMBS helix (+21deg clockwise on desktop, +14deg on mobile)
-        const axisDeg = isMobile ? 14 : 21;
-        const axisRad = (axisDeg * Math.PI) / 180;
+        // Sweeping full-bleed diagonal IEEE EMBS helix from top-left (behind floating nav) to bottom-right
+        const axisRad = isMobile
+          ? -Math.atan2(w * 1.15, h * 0.78)
+          : -Math.atan2(w * 0.96, h);
         const scale = isMobile
-          ? Math.min(Math.min(360, window.innerWidth * 0.88) / VIEW_W, (h + 56) / VIEW_H) * 1.08
-          : Math.min(baseColW / 540, h / 820) * 0.96;
-        const axisCX = isMobile ? w * 0.52 : w * 0.52;
-        const axisCY = h * 0.5;
+          ? Math.max(0.46, Math.min(w / 440, h / 820) * 0.74)
+          : Math.max(0.68, Math.min(w / 1400, h / 880) * 0.92);
+        const axisCX = w * 0.5;
+        const axisCY = isMobile ? h * 0.46 : h * 0.48;
 
-        // Clamp popups & expanded circles against the TRUE visible hero edges (not inner grid column)
+        // Clamp popups & expanded circles inside visible hero bounds below the floating frosted navbar
         const pad = 16;
-        const heroMinX = (hRect.left - sRect.left) + pad;
-        const heroMaxX = (hRect.right - sRect.left) - pad;
-        const heroMinY = pad;
+        const heroMinX = pad;
+        const heroMaxX = w - pad;
+        const heroMinY = isMobile ? 74 : 92;
         const heroMaxY = h - pad;
 
         const expandD = isMobile ? 154 : 208;
@@ -3003,7 +2942,7 @@
       function layoutGlitchSlots() {
         const m = stageMetrics;
         const uHalf = MAX_HALF_SPAN * 1.18 * m.scale;
-        const vHalf = m.height * 0.54;
+        const vHalf = Math.hypot(m.width * 0.5, m.height * 0.5) * 0.94;
         for (let i = 0; i < glitchRecords.length; i++) {
           const rec = glitchRecords[i];
           const uPx = rec.uNorm * uHalf;
@@ -3015,10 +2954,23 @@
         }
       }
 
+      function isPointOnHelixBand(lx, ly) {
+        const m = stageMetrics;
+        const dx = lx - m.axisCX;
+        const dy = ly - m.axisCY;
+        const uPtr = dx * m.cosAxis + dy * m.sinAxis;
+        const halfBand = (MAX_HALF_SPAN + DOT_R + 28) * m.scale;
+        return Math.abs(uPtr) <= halfBand;
+      }
+
       function layoutPhotoNodes() {
         updateStageMetrics();
         drawHelixCanvas(spinAngle, verticalOffset);
         layoutGlitchSlots();
+      }
+
+      function applyAnchorTransform(rec) {
+        rec.anchor.style.transform = `translate3d(${(rec.x + rec.curOx).toFixed(2)}px, ${(rec.y + rec.curOy).toFixed(2)}px, 0)`;
       }
 
       function syncSingleNodeElement(rec) {
@@ -3027,38 +2979,67 @@
         const clampedY = Math.max(m.minY, Math.min(m.maxY, rec.y));
         rec.exDx = Math.max(-m.maxNudge, Math.min(m.maxNudge, clampedX - rec.x));
         rec.exDy = Math.max(-m.maxNudge, Math.min(m.maxNudge, clampedY - rec.y));
-        rec.el.style.left = `${rec.x.toFixed(1)}px`;
-        rec.el.style.top = `${rec.y.toFixed(1)}px`;
-        rec.el.style.setProperty('--ex-dx', `${rec.exDx.toFixed(1)}px`);
-        rec.el.style.setProperty('--ex-dy', `${rec.exDy.toFixed(1)}px`);
+        rec.curOx = 0;
+        rec.curOy = 0;
+        rec.targetMagX = 0;
+        rec.targetMagY = 0;
+        applyAnchorTransform(rec);
       }
 
       function hitTestHelixDot(lx, ly) {
-        // Keep the active expanded circle open while the pointer is anywhere inside it
-        if (activePhotoNodeRec && activeHeroMode === 'expandnodes') {
-          const r = activePhotoNodeRec;
-          const cx = r.x + r.exDx;
-          const cy = r.y + r.exDy;
-          const expandR = stageMetrics.expandD * 0.5 + 8;
-          if (Math.hypot(lx - cx, ly - cy) <= expandR) {
-            return r;
-          }
-        }
-        const hitR = stageMetrics.nodeD * 0.5 + 5;
-        // Prefer front-strand dots first so overlapping crossings always pick the front circle
-        for (let pass = 0; pass < 2; pass++) {
-          const wantFront = pass === 0;
-          for (let i = 0; i < photoNodeRecords.length; i++) {
-            const rec = photoNodeRecords[i];
-            if (rec.isFront !== wantFront) continue;
-            if (rec.behindCrossing) continue;
-            if (rec.y < -hitR || rec.y > stageMetrics.height + hitR) continue;
-            if (Math.hypot(lx - rec.x, ly - rec.y) <= hitR) {
-              return rec;
+        // Generous proximity around each ORIGINAL solid dot so nodes trigger easily,
+        // while exit ALWAYS uses the original dot's bounds (never the 208px expanded orb).
+        const dotR = stageMetrics.nodeD * 0.5;
+        const triggerR = dotR + 18;
+        const leaveR = dotR + 24;
+
+        let bestRec = null;
+        let bestScore = Infinity;
+        for (let i = 0; i < photoNodeRecords.length; i++) {
+          const rec = photoNodeRecords[i];
+          if (rec.behindCrossing) continue;
+          if (rec.y < -triggerR || rec.y > stageMetrics.height + triggerR) continue;
+          const dist = Math.hypot(lx - rec.x, ly - rec.y);
+          if (dist <= triggerR) {
+            // Slight preference for front-strand dots at crossings
+            const score = rec.isFront ? dist - 6 : dist;
+            if (score < bestScore) {
+              bestScore = score;
+              bestRec = rec;
             }
           }
         }
-        return null;
+
+        if (activePhotoNodeRec) {
+          const activeDist = Math.hypot(lx - activePhotoNodeRec.x, ly - activePhotoNodeRec.y);
+          if (bestRec && bestRec !== activePhotoNodeRec) {
+            const bestDist = Math.hypot(lx - bestRec.x, ly - bestRec.y);
+            // Switch cleanly if the cursor moved strictly closer to a neighboring dot
+            if (bestDist + 4 < activeDist) {
+              return bestRec;
+            }
+          }
+          // Hold active ONLY while still inside the original dot's sticky bounds (never expanded image bounds)
+          if (activeDist <= leaveR) {
+            return activePhotoNodeRec;
+          }
+        }
+
+        return bestRec;
+      }
+
+      function updateNodeMagnet(rec, lx, ly) {
+        // Subtle, reduced magnetic pull (±6px max) smoothed in rAF so motion feels damped and weighty
+        rec.targetMagX = Math.max(-6, Math.min(6, (lx - rec.x) * 0.14));
+        rec.targetMagY = Math.max(-6, Math.min(6, (ly - rec.y) * 0.14));
+        animatedNodeAnchors.add(rec);
+      }
+
+      function resetNodeMagnet(rec) {
+        if (!rec) return;
+        rec.targetMagX = 0;
+        rec.targetMagY = 0;
+        animatedNodeAnchors.add(rec);
       }
 
       function activatePhotoNode(rec) {
@@ -3067,14 +3048,19 @@
         if (activePhotoNodeRec === rec) return;
 
         if (activePhotoNodeRec) {
+          resetNodeMagnet(activePhotoNodeRec);
+          activePhotoNodeRec.anchor.classList.remove('is-active');
           activePhotoNodeRec.el.classList.remove('is-active');
         }
         activePhotoNodeRec = rec;
+        rec.openedAt = performance.now();
 
-        // Position this single node cleanly at its resting canvas dot before blooming open
+        // Anchor dead-center on the canvas dot before blooming symmetrically outward
         syncSingleNodeElement(rec);
         void rec.el.offsetWidth;
+        rec.anchor.classList.add('is-active');
         rec.el.classList.add('is-active');
+        animatedNodeAnchors.add(rec);
 
         if (activeHeroMode !== 'photonodes') {
           nodePopover.classList.remove('is-open');
@@ -3105,11 +3091,13 @@
         nodePopover.classList.add('is-open');
       }
 
-      function scheduleHidePhotoNode(delay = 70) {
+      function scheduleHidePhotoNode(delay = 30) {
         clearTimeout(hidePopoverTimer);
         hidePopoverTimer = setTimeout(() => {
           nodePopover.classList.remove('is-open');
           if (activePhotoNodeRec) {
+            resetNodeMagnet(activePhotoNodeRec);
+            activePhotoNodeRec.anchor.classList.remove('is-active');
             activePhotoNodeRec.el.classList.remove('is-active');
             activePhotoNodeRec = null;
           }
@@ -3301,8 +3289,8 @@
         const m = stageMetrics;
         const isMobile = window.innerWidth <= 960;
         const radius = isMobile
-          ? Math.min(68, Math.max(54, m.width * 0.165))
-          : Math.min(126, Math.max(96, (m.width - 200) * 0.195));
+          ? Math.min(72, Math.max(54, m.width * 0.165))
+          : Math.min(138, Math.max(106, m.scale * 140));
 
         glitchRecords.forEach((rec) => {
           const dist = Math.hypot(px - rec.x, py - rec.y);
@@ -3345,6 +3333,28 @@
             drawHelixCanvas(spinAngle, verticalOffset);
           }
 
+          if (animatedNodeAnchors.size > 0) {
+            const damp = Math.min(1, dt * 8.5);
+            animatedNodeAnchors.forEach((rec) => {
+              const isAct = rec === activePhotoNodeRec;
+              // Ramp subtle magnetic pull in gently as the circle reaches full size (zero offset at open!)
+              const magWeight = isAct ? Math.min(1, Math.max(0, (now - rec.openedAt - 60) / 220)) : 0;
+              const edgeX = (isAct && activeHeroMode === 'expandnodes') ? rec.exDx : 0;
+              const edgeY = (isAct && activeHeroMode === 'expandnodes') ? rec.exDy : 0;
+              const tx = edgeX + rec.targetMagX * magWeight;
+              const ty = edgeY + rec.targetMagY * magWeight;
+              rec.curOx += (tx - rec.curOx) * damp;
+              rec.curOy += (ty - rec.curOy) * damp;
+              applyAnchorTransform(rec);
+              if (!isAct && Math.abs(rec.curOx) < 0.08 && Math.abs(rec.curOy) < 0.08) {
+                rec.curOx = 0;
+                rec.curOy = 0;
+                applyAnchorTransform(rec);
+                animatedNodeAnchors.delete(rec);
+              }
+            });
+          }
+
           if (window.innerWidth <= 960 && now > mobileTouchOverrideUntil && !isNodeHeroMode(activeHeroMode)) {
             ambientPhase += dt * 1.1;
             const uAmb = Math.sin(ambientPhase * 1.15) * (MAX_HALF_SPAN * 0.5 * stageMetrics.scale);
@@ -3368,41 +3378,63 @@
         stage.style.cursor = '';
         nodePopover.classList.remove('is-open');
         if (activePhotoNodeRec) {
+          activePhotoNodeRec.anchor.classList.remove('is-active');
           activePhotoNodeRec.el.classList.remove('is-active');
           activePhotoNodeRec = null;
         }
+        animatedNodeAnchors.clear();
         resetGlitchSlots();
         layoutPhotoNodes();
       };
 
-      stage.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'touch') {
-          clearTimeout(resumeSpinTimer);
-          isHelixHoverPaused = true;
-        }
-      });
-
       stage.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'touch') {
-          clearTimeout(resumeSpinTimer);
-          isHelixHoverPaused = true;
-        }
+        const rect = stage.getBoundingClientRect();
+        const lx = e.clientX - rect.left;
+        const ly = e.clientY - rect.top;
+        const onBand = isPointOnHelixBand(lx, ly);
+
         if (isNodeHeroMode(activeHeroMode)) {
           if (e.pointerType === 'touch') return;
-          const rect = stage.getBoundingClientRect();
-          const hit = hitTestHelixDot(e.clientX - rect.left, e.clientY - rect.top);
+          const hit = hitTestHelixDot(lx, ly);
           if (hit) {
+            clearTimeout(resumeSpinTimer);
+            isHelixHoverPaused = true;
             motionFactor = 0;
             stage.style.cursor = 'pointer';
             activatePhotoNode(hit);
+            updateNodeMagnet(hit, lx, ly);
+          } else if (onBand) {
+            clearTimeout(resumeSpinTimer);
+            isHelixHoverPaused = true;
+            stage.style.cursor = '';
+            scheduleHidePhotoNode(25);
           } else {
             stage.style.cursor = '';
-            scheduleHidePhotoNode(60);
+            const hadActive = Boolean(activePhotoNodeRec);
+            scheduleHidePhotoNode(0);
+            if (isHelixHoverPaused) {
+              clearTimeout(resumeSpinTimer);
+              resumeSpinTimer = setTimeout(() => { isHelixHoverPaused = false; }, hadActive ? 240 : 0);
+            }
           }
           return;
         }
+
+        if (e.pointerType !== 'touch') {
+          if (onBand) {
+            clearTimeout(resumeSpinTimer);
+            isHelixHoverPaused = true;
+          } else {
+            clearTimeout(resumeSpinTimer);
+            isHelixHoverPaused = false;
+          }
+        }
         if (window.innerWidth <= 960) mobileTouchOverrideUntil = performance.now() + 2600;
-        updateDenseForPointer(e.clientX, e.clientY);
+        if (onBand) {
+          updateDenseForLocalPoint(lx, ly);
+        } else if (window.innerWidth > 960) {
+          glitchRecords.forEach(hideDenseSlot);
+        }
       });
 
       stage.addEventListener('pointerleave', (e) => {
