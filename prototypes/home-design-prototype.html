@@ -1,0 +1,4012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IEEE EMBS CUSB | Home Page Design Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       IEEE EMBS Official Brand Tokens (mirrored from EMBS-PLATFORM globals.css)
+       ===================================================================== */
+    :root {
+      --embs-purple: #772583;
+      --embs-purple-deep: #5a1b63;
+      --embs-purple-tint: #f5edf7;
+      --ieee-blue: #00629b;
+      --ieee-navy: #002855;
+      --ieee-blue-tint: #ebf3f8;
+      --embs-teal: #009ca6;
+      --embs-teal-deep: #007377;
+      --embs-green: #78be20;
+      --embs-cyan: #00a3e0;
+      --cubes-gold: #ffc627;
+
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --ink: #0f1c2e;
+      --ink-muted: #4c5a6d;
+      --border: #dde3ec;
+
+      --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+      --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body {
+      overflow-x: clip;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Continuous site-wide IEEE EMBS background helix spine.
+       Scrolls 1:1 with normal page sections, and automatically pauses cleanly during
+       sticky scroll-driven runways (What we do & Blackboard) so it never slides behind pinned content. */
+    .site-helix-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .site-helix-column {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 560px;
+      transform: translateX(-50%);
+      opacity: 0.28;
+      background-repeat: repeat-y;
+      background-position: center top;
+      background-size: 560px auto;
+    }
+
+    /* Sections sit cleanly in stacking layers relative to the fixed dim helix spine */
+    .hero { z-index: 3; }
+    .embs-section { position: relative; z-index: 2; }
+    .trusted-section { position: relative; z-index: 2; }
+    .what-we-do-section { position: relative; z-index: 2; }
+    .board-runway { position: relative; z-index: 2; }
+    .site-footer { position: relative; z-index: 2; }
+
+    ::selection {
+      background: var(--embs-purple);
+      color: #ffffff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eef2f6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b9c5d6;
+      border-radius: 999px;
+      border: 2px solid #eef2f6;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--embs-purple);
+    }
+
+    a, button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--embs-purple);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* =====================================================================
+       Top Navigation
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 74px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-link img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ieee-navy);
+      opacity: 0.84;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--embs-purple);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 8px;
+      background: var(--embs-purple);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(15, 28, 46, 0.14);
+    }
+
+    .btn-portal:hover {
+      background: var(--embs-purple-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 28, 46, 0.2);
+    }
+
+    /* =====================================================================
+       SECTION 1: HERO — Sculptural DNA Helix + Ephemeral Appearing Photos
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 74px);
+      background: #ffffff url('assets/hero-dna-bg.webp?v=3') center / cover no-repeat;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      align-items: stretch;
+      gap: 24px;
+      min-height: calc(100svh - 74px);
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      position: relative;
+      z-index: 30;
+      align-self: center;
+      padding: 56px 0 84px;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(3.1rem, 5.7vw, 5.35rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.036em;
+      color: var(--ieee-navy);
+      text-wrap: balance;
+    }
+
+    .hero-title .accent-phrase {
+      color: var(--embs-purple);
+      display: block;
+    }
+
+    .hero-desc {
+      margin-top: 24px;
+      font-size: 1.08rem;
+      line-height: 1.72;
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+
+    .hero-ctas {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 26px;
+      border-radius: 10px;
+      background: var(--ieee-navy);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(15, 28, 46, 0.16);
+    }
+
+    .btn-primary:hover {
+      background: var(--embs-purple);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(15, 28, 46, 0.22);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 50px;
+      padding: 0 22px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--ieee-navy);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--embs-purple);
+      color: var(--embs-purple);
+      transform: translateY(-1px);
+    }
+
+    .hero-proof-strip {
+      margin-top: 42px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .proof-value {
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--ieee-navy);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .proof-label {
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Full-bleed Monumental IEEE EMBS Graphic DNA Helix (top to bottom)
+       Interleaved depth stack:
+       - back photo plane (z: 6) -> behind the DNA bars
+       - IEEE EMBS graphic helix (z: 12) -> static mid plane
+       - front photo plane (z: 16) -> foreground photos in front of the DNA bars */
+    .helix-stage {
+      position: relative;
+      margin-left: -100px;
+      margin-right: -100px;
+      width: calc(100% + 200px);
+      min-height: calc(100svh - 74px);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      user-select: none;
+      overflow: visible;
+    }
+
+    .ieee-helix-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 12;
+      display: block;
+      pointer-events: none;
+    }
+
+    .ephemeral-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .ephemeral-layer-back {
+      z-index: 6;
+    }
+
+    .ephemeral-layer-front {
+      z-index: 16;
+    }
+
+    /* Recessed behind-helix tiles get slightly softer elevation so the bold DNA bars pop over them */
+    .ephemeral-layer-back .glitch-slot {
+      box-shadow:
+        0 0 0 1px rgba(248, 249, 251, 0.85),
+        0 6px 14px rgba(0, 40, 85, 0.12);
+    }
+
+    /* VARIATION A (Soft Pop): Uses the exact same 88 fixed scattered positions & tight radius,
+       with rounded 8px corners, gentle per-slot tilt, and soft blur fade-in/out. */
+    .helix-stage.mode-soft .glitch-slot {
+      clip-path: none;
+      border-radius: 8px;
+      background: transparent;
+      box-shadow: 0 18px 38px rgba(15, 28, 46, 0.24);
+      opacity: 0;
+      visibility: hidden;
+      filter: blur(5px);
+      transform: translate(-50%, -50%) scale(0.78) rotate(var(--srot, 0deg));
+      transition:
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.28s ease,
+        visibility 0s linear 0.28s;
+    }
+
+    .helix-stage.mode-soft .glitch-slot .glitch-mask {
+      display: none;
+    }
+
+    .helix-stage.mode-soft .glitch-slot img {
+      opacity: 1;
+    }
+
+    .helix-stage.mode-soft .glitch-slot.soft-open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      filter: blur(0px);
+      transform: translate(-50%, -50%) scale(1) rotate(var(--srot, 0deg));
+      transition:
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.28s ease,
+        visibility 0s linear 0s;
+    }
+
+    /* VARIATION B (Digital Glitch — Precision Signal Lock):
+       Zero rotation, sharp 0px corners, crisp 1px edge separation between overlapping tiles.
+       Slices in as a deep IEEE navy block (#002855), wipes the dark curtain cleanly off the photo
+       (zero blur, zero white flash, zero clunky jitter), and closes cleanly back through the dark curtain on exit. */
+    .glitch-slot {
+      position: absolute;
+      width: var(--gw, 146px);
+      aspect-ratio: var(--gar, 4 / 3);
+      border-radius: 0px;
+      overflow: hidden;
+      background: var(--ieee-navy);
+      box-shadow:
+        0 0 0 1px rgba(248, 249, 251, 0.9),
+        0 10px 22px rgba(0, 40, 85, 0.16);
+      pointer-events: none;
+      text-decoration: none;
+      transform: translate(-50%, -50%);
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform, clip-path, opacity;
+      transition:
+        clip-path 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.08s linear,
+        visibility 0s linear 0.14s;
+    }
+
+    .glitch-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 1;
+      transform: scale(1.05);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glitch-slot .glitch-mask {
+      position: absolute;
+      inset: 0;
+      background: var(--ieee-navy);
+      z-index: 2;
+      pointer-events: none;
+      transform-origin: top center;
+      transform: scaleY(1);
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Phase 1: crisp dark navy block slices into existence */
+    .glitch-slot.g-black {
+      visibility: visible;
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      pointer-events: auto;
+      transition:
+        clip-path 0.11s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.05s linear,
+        visibility 0s linear 0s;
+    }
+
+    .glitch-slot.g-black .glitch-mask {
+      transform-origin: top center;
+      transform: scaleY(1);
+      transition: none;
+    }
+
+    .glitch-slot.g-black img {
+      transform: scale(1.05);
+      transition: none;
+    }
+
+    /* Phase 2: dark curtain wipes cleanly upward off the crisp photo */
+    .glitch-slot.g-reveal {
+      visibility: visible;
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      pointer-events: auto;
+      transition:
+        clip-path 0.11s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.05s linear,
+        visibility 0s linear 0s;
+    }
+
+    .glitch-slot.g-reveal .glitch-mask {
+      transform-origin: top center;
+      transform: scaleY(0);
+      transition: transform 0.17s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glitch-slot.g-reveal img {
+      transform: scale(1);
+    }
+
+    /* Phase 3: dark curtain sweeps smoothly shut from bottom, then tile slices out */
+    .glitch-slot.g-exit {
+      visibility: visible;
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      pointer-events: none;
+      transition: none;
+    }
+
+    .glitch-slot.g-exit .glitch-mask {
+      transform-origin: bottom center;
+      transform: scaleY(1);
+      transition: transform 0.11s cubic-bezier(0.4, 0, 1, 1);
+    }
+
+    .glitch-slot.g-exit-cut {
+      visibility: hidden;
+      opacity: 0;
+      clip-path: inset(100% 0 0 0);
+      pointer-events: none;
+      transition:
+        clip-path 0.12s cubic-bezier(0.4, 0, 1, 1),
+        opacity 0.08s linear 0.04s,
+        visibility 0s linear 0.12s;
+    }
+
+    /* =====================================================================
+       PROPOSAL 3 (Optical Shutter): Tight gapless fixed mosaic, crisp 1px white
+       optical border, tiny mono index stamp, smooth horizontal shutter wipe.
+       ===================================================================== */
+    .helix-stage.mode-lens .glitch-slot {
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 14px 30px rgba(0, 40, 85, 0.18);
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -50%);
+      transition:
+        clip-path 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.18s ease,
+        visibility 0s linear 0.24s;
+    }
+
+    .helix-stage.mode-lens .glitch-slot .glitch-mask {
+      display: none;
+    }
+
+    .helix-stage.mode-lens .glitch-slot img {
+      opacity: 1;
+      transform: scale(1.06);
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .helix-stage.mode-lens .glitch-slot::after {
+      content: attr(data-index);
+      position: absolute;
+      bottom: 5px;
+      right: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(0, 40, 85, 0.72);
+      padding: 1px 5px;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    .helix-stage.mode-lens .glitch-slot.lens-open {
+      visibility: visible;
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      pointer-events: auto;
+      transition:
+        clip-path 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.14s ease,
+        visibility 0s linear 0s;
+    }
+
+    .helix-stage.mode-lens .glitch-slot.lens-open img {
+      transform: scale(1);
+    }
+
+    /* =====================================================================
+       PROPOSAL 4 (Lab Pinboard): Tactile darkroom prints with crisp white paper
+       frame & micro tilt, physically stamping down onto the helix on hover.
+       ===================================================================== */
+    .helix-stage.mode-pinboard .glitch-slot {
+      clip-path: none;
+      background: #fdfcf9;
+      padding: 5px;
+      border-radius: 2px;
+      box-shadow:
+        0 18px 34px rgba(15, 28, 46, 0.22),
+        0 2px 6px rgba(15, 28, 46, 0.08);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -50%) scale(1.16) rotate(var(--prot, 0deg));
+      transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.16s ease,
+        visibility 0s linear 0.2s;
+    }
+
+    .helix-stage.mode-pinboard .glitch-slot .glitch-mask {
+      display: none;
+    }
+
+    .helix-stage.mode-pinboard .glitch-slot img {
+      opacity: 1;
+    }
+
+    .helix-stage.mode-pinboard .glitch-slot.pin-down {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1) rotate(var(--prot, 0deg));
+      transition:
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.12s ease,
+        visibility 0s linear 0s;
+    }
+
+    /* =====================================================================
+       PROPOSAL 5 (Polaroid Nodes) & PROPOSAL 6 (Expanding Nodes):
+       At rest, every DNA node stays its pure solid IEEE EMBS purple (#772583)
+       or blue (#00629b) color matching the flat 2D graphic helix.
+       - Polaroid Nodes: hovering a solid node gives it a crisp reactive halo
+         and pops a tilted Polaroid card beside it.
+       - Expanding Nodes: hovering a solid node expands the circle itself into
+         a large framed circular photo orb with title & season tag inside.
+       ===================================================================== */
+    .photo-nodes-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      display: none;
+      overflow: visible;
+    }
+
+    .helix-stage.mode-photonodes .photo-nodes-layer,
+    .helix-stage.mode-expandnodes .photo-nodes-layer {
+      display: block;
+    }
+
+    .helix-stage.mode-photonodes .glitch-slot,
+    .helix-stage.mode-expandnodes .glitch-slot {
+      display: none;
+    }
+
+    /* Resting DNA bars & solid dots render at locked 60/120fps on #ieee-helix-canvas.
+       Only the hovered/focused node becomes visible in HTML on top of its canvas dot. */
+    .dna-photo-node {
+      position: absolute;
+      width: var(--node-d, 46px);
+      height: var(--node-d, 46px);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 0px solid #ffffff;
+      background: var(--node-color, #772583);
+      box-shadow: none;
+      z-index: 30;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition:
+        width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s ease,
+        border-width 0.22s ease,
+        opacity 0.08s linear 0.22s,
+        visibility 0s linear 0.3s;
+    }
+
+    .dna-photo-node.is-active,
+    .dna-photo-node:focus-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s ease,
+        border-width 0.22s ease,
+        opacity 0.04s linear 0s,
+        visibility 0s linear 0s;
+    }
+
+    .dna-photo-node img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transform: scale(1.12);
+      pointer-events: none;
+      transition:
+        opacity 0.22s ease,
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .node-expand-caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 22px 16px;
+      text-align: center;
+      background: linear-gradient(
+        180deg,
+        transparent 48%,
+        rgba(0, 40, 85, 0.62) 76%,
+        rgba(0, 40, 85, 0.9) 100%
+      );
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition:
+        opacity 0.22s ease 0.06s,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+    }
+
+    .node-expand-title {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .node-expand-tag {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #e9d5ff;
+    }
+
+    /* Polaroid Nodes mode: solid node reacts with crisp halo while Polaroid pops beside it */
+    .helix-stage.mode-photonodes .dna-photo-node:hover,
+    .helix-stage.mode-photonodes .dna-photo-node:focus-visible,
+    .helix-stage.mode-photonodes .dna-photo-node.is-active {
+      z-index: 30;
+      transform: translate(-50%, -50%) scale(1.22);
+      box-shadow:
+        0 0 0 3px #ffffff,
+        0 0 0 6px var(--node-color, #772583),
+        0 12px 26px rgba(0, 40, 85, 0.24);
+    }
+
+    /* Expanding Nodes mode: circle node itself expands out into a big framed photo circle */
+    .helix-stage.mode-expandnodes .dna-photo-node:hover,
+    .helix-stage.mode-expandnodes .dna-photo-node:focus-visible,
+    .helix-stage.mode-expandnodes .dna-photo-node.is-active {
+      z-index: 45;
+      width: var(--node-expand-d, 208px);
+      height: var(--node-expand-d, 208px);
+      border-width: 4px;
+      transform: translate(
+        calc(-50% + var(--ex-dx, 0px)),
+        calc(-50% + var(--ex-dy, 0px))
+      );
+      box-shadow:
+        0 0 0 3px var(--node-color, #772583),
+        0 24px 52px rgba(0, 40, 85, 0.3);
+    }
+
+    .helix-stage.mode-expandnodes .dna-photo-node:hover img,
+    .helix-stage.mode-expandnodes .dna-photo-node:focus-visible img,
+    .helix-stage.mode-expandnodes .dna-photo-node.is-active img {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .helix-stage.mode-expandnodes .dna-photo-node:hover .node-expand-caption,
+    .helix-stage.mode-expandnodes .dna-photo-node:focus-visible .node-expand-caption,
+    .helix-stage.mode-expandnodes .dna-photo-node.is-active .node-expand-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Polaroid Preview Popping Right Beside the Hovered DNA Node */
+    .node-polaroid-popover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 224px;
+      background: #fdfcf9;
+      padding: 10px 10px 44px;
+      border-radius: 4px;
+      box-shadow:
+        0 24px 52px rgba(15, 28, 46, 0.24),
+        0 4px 12px rgba(15, 28, 46, 0.08);
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform-origin: center center;
+      transform: translate(-50%, -50%) scale(0.86) rotate(var(--pop-rot, -3deg));
+      transition:
+        opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.2s;
+    }
+
+    .node-polaroid-popover.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1) rotate(var(--pop-rot, -3deg));
+      transition:
+        opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+    }
+
+    .node-polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #dce3ec;
+    }
+
+    .node-polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .node-polaroid-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 11px;
+      right: 11px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .node-polaroid-title {
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #162436;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .node-polaroid-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--embs-purple);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       SECTION 2: WHAT IS EMBS — 4 Fullscreen Expanding Gradient Cards (No pills)
+       ===================================================================== */
+    .embs-section {
+      background: rgba(0, 40, 85, 0.76);
+      color: #ffffff;
+      position: relative;
+    }
+
+    .embs-header-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 68px 28px 34px;
+    }
+
+    .embs-header-bar h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+
+    .embs-accordion {
+      display: flex;
+      width: 100%;
+      height: min(82svh, 740px);
+      min-height: 540px;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .embs-card {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 46px 38px;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      transition: flex-grow 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      isolation: isolate;
+    }
+
+    .embs-card:last-child {
+      border-right: none;
+    }
+
+    .embs-accordion:hover .embs-card {
+      flex-grow: 0.78;
+    }
+
+    .embs-accordion .embs-card:hover,
+    .embs-accordion .embs-card.is-active {
+      flex-grow: 2.75;
+    }
+
+    /* Fixed-width centered image so expanding a card reveals more of the stationary photo without scaling */
+    .embs-card-bg {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: max(100%, 56vw);
+      height: 100%;
+      transform: translateX(-50%);
+      object-fit: cover;
+      object-position: center;
+      z-index: -2;
+      transition: filter 0.45s ease;
+      filter: saturate(0.88) brightness(0.92);
+    }
+
+    .embs-card:hover .embs-card-bg,
+    .embs-card.is-active .embs-card-bg {
+      filter: saturate(1.06) brightness(1);
+    }
+
+    .embs-card-gradient {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      transition: opacity 0.45s ease;
+    }
+
+    .embs-card[data-letter="E"] .embs-card-gradient {
+      background: linear-gradient(175deg, rgba(0, 40, 85, 0.52) 0%, rgba(0, 98, 155, 0.76) 54%, rgba(0, 28, 62, 0.94) 100%);
+    }
+    .embs-card[data-letter="M"] .embs-card-gradient {
+      background: linear-gradient(175deg, rgba(0, 74, 82, 0.50) 0%, rgba(0, 156, 166, 0.74) 54%, rgba(0, 44, 54, 0.94) 100%);
+    }
+    .embs-card[data-letter="B"] .embs-card-gradient {
+      background: linear-gradient(175deg, rgba(20, 68, 34, 0.50) 0%, rgba(76, 146, 28, 0.70) 54%, rgba(12, 42, 26, 0.94) 100%);
+    }
+    .embs-card[data-letter="S"] .embs-card-gradient {
+      background: linear-gradient(175deg, rgba(64, 16, 74, 0.50) 0%, rgba(119, 37, 131, 0.74) 54%, rgba(34, 10, 42, 0.94) 100%);
+    }
+
+    .embs-card:hover .embs-card-gradient,
+    .embs-card.is-active .embs-card-gradient {
+      opacity: 0.86;
+    }
+
+    .embs-letter-row {
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+      font-family: var(--font-heading);
+      color: #ffffff;
+    }
+
+    .embs-big-letter {
+      font-size: clamp(4.2rem, 6.2vw, 6.4rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+
+    .embs-rest-word {
+      font-size: clamp(2.5rem, 4vw, 4.15rem);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.032em;
+      margin-left: -0.02em;
+      padding-bottom: 0.16em;
+      margin-bottom: -0.16em;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateX(-10px);
+      transition:
+        max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease 0.08s,
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+    }
+
+    .embs-card:hover .embs-rest-word,
+    .embs-card.is-active .embs-rest-word {
+      max-width: 440px;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .embs-card-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.36s ease 0.1s,
+        transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+    }
+
+    .embs-card-body-inner {
+      overflow: hidden;
+    }
+
+    .embs-card:hover .embs-card-body,
+    .embs-card.is-active .embs-card-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .embs-card-desc {
+      margin-top: 18px;
+      font-size: 1.05rem;
+      line-height: 1.66;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 46ch;
+    }
+
+    /* =====================================================================
+       SECTION 3: TRUSTED BY — Institutional & Partner Marquee
+       ===================================================================== */
+    .trusted-section {
+      background: rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid var(--border);
+      padding: 68px 0 76px;
+      overflow: hidden;
+    }
+
+    .trusted-header {
+      max-width: 1320px;
+      margin: 0 auto 38px;
+      padding: 0 28px;
+      text-align: center;
+    }
+
+    .trusted-header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ieee-navy);
+    }
+
+    .marquee-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeScroll 38s linear infinite;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+      padding-right: 64px;
+      flex-shrink: 0;
+    }
+
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .logo-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 68px;
+      min-width: 110px;
+      padding: 0 12px;
+      flex-shrink: 0;
+      filter: grayscale(100%) contrast(1.05);
+      opacity: 0.74;
+      transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .logo-slot:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .logo-slot img {
+      max-height: 52px;
+      max-width: 165px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .logo-slot.is-square img {
+      max-height: 58px;
+      border-radius: 6px;
+    }
+
+    .logo-wordmark-mock {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 1.25rem;
+      color: #007a7a;
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-wordmark-mock small {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* =====================================================================
+       SECTION 4: WHAT WE DO — Polaroids (Idea 1: Wire vs Idea 2: Bundle)
+       ===================================================================== */
+    .what-we-do-section {
+      position: relative;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 20%, rgba(119, 37, 131, 0.045) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 85% 80%, rgba(0, 156, 166, 0.05) 0%, transparent 65%),
+        rgba(244, 246, 249, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wwd-top {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 76px 28px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .wwd-top h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ieee-navy);
+      line-height: 1.06;
+    }
+
+    .wwd-mode-pills {
+      display: inline-flex;
+      padding: 4px;
+      background: #e6ebf2;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .wwd-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wwd-mode-btn.is-selected {
+      background: #ffffff;
+      color: var(--ieee-navy);
+      box-shadow: 0 2px 8px rgba(15, 28, 46, 0.09);
+    }
+
+    /* Shared Polaroid Print Style */
+    .polaroid {
+      background: #fdfcf9;
+      padding: 14px 14px 50px;
+      border-radius: 4px;
+      box-shadow:
+        0 18px 38px rgba(15, 28, 46, 0.14),
+        0 3px 10px rgba(15, 28, 46, 0.07);
+      text-decoration: none;
+      color: var(--ink);
+      display: block;
+      position: relative;
+      transition: box-shadow 0.28s ease;
+    }
+
+    .polaroid:hover {
+      box-shadow:
+        0 26px 48px rgba(15, 28, 46, 0.24),
+        0 0 0 2px var(--embs-purple);
+    }
+
+    .polaroid-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #dce3ec;
+    }
+
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid:hover .polaroid-photo-wrap img {
+      transform: scale(1.05);
+    }
+
+    .polaroid-footer {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .polaroid-label {
+      font-family: var(--font-hand);
+      font-size: 1.72rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #162436;
+    }
+
+    .polaroid-route {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--embs-purple);
+    }
+
+    /* ---------------- IDEA 1: WIRE / CLOTHESLINE SCROLL ---------------- */
+    .wwd-variant {
+      display: none;
+    }
+    .wwd-variant.is-visible {
+      display: block;
+    }
+
+    .wire-runway {
+      position: relative;
+      height: 300vh;
+    }
+
+    .wire-sticky {
+      position: sticky;
+      top: 74px;
+      height: calc(100svh - 74px);
+      min-height: 620px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 52px;
+    }
+
+    .wire-stage {
+      position: relative;
+      width: 100%;
+      height: 610px;
+      user-select: none;
+    }
+
+    .wire-stage a,
+    .wire-stage img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    .wire-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wire-polaroid-anchor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: min(440px, 78vw);
+      transform-origin: top center;
+      will-change: transform, opacity;
+      z-index: 3;
+    }
+
+    .wire-polaroid-anchor .polaroid {
+      padding: 18px 18px 68px;
+    }
+
+    .wire-polaroid-anchor .polaroid-footer {
+      bottom: 14px;
+      left: 18px;
+      right: 18px;
+    }
+
+    .wire-polaroid-anchor .polaroid-label {
+      font-size: 2.3rem;
+    }
+
+    .wire-polaroid-anchor .polaroid-route {
+      font-size: 0.84rem;
+    }
+
+    .clothespin {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 44px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #b88a56 0%, #deb682 48%, #9d703f 100%);
+      box-shadow: 0 5px 10px rgba(15, 28, 46, 0.25);
+      z-index: 6;
+    }
+
+    .clothespin::after {
+      content: '';
+      position: absolute;
+      top: 19px;
+      left: -2px;
+      right: -2px;
+      height: 5px;
+      background: #475569;
+      border-radius: 2px;
+    }
+
+    /* Silent thin progress rail with zero instructional text */
+    .wire-progress-bar {
+      position: absolute;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .wire-track-rail {
+      width: 200px;
+      height: 4px;
+      border-radius: 999px;
+      background: #d7dfe9;
+      overflow: hidden;
+    }
+
+    .wire-track-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--embs-purple);
+      border-radius: 999px;
+    }
+
+    /* ---------------- IDEA 2: BUNDLE / STACKED DECK SCROLL ---------------- */
+    .bundle-runway {
+      position: relative;
+      height: 310vh;
+    }
+
+    .bundle-sticky {
+      position: sticky;
+      top: 74px;
+      height: calc(100svh - 74px);
+      min-height: 560px;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 28px 86px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .bundle-info {
+      max-width: 460px;
+    }
+
+    .bundle-counter {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--embs-purple);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bundle-title {
+      margin-top: 10px;
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.4vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ieee-navy);
+      line-height: 1.08;
+    }
+
+    .bundle-desc {
+      margin-top: 14px;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .bundle-cta {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      background: var(--ieee-navy);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .bundle-cta:hover {
+      background: var(--embs-purple);
+      transform: translateY(-1px);
+    }
+
+    .bundle-nav-row {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bundle-arrow-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ieee-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .bundle-arrow-btn:hover {
+      border-color: var(--embs-purple);
+      background: var(--embs-purple);
+      color: #ffffff;
+    }
+
+    .bundle-dots {
+      display: flex;
+      gap: 7px;
+      margin-left: 8px;
+    }
+
+    .bundle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: none;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .bundle-dot.is-active {
+      width: 24px;
+      background: var(--embs-purple);
+    }
+
+    .bundle-deck-stage {
+      position: relative;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+    }
+
+    .bundle-card-wrap {
+      position: absolute;
+      width: min(344px, 82vw);
+      will-change: transform, opacity;
+      transform-origin: center 80%;
+    }
+
+    /* =====================================================================
+       SECTION 5: BLACKBOARD FINALE — Real Scrappy Chalk Plates + Half-Arc Eraser
+       ===================================================================== */
+    .board-runway {
+      position: relative;
+      height: 270vh;
+      background: rgba(13, 25, 38, 0.76);
+      color: #f8fafc;
+    }
+
+    .board-sticky {
+      position: sticky;
+      top: 74px;
+      height: calc(100svh - 74px);
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px 72px;
+      background: radial-gradient(ellipse 70% 60% at 50% 48%, rgba(0, 98, 155, 0.18) 0%, transparent 70%);
+    }
+
+    .chalkboard-frame {
+      position: relative;
+      width: min(1060px, 100%);
+      aspect-ratio: 16 / 9;
+      max-height: calc(100svh - 190px);
+      border-radius: 10px;
+      color: #f8fafc;
+      border: 14px solid #6b4423;
+      box-shadow:
+        inset 0 0 0 2px #442913,
+        0 34px 68px rgba(0, 0, 0, 0.56);
+      background-color: #172c23;
+      overflow: visible;
+    }
+
+    .chalk-tray {
+      position: absolute;
+      bottom: -24px;
+      left: 6%;
+      right: 6%;
+      height: 18px;
+      background: linear-gradient(180deg, #8c5c32 0%, #5c391b 100%);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      z-index: 12;
+      display: flex;
+      align-items: flex-start;
+      padding: 0 42px;
+      gap: 18px;
+    }
+
+    .chalk-stick {
+      height: 7px;
+      border-radius: 3px;
+      margin-top: -5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+    .chalk-stick.white { width: 52px; background: #f1f5f9; }
+    .chalk-stick.purple { width: 38px; background: #d8a4e3; }
+    .chalk-stick.teal { width: 44px; background: #8ce3e8; }
+
+    .sticky-note {
+      position: absolute;
+      left: -30px;
+      width: 68px;
+      padding: 9px 7px;
+      font-family: var(--font-hand);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.05;
+      color: #1e293b;
+      box-shadow: 3px 6px 14px rgba(0, 0, 0, 0.35);
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    .sticky-note.cu-note {
+      top: 22%;
+      background: #fef08a;
+      transform: rotate(-7deg);
+    }
+
+    .sticky-note.memo-note {
+      top: 52%;
+      background: #e9d5ff;
+      transform: rotate(5deg);
+    }
+
+    .board-surface {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #172c23;
+    }
+
+    /* Layer 1: Authentic scrappy equations plate (clipped radially along the eraser arc) */
+    .board-equations-layer {
+      position: absolute;
+      inset: 0;
+      will-change: clip-path;
+      z-index: 2;
+    }
+
+    .board-plate-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Layer 2: Authentic scrappy "Join EMBS!" plate + real clickable CTAs underneath */
+    .board-reveal-layer {
+      position: absolute;
+      inset: 0;
+      will-change: clip-path;
+      z-index: 3;
+    }
+
+    .join-board-actions {
+      position: absolute;
+      left: 50%;
+      bottom: 15%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: min(520px, 86%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .join-board-actions.is-ready {
+      pointer-events: auto;
+    }
+
+    .btn-chalk-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 26px;
+      border-radius: 10px;
+      background: var(--embs-purple);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-chalk-primary:hover {
+      background: #8e2e9c;
+      transform: translateY(-2px);
+    }
+
+    .btn-chalk-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 50px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background: rgba(15, 28, 46, 0.45);
+      color: #f8fafc;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-chalk-ghost:hover {
+      background: rgba(15, 28, 46, 0.72);
+      border-color: #ffffff;
+    }
+
+    /* Half-Arc Swinging Real Felt Eraser pivoted far below the board */
+    .eraser-arm {
+      position: absolute;
+      left: 50%;
+      top: 230%;
+      width: 0;
+      height: 0;
+      z-index: 15;
+      pointer-events: none;
+      transform: rotate(-48deg);
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+
+    .eraser-head {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      width: clamp(104px, 11.5vw, 136px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eraser-dust-trail {
+      position: absolute;
+      left: 45%;
+      top: -10%;
+      width: 150px;
+      height: 115%;
+      background: radial-gradient(ellipse at left center, rgba(241, 245, 249, 0.26) 0%, rgba(241, 245, 249, 0.06) 55%, transparent 80%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .eraser-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(10px 18px 22px rgba(0, 0, 0, 0.6));
+      user-select: none;
+    }
+
+    /* Read-only visual progress rail matching the wire section (not draggable) */
+    .board-progress-bar {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .board-track-rail {
+      width: 200px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .board-track-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--embs-purple);
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       FOOTER — Official IEEE EMBS CUSB Compliance Footer
+       ===================================================================== */
+    .site-footer {
+      background: rgba(0, 40, 85, 0.92);
+      color: rgba(235, 243, 248, 0.86);
+      padding: 64px 28px 116px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-logo-pill {
+      display: inline-block;
+      background: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo-pill img {
+      height: 36px;
+      display: block;
+    }
+
+    .footer-col h3 {
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.9rem;
+    }
+
+    .footer-col a {
+      text-decoration: none;
+      color: rgba(235, 243, 248, 0.78);
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 44px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(235, 243, 248, 0.68);
+    }
+
+    /* =====================================================================
+       Toast notification for mock route redirects + Prototype Switcher Bar
+       ===================================================================== */
+    .route-toast {
+      position: fixed;
+      top: 90px;
+      right: 24px;
+      z-index: 95;
+      background: var(--ieee-navy);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .route-toast.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .route-toast code {
+      font-family: var(--font-mono);
+      background: rgba(255, 255, 255, 0.15);
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: #e4b6ee;
+    }
+
+    .proto-switcher {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      color: #f8fafc;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+      font-size: 0.8rem;
+    }
+
+    .proto-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .proto-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .proto-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--embs-purple);
+      color: #ffffff;
+    }
+
+    .proto-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .proto-arrow:hover {
+      background: var(--embs-purple);
+    }
+
+    .proto-label {
+      font-weight: 600;
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       Responsive Rules (Tablet & Mobile 390px)
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .site-header { height: 62px; }
+      .nav-inner { padding: 0 18px; }
+      .brand-link img { height: 32px; }
+      .btn-portal { height: 36px; padding: 0 13px; font-size: 0.82rem; }
+      .nav-links { display: none; }
+
+      .hero {
+        min-height: calc(100svh - 62px);
+        align-items: stretch;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        min-height: calc(100svh - 62px);
+        padding: 0 20px;
+        gap: 0;
+        align-content: space-between;
+      }
+      .hero-copy {
+        padding: 24px 0 14px;
+      }
+      .hero-title {
+        font-size: clamp(2.45rem, 11vw, 3.35rem);
+        line-height: 1.01;
+      }
+      .hero-desc {
+        margin-top: 14px;
+        font-size: 0.95rem;
+        line-height: 1.58;
+      }
+      .hero-ctas {
+        margin-top: 20px;
+        gap: 10px;
+      }
+      .btn-primary,
+      .btn-secondary {
+        height: 44px;
+        padding: 0 18px;
+        font-size: 0.88rem;
+      }
+      .hero-proof-strip {
+        margin-top: 20px;
+        padding-top: 14px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .proof-value { font-size: 1.12rem; }
+      .proof-label { font-size: 0.74rem; }
+
+      /* Mobile first-viewport full-bleed interactive helix band */
+      .helix-stage {
+        height: 320px;
+        min-height: 290px;
+        margin: 0 -20px;
+        width: calc(100% + 40px);
+        overflow: hidden;
+        touch-action: pan-y;
+      }
+      .ieee-helix-canvas {
+        left: 0;
+        width: 100%;
+      }
+      .glitch-slot {
+        width: calc(var(--gw, 122px) * 0.72);
+      }
+      .helix-stage.mode-expandnodes .dna-photo-node:hover,
+      .helix-stage.mode-expandnodes .dna-photo-node:focus-visible,
+      .helix-stage.mode-expandnodes .dna-photo-node.is-active {
+        border-width: 3px;
+      }
+      .node-expand-caption {
+        padding: 0 16px 12px;
+      }
+      .node-expand-title {
+        font-size: 0.78rem;
+      }
+      .node-expand-tag {
+        font-size: 0.62rem;
+      }
+      .node-polaroid-popover {
+        width: 186px;
+        padding: 8px 8px 38px;
+      }
+      .node-polaroid-title {
+        font-size: 1.28rem;
+      }
+
+      /* Mobile Polaroids Wire: Horizontal Touch Swipe (no vertical scroll-hijack) */
+      .wwd-top {
+        padding: 54px 20px 10px;
+      }
+      .wire-runway {
+        height: auto;
+      }
+      .wire-sticky {
+        position: relative;
+        top: auto;
+        height: auto;
+        min-height: 0;
+        padding: 8px 0 56px;
+      }
+      .wire-stage {
+        height: 410px;
+        touch-action: pan-y;
+        cursor: grab;
+      }
+      .wire-stage.is-dragging {
+        cursor: grabbing;
+      }
+      .wire-polaroid-anchor {
+        width: min(296px, 74vw);
+      }
+      .wire-polaroid-anchor .polaroid {
+        padding: 13px 13px 52px;
+      }
+      .wire-polaroid-anchor .polaroid-footer {
+        bottom: 10px;
+        left: 14px;
+        right: 14px;
+      }
+      .wire-polaroid-anchor .polaroid-label {
+        font-size: 1.85rem;
+      }
+      .wire-polaroid-anchor .polaroid-route {
+        font-size: 0.75rem;
+      }
+      .clothespin {
+        top: -16px;
+        width: 19px;
+        height: 36px;
+      }
+      .clothespin::after {
+        top: 15px;
+        height: 4px;
+      }
+      .wire-progress-bar {
+        bottom: 18px;
+      }
+
+      .embs-accordion {
+        flex-direction: column;
+        height: auto;
+        min-height: 700px;
+      }
+      .embs-card {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        min-height: 132px;
+        padding: 26px 22px;
+      }
+      .embs-card.is-active {
+        min-height: 270px;
+      }
+      .embs-card-bg {
+        width: 100%;
+        height: max(100%, 310px);
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .bundle-sticky {
+        top: 62px;
+        height: calc(100svh - 62px);
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 16px 20px 88px;
+      }
+      .bundle-deck-stage {
+        height: 330px;
+      }
+      .sticky-note { display: none; }
+      .board-sticky {
+        top: 62px;
+        height: calc(100svh - 62px);
+        padding: 16px 14px 86px;
+      }
+      .chalkboard-frame {
+        border-width: 9px;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+      }
+      .join-board-actions {
+        bottom: 10%;
+        gap: 8px;
+      }
+      .btn-chalk-primary,
+      .btn-chalk-ghost {
+        height: 40px;
+        padding: 0 14px;
+        font-size: 0.82rem;
+      }
+      .board-track-rail {
+        width: 150px;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .proto-switcher {
+        max-width: calc(100vw - 14px);
+        font-size: 0.7rem;
+        gap: 6px;
+        padding: 5px 8px;
+      }
+      .proto-tag { display: none; }
+      .proto-arrow { width: 24px; height: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Continuous Full-Page Hidden Background IEEE EMBS Helix Spine -->
+  <div class="site-helix-backdrop" aria-hidden="true">
+    <div class="site-helix-column" id="site-helix-column"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand-link" aria-label="IEEE EMBS Cairo University Home">
+        <img src="assets/ieee-embs-logo.png" alt="IEEE Cairo University EMBS" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#what-is-embs">About</a></li>
+        <li><a href="#what-we-do">Committees</a></li>
+        <li><a href="#what-we-do">Events</a></li>
+        <li><a href="#what-we-do">Activities</a></li>
+        <li><a href="#join-board" data-mock-route="/leaderboards">Leaderboards</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#top" class="btn-portal" data-mock-route="https://portal.embs.ieeecusb.org">
+          <span>Member Portal</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         SECTION 1: HERO — Sculptural DNA Helix + Ephemeral Appearing Photos
+         =================================================================== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            You make us
+            <span class="accent-phrase">who we are.</span>
+          </h1>
+          <p class="hero-desc">
+            Egypt's first IEEE Engineering in Medicine and Biology Society Student Branch Chapter at Cairo University. Twelve specialized committees building real biomedical systems, hosting flagship summits, and pushing student research forward.
+          </p>
+          <div class="hero-ctas">
+            <a href="#what-is-embs" class="btn-primary">
+              <span>Discover EMBS</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#what-we-do" class="btn-secondary" data-mock-route="/leaderboards">
+              <span>Live Leaderboards</span>
+            </a>
+          </div>
+          <div class="hero-proof-strip">
+            <div class="proof-item">
+              <span class="proof-value">1st</span>
+              <span class="proof-label">EMBS in Egypt</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-value">12</span>
+              <span class="proof-label">Committees</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-value">S23 to S27</span>
+              <span class="proof-label">Active Seasons</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-height Monumental IEEE EMBS Graphic DNA Helix + Depth-Interleaved Photos & Photo Nodes -->
+        <div class="helix-stage" id="helix-stage" aria-label="IEEE EMBS DNA double helix">
+          <div class="ephemeral-layer ephemeral-layer-back" id="ephemeral-layer-back"></div>
+          <canvas class="ieee-helix-canvas" id="ieee-helix-canvas" aria-hidden="true"></canvas>
+          <div class="ephemeral-layer ephemeral-layer-front" id="ephemeral-layer-front"></div>
+          <div class="photo-nodes-layer" id="photo-nodes-layer">
+            <div class="node-polaroid-popover" id="node-polaroid-popover" aria-hidden="true">
+              <div class="node-polaroid-img-wrap"><img id="node-polaroid-img" src="" alt="" /></div>
+              <div class="node-polaroid-caption">
+                <span class="node-polaroid-title" id="node-polaroid-title"></span>
+                <span class="node-polaroid-tag" id="node-polaroid-tag"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: TRUSTED BY — Scrolling Partner & Institutional Logos
+         =================================================================== -->
+    <section class="trusted-section" aria-label="Trusted by">
+      <div class="trusted-header">
+        <h2>Trusted by</h2>
+      </div>
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <!-- Half 1 (2 full logo sets so even 2560px ultrawide monitors stay 100% filled) -->
+          <div class="marquee-group">
+            <div class="logo-slot" title="SBME Cairo University"><img src="assets/sbme-logo-2.png" alt="SBME Cairo University" /></div>
+            <div class="logo-slot" title="Cairo University"><img src="assets/cairo-university-logo.png" alt="Cairo University" /></div>
+            <div class="logo-slot" title="Faculty of Engineering, Cairo University"><img src="assets/engineering-faculty-logo.png" alt="Faculty of Engineering, Cairo University" /></div>
+            <div class="logo-slot" title="Siemens Healthineers (Mock placeholder from sketch)">
+              <span class="logo-wordmark-mock">SIEMENS<small>Healthineers · Mock</small></span>
+            </div>
+            <div class="logo-slot" title="CUBES Summit"><img src="assets/cubes-logo.png" alt="CUBES" /></div>
+            <div class="logo-slot is-square" title="GESCA"><img src="assets/gesca-silver.jpeg" alt="GESCA" /></div>
+            <div class="logo-slot" title="IEEE EMBS Cairo University"><img src="assets/ieee-embs-logo.png" alt="IEEE EMBS" /></div>
+            <div class="logo-slot" aria-hidden="true"><img src="assets/sbme-logo-2.png" alt="" /></div>
+            <div class="logo-slot" aria-hidden="true"><img src="assets/cairo-university-logo.png" alt="" /></div>
+            <div class="logo-slot" aria-hidden="true"><img src="assets/engineering-faculty-logo.png" alt="" /></div>
+            <div class="logo-slot" aria-hidden="true">
+              <span class="logo-wordmark-mock">SIEMENS<small>Healthineers · Mock</small></span>
+            </div>
+            <div class="logo-slot" aria-hidden="true"><img src="assets/cubes-logo.png" alt="" /></div>
+            <div class="logo-slot is-square" aria-hidden="true"><img src="assets/gesca-silver.jpeg" alt="" /></div>
+            <div class="logo-slot" aria-hidden="true"><img src="assets/ieee-embs-logo.png" alt="" /></div>
+          </div>
+          <!-- Half 2 (exact pixel-identical clone of Half 1 for zero-snap -50% loop) -->
+          <div class="marquee-group" aria-hidden="true">
+            <div class="logo-slot"><img src="assets/sbme-logo-2.png" alt="" /></div>
+            <div class="logo-slot"><img src="assets/cairo-university-logo.png" alt="" /></div>
+            <div class="logo-slot"><img src="assets/engineering-faculty-logo.png" alt="" /></div>
+            <div class="logo-slot"><span class="logo-wordmark-mock">SIEMENS<small>Healthineers · Mock</small></span></div>
+            <div class="logo-slot"><img src="assets/cubes-logo.png" alt="" /></div>
+            <div class="logo-slot is-square"><img src="assets/gesca-silver.jpeg" alt="" /></div>
+            <div class="logo-slot"><img src="assets/ieee-embs-logo.png" alt="" /></div>
+            <div class="logo-slot"><img src="assets/sbme-logo-2.png" alt="" /></div>
+            <div class="logo-slot"><img src="assets/cairo-university-logo.png" alt="" /></div>
+            <div class="logo-slot"><img src="assets/engineering-faculty-logo.png" alt="" /></div>
+            <div class="logo-slot"><span class="logo-wordmark-mock">SIEMENS<small>Healthineers · Mock</small></span></div>
+            <div class="logo-slot"><img src="assets/cubes-logo.png" alt="" /></div>
+            <div class="logo-slot is-square"><img src="assets/gesca-silver.jpeg" alt="" /></div>
+            <div class="logo-slot"><img src="assets/ieee-embs-logo.png" alt="" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: WHAT IS EMBS — 4 Expanding Full-Height Gradient Cards
+         =================================================================== -->
+    <section class="embs-section" id="what-is-embs" aria-label="What is EMBS">
+      <div class="embs-header-bar">
+        <h2>What is EMBS</h2>
+      </div>
+
+      <div class="embs-accordion" id="embs-accordion">
+        <article class="embs-card" data-letter="E" tabindex="0">
+          <img class="embs-card-bg" src="assets/embs-e-engineering.jpg" alt="Biomedical prosthetic robotic arm on engineering workbench" />
+          <div class="embs-card-gradient"></div>
+          <div class="embs-letter-row"><span class="embs-big-letter">E</span><span class="embs-rest-word">ngineering</span></div>
+          <div class="embs-card-body">
+            <div class="embs-card-body-inner">
+              <p class="embs-card-desc">
+                Turning biomedical theory into hardware, embedded prosthetics, medical AI models, and full-stack software built by Cairo University engineers.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="embs-card" data-letter="M" tabindex="0">
+          <img class="embs-card-bg" src="assets/embs-m-medicine.jpg" alt="Clinical MRI and diagnostic imaging suite" />
+          <div class="embs-card-gradient"></div>
+          <div class="embs-letter-row"><span class="embs-big-letter">M</span><span class="embs-rest-word">edicine</span></div>
+          <div class="embs-card-body">
+            <div class="embs-card-body-inner">
+              <p class="embs-card-desc">
+                Grounding every technical project in real clinical workflows, diagnostic imaging systems, hospital equipment planning, and patient impact.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="embs-card" data-letter="B" tabindex="0">
+          <img class="embs-card-bg" src="assets/embs-b-biology.jpg" alt="Optical fluorescence microscope in biomedical lab" />
+          <div class="embs-card-gradient"></div>
+          <div class="embs-letter-row"><span class="embs-big-letter">B</span><span class="embs-rest-word">iology</span></div>
+          <div class="embs-card-body">
+            <div class="embs-card-body-inner">
+              <p class="embs-card-desc">
+                Studying neural signals, cellular mechanics, and human physiology through research reading circles and graduation-level prototypes.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="embs-card is-active" data-letter="S" tabindex="0">
+          <img class="embs-card-bg" src="assets/embs-s-society.webp" alt="IEEE EMBS Cairo University student chapter group photo by the Nile" />
+          <div class="embs-card-gradient"></div>
+          <div class="embs-letter-row"><span class="embs-big-letter">S</span><span class="embs-rest-word">ociety</span></div>
+          <div class="embs-card-body">
+            <div class="embs-card-body-inner">
+              <p class="embs-card-desc">
+                A student-led community connecting Cairo University talent with global IEEE networks, industry mentors, and lifelong teammates.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: WHAT WE DO — Polaroids (Switchable Idea 1 vs Idea 2)
+         =================================================================== -->
+    <section class="what-we-do-section" id="what-we-do" aria-label="What we do">
+      <div class="wwd-top">
+        <h2>What we do</h2>
+        <div class="wwd-mode-pills" role="tablist" aria-label="Polaroid animation concept">
+          <button type="button" class="wwd-mode-btn is-selected" data-set-variant="wire" role="tab" aria-selected="true">Idea 1: Wire Clothesline</button>
+          <button type="button" class="wwd-mode-btn" data-set-variant="bundle" role="tab" aria-selected="false">Idea 2: Polaroid Bundle</button>
+        </div>
+      </div>
+
+      <!-- IDEA 1: Polaroids strung along a sagging wire -->
+      <div class="wwd-variant is-visible" id="variant-wire">
+        <div class="wire-runway" id="wire-runway">
+          <div class="wire-sticky">
+            <div class="wire-stage" id="wire-stage">
+              <svg class="wire-svg" viewBox="0 0 1440 610" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 0 26 Q 720 122 1440 26" fill="none" stroke="#2c3e55" stroke-width="3" stroke-linecap="round" />
+                <path d="M 0 29 Q 720 125 1440 29" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1" />
+              </svg>
+            </div>
+
+            <div class="wire-progress-bar" aria-hidden="true">
+              <div class="wire-track-rail"><div class="wire-track-fill" id="wire-track-fill"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDEA 2: Stacked Polaroid bundle flipping through with scroll -->
+      <div class="wwd-variant" id="variant-bundle">
+        <div class="bundle-runway" id="bundle-runway">
+          <div class="bundle-sticky">
+            <div class="bundle-info">
+              <div class="bundle-counter" id="bundle-counter">01 / 05</div>
+              <h3 class="bundle-title" id="bundle-title">Events</h3>
+              <p class="bundle-desc" id="bundle-desc"></p>
+              <a href="#what-we-do" class="bundle-cta" id="bundle-cta" data-mock-route="/events">
+                <span id="bundle-cta-label">Explore Events</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <div class="bundle-nav-row">
+                <button type="button" class="bundle-arrow-btn" id="bundle-prev" aria-label="Previous Polaroid">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="bundle-arrow-btn" id="bundle-next" aria-label="Next Polaroid">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <div class="bundle-dots" id="bundle-dots"></div>
+              </div>
+            </div>
+
+            <div class="bundle-deck-stage" id="bundle-deck-stage"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: BLACKBOARD FINALE — Real Scrappy Plates + Half-Arc Eraser
+         =================================================================== -->
+    <section class="board-runway" id="join-board" aria-label="Join EMBS">
+      <div class="board-sticky">
+        <div class="chalkboard-frame" id="chalkboard-frame">
+          <div class="sticky-note cu-note" aria-hidden="true">CU<br/>SBME</div>
+          <div class="sticky-note memo-note" aria-hidden="true">Note:<br/>S26/27</div>
+
+          <div class="board-surface" id="board-surface">
+            <!-- LAYER 1: Authentic scrappy university equations chalkboard -->
+            <div class="board-equations-layer" id="board-equations-layer">
+              <img class="board-plate-img" src="assets/chalkboard-equations.jpg" alt="Classroom blackboard filled with handwritten math and biomedical engineering equations" />
+            </div>
+
+            <!-- LAYER 2: Authentic wiped slate revealing scrappy "Join EMBS!" + doodles -->
+            <div class="board-reveal-layer" id="board-reveal-layer">
+              <img class="board-plate-img" src="assets/chalkboard-join-embs.jpg" alt="Hand-chalked Join EMBS! with sketchy underlines, stars, and rocket doodles on a wiped blackboard" />
+              <div class="join-board-actions" id="join-board-actions">
+                <a href="#join-board" class="btn-chalk-primary" data-mock-route="/join (Recruitment Form)">
+                  <span>Apply for Season 26/27</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a href="#what-we-do" class="btn-chalk-ghost" data-mock-route="/committees">
+                  <span>Explore 12 Committees</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single-Sweep Half-Arc Real Oak-Backed Felt Eraser (felt facing board) -->
+          <div class="eraser-arm" id="eraser-arm" aria-hidden="true">
+            <div class="eraser-head" id="eraser-head">
+              <div class="eraser-dust-trail"></div>
+              <img class="eraser-photo" src="assets/chalk-eraser-back.png" alt="" />
+            </div>
+          </div>
+
+          <div class="chalk-tray" aria-hidden="true">
+            <div class="chalk-stick white"></div>
+            <div class="chalk-stick purple"></div>
+            <div class="chalk-stick teal"></div>
+          </div>
+        </div>
+
+        <div class="board-progress-bar" aria-hidden="true">
+          <div class="board-track-rail"><div class="board-track-fill" id="board-track-fill"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo-pill">
+          <img src="assets/ieee-embs-logo.png" alt="IEEE Cairo University EMBS" />
+        </div>
+        <p style="max-width: 38ch; font-size: 0.92rem; line-height: 1.65;">
+          IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter. Faculty of Engineering, Giza, Egypt.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>Chapter</h3>
+        <ul>
+          <li><a href="#what-is-embs">About Us</a></li>
+          <li><a href="#what-we-do" data-mock-route="/committees">Committees</a></li>
+          <li><a href="#what-we-do" data-mock-route="/events">Events &amp; CUBES</a></li>
+          <li><a href="#what-we-do" data-mock-route="/activities">Activities</a></li>
+          <li><a href="#join-board" data-mock-route="/leaderboards">Leaderboards</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>IEEE &amp; Portal</h3>
+        <ul>
+          <li><a href="#top" data-mock-route="https://portal.embs.ieeecusb.org">Member &amp; HR Portal</a></li>
+          <li><a href="https://www.embs.org" target="_blank" rel="noreferrer">IEEE EMBS Global</a></li>
+          <li><a href="https://www.ieee.org" target="_blank" rel="noreferrer">IEEE.org</a></li>
+          <li><a href="https://www.ieee.org/security-privacy.html" target="_blank" rel="noreferrer">IEEE Privacy Policy</a></li>
+          <li><a href="https://www.ieee.org/about/corporate/governance/p9-26.html" target="_blank" rel="noreferrer">Non-Discrimination Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>IEEE EMBS Cairo University Student Branch Chapter · Interactive UI Prototype</span>
+      <span>embs.ieeecusb.org · portal.embs.ieeecusb.org</span>
+    </div>
+  </footer>
+
+  <!-- Mock Route Navigation Toast -->
+  <div class="route-toast" id="route-toast" role="status" aria-live="polite">
+    <span>Prototype link →</span>
+    <code id="route-toast-path">/events</code>
+  </div>
+
+  <!-- Floating Prototype Switcher (Hero hover style + Polaroids scroll style) -->
+  <div class="proto-switcher" role="region" aria-label="Prototype variant switcher">
+    <span class="proto-tag">PROTOTYPE</span>
+    <div class="proto-group">
+      <button type="button" class="proto-arrow" id="hero-toggle-prev" aria-label="Previous hero image style">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span class="proto-label" id="hero-mode-label">Hero: Glitch</span>
+      <button type="button" class="proto-arrow" id="hero-toggle-next" aria-label="Next hero image style">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <span class="proto-divider" aria-hidden="true"></span>
+    <div class="proto-group">
+      <button type="button" class="proto-arrow" id="proto-prev" aria-label="Previous Polaroid concept">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span class="proto-label" id="proto-label">Polaroids: Wire</span>
+      <button type="button" class="proto-arrow" id="proto-next" aria-label="Next Polaroid concept">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       0. MOCK ROUTE TOAST
+       ===================================================================== */
+    const toastEl = document.getElementById('route-toast');
+    const toastPathEl = document.getElementById('route-toast-path');
+    let toastTimer;
+
+    function showRouteToast(path) {
+      toastPathEl.textContent = path;
+      toastEl.classList.add('is-shown');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-shown'), 2400);
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-mock-route]');
+      if (!target) return;
+      e.preventDefault();
+      showRouteToast(target.getAttribute('data-mock-route'));
+    });
+
+    /* =====================================================================
+       1. MONUMENTAL IEEE EMBS GRAPHIC DNA HELIX (STATIC) + FIXED-POSITION HOVER REVEAL
+          - Helix does not react to cursor movement.
+          - 9 curated images live at fixed coordinates across the helix stage.
+          - Hovering over the same spot always reveals the same images in the same positions.
+          - Generous activation radius reveals multiple images around the cursor at once.
+          - Mode "glitch": 0deg aligned, sharp 0px corners, solid black -> rapid blend to photo
+            (no white flash), exits back to black square and cuts out.
+          - Mode "soft": rounded, gently tilted, soft blur fade in & out.
+       ===================================================================== */
+    const HERO_MODES = [
+      { key: 'expandnodes', label: 'Hero: Expanding Nodes' },
+      { key: 'photonodes',  label: 'Hero: Polaroid Nodes' },
+      { key: 'glitch',      label: 'Hero: Digital Glitch' },
+      { key: 'lens',        label: 'Hero: Optical Shutter' },
+      { key: 'pinboard',    label: 'Hero: Lab Pinboard' },
+      { key: 'soft',        label: 'Hero: Soft Pop' }
+    ];
+
+    const initialHeroParam = new URLSearchParams(window.location.search).get('hero');
+    let activeHeroMode = HERO_MODES.some((m) => m.key === initialHeroParam) ? initialHeroParam : 'expandnodes';
+
+    function isNodeHeroMode(mode) {
+      return mode === 'photonodes' || mode === 'expandnodes';
+    }
+
+    (function initIeeeGraphicHelix() {
+      const canvas = document.getElementById('ieee-helix-canvas');
+      const ctx = canvas.getContext('2d');
+      const stage = document.getElementById('helix-stage');
+      const backLayer = document.getElementById('ephemeral-layer-back');
+      const frontLayer = document.getElementById('ephemeral-layer-front');
+      const photoNodesLayer = document.getElementById('photo-nodes-layer');
+      const nodePopover = document.getElementById('node-polaroid-popover');
+      const nodePopoverImg = document.getElementById('node-polaroid-img');
+      const nodePopoverTitle = document.getElementById('node-polaroid-title');
+      const nodePopoverTag = document.getElementById('node-polaroid-tag');
+
+      // Authentic repeating IEEE EMBS flat 2D graphic DNA motif rendered on a single
+      // Retina DPR <canvas> for true subpixel 60/120fps motion with zero DOM/layout writes per frame.
+      const VIEW_W = 460;
+      const VIEW_H = 1160;
+      const CX = 230;
+      const STEP_Y = 76;
+      const ROWS = 24; // 3 full 2pi cycles so the diagonal helix bleeds past top & bottom with zero seam
+      const DOT_R = 25.5;
+      const BAR_STROKE = 23;
+      const GAP = 42;
+      const MAX_HALF_SPAN = 178;
+      const GAP_OFFSET = DOT_R + GAP * 0.55;
+      const TILT_DEG = -2.6;
+      const TAU = Math.PI * 2;
+      const COLOR_BLUE = '#00629b';
+      const COLOR_PURPLE = '#772583';
+      const COLOR_SEP = '#f3f6fb';
+
+      const CYCLE = [
+        { type: 'cross' },
+        { type: 'pair', blueSide: 'left',  halfSpan: 92  },
+        { type: 'pair', blueSide: 'left',  halfSpan: 178 },
+        { type: 'pair', blueSide: 'left',  halfSpan: 92  },
+        { type: 'cross' },
+        { type: 'pair', blueSide: 'right', halfSpan: 92  },
+        { type: 'pair', blueSide: 'right', halfSpan: 178 },
+        { type: 'pair', blueSide: 'right', halfSpan: 92  }
+      ];
+
+      // Build seamless repeating SVG tile for the dim top-to-bottom page-wide helix spine
+      // aligned pixel-for-pixel with the hero helix's center X axis.
+      const siteHelixCol = document.getElementById('site-helix-column');
+      const TILE_H = CYCLE.length * STEP_Y; // 8 * 76 = 608px seamless vertical repeat
+      let tileMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 ${TILE_H}" width="460" height="${TILE_H}">`;
+      for (let i = 0; i < CYCLE.length; i++) {
+        const spec = CYCLE[(i + 6) % CYCLE.length];
+        const y = STEP_Y * 0.5 + i * STEP_Y;
+        if (spec.type === 'cross') {
+          tileMarkup += `<circle cx="${CX}" cy="${y}" r="${DOT_R}" fill="#772583"/>`;
+        } else {
+          const leftX = CX - spec.halfSpan;
+          const rightX = CX + spec.halfSpan;
+          if (spec.blueSide === 'left') {
+            const barEndX = rightX - GAP_OFFSET;
+            tileMarkup += `<g transform="rotate(${TILT_DEG} ${CX} ${y})"><line x1="${leftX}" y1="${y}" x2="${barEndX}" y2="${y}" stroke="#00629b" stroke-width="${BAR_STROKE}" stroke-linecap="round"/><circle cx="${leftX}" cy="${y}" r="${DOT_R}" fill="#00629b"/><circle cx="${rightX}" cy="${y}" r="${DOT_R}" fill="#772583"/></g>`;
+          } else {
+            const barEndX = leftX + GAP_OFFSET;
+            tileMarkup += `<g transform="rotate(${TILT_DEG} ${CX} ${y})"><line x1="${rightX}" y1="${y}" x2="${barEndX}" y2="${y}" stroke="#00629b" stroke-width="${BAR_STROKE}" stroke-linecap="round"/><circle cx="${rightX}" cy="${y}" r="${DOT_R}" fill="#00629b"/><circle cx="${leftX}" cy="${y}" r="${DOT_R}" fill="#772583"/></g>`;
+          }
+        }
+      }
+      tileMarkup += `</svg>`;
+      siteHelixCol.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(tileMarkup)}")`;
+
+      function alignSiteHelixSpine() {
+        const rect = stage.getBoundingClientRect();
+        const colW = Math.max(240, rect.width - (window.innerWidth <= 960 ? 40 : 200));
+        const centerX = rect.left + rect.width * 0.5;
+        const helixW = Math.min(560, colW * 1.08);
+        siteHelixCol.style.left = `${centerX.toFixed(1)}px`;
+        siteHelixCol.style.width = `${helixW.toFixed(1)}px`;
+        siteHelixCol.style.backgroundSize = `${helixW.toFixed(1)}px auto`;
+      }
+      alignSiteHelixSpine();
+      window.addEventListener('resize', alignSiteHelixSpine);
+
+      // Shared chapter photo pool
+      const MOMENTS = [
+        { img: 'assets/polaroid-events.jpg',     title: 'CUBES Summit',    tag: 'S26', alt: 'CUBES Summit',               route: '/events/cubes' },
+        { img: 'assets/polaroid-activities.jpg', title: 'Robotics Lab',    tag: 'S25', alt: 'Robotics Workshop',          route: '/activities/robotics-workshop' },
+        { img: 'assets/polaroid-committees.jpg', title: 'AI & Signals',    tag: 'S26', alt: 'AI & Signals Study Circle',  route: '/committees' },
+        { img: 'assets/embs-s-society.webp',     title: 'Chapter Family',  tag: 'S26', alt: 'EMBS Chapter Family',        route: '/about' },
+        { img: 'assets/embs-e-engineering.jpg',  title: 'Prosthetics Lab', tag: 'S25', alt: 'Biomedical Prosthetics Lab', route: '/activities' },
+        { img: 'assets/embs-b-biology.jpg',      title: 'Bio Microscopy',  tag: 'S24', alt: 'Fluorescence Bio Lab',       route: '/committees' },
+        { img: 'assets/embs-m-medicine.jpg',     title: 'Med Imaging',     tag: 'S24', alt: 'Clinical Diagnostics',       route: '/activities' }
+      ];
+
+      /* -------------------------------------------------------------------
+         16 2D HELIX RUNGS + 32 ON-DEMAND INTERACTIVE OVERLAY NODES
+         ------------------------------------------------------------------- */
+      let activePhotoNodeRec = null;
+      let lastTouchActivatedAt = 0;
+      let hidePopoverTimer = null;
+      let resumeSpinTimer = null;
+      let isHelixHoverPaused = false;
+      let isHeroVisible = true;
+      let spinAngle = 0;
+      let verticalOffset = 0;
+
+      const TOTAL_SPAN_Y = ROWS * STEP_Y; // 24 * 76 = 1824 (exact 3 full 2pi cycles)
+      const HALF_SPAN_Y = TOTAL_SPAN_Y * 0.5; // Centered wrap [-912, +912) along diagonal spine
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const BASE_SPIN_SPEED = prefersReducedMotion ? 0 : TAU / 48; // Slow, stately 2D turn (48s per cycle)
+      const BASE_RISE_SPEED = prefersReducedMotion ? 0 : 14;       // Calm upward float along the diagonal spine
+      let motionFactor = prefersReducedMotion ? 0 : 1;
+
+      if ('IntersectionObserver' in window) {
+        const heroObs = new IntersectionObserver(
+          (entries) => { isHeroVisible = entries[0] ? entries[0].isIntersecting : true; },
+          { threshold: 0 }
+        );
+        heroObs.observe(stage);
+      }
+
+      const photoNodeRecords = [];
+
+      function createNodeRecord(rowIdx, strand, color, idx) {
+        const moment = MOMENTS[(idx * 3 + rowIdx) % MOMENTS.length];
+        const a = document.createElement('a');
+        a.href = '#what-we-do';
+        a.className = 'dna-photo-node';
+        a.setAttribute('data-mock-route', moment.route);
+        a.setAttribute('aria-label', `${moment.title} (${moment.tag})`);
+        a.style.setProperty('--node-color', color);
+        a.innerHTML = `
+          <img src="${moment.img}" alt="${moment.alt}" />
+          <span class="node-expand-caption" aria-hidden="true">
+            <span class="node-expand-title">${moment.title}</span>
+            <span class="node-expand-tag">${moment.tag}</span>
+          </span>
+        `;
+        photoNodesLayer.appendChild(a);
+        const rec = {
+          rowIdx,
+          strand,
+          color,
+          moment,
+          el: a,
+          x: 0,
+          y: 0,
+          d: 46,
+          exDx: 0,
+          exDy: 0,
+          isFront: true,
+          behindCrossing: false,
+          rot: idx % 2 === 0 ? -3.5 : 3.2
+        };
+        photoNodeRecords.push(rec);
+        return rec;
+      }
+
+      const helixRows = [];
+      for (let i = 0; i < ROWS; i++) {
+        helixRows.push({
+          rowIdx: i,
+          baseY: -HALF_SPAN_Y + i * STEP_Y,
+          baseTheta: ((i + 6) * Math.PI) / 4,
+          blueNode: createNodeRecord(i, 'blue', COLOR_BLUE, i * 2),
+          purpleNode: createNodeRecord(i, 'purple', COLOR_PURPLE, i * 2 + 1)
+        });
+      }
+
+      // Cache stage metrics + size Retina DPR canvas 1:1 with #helix-stage (0 layout reads in rAF!)
+      const heroSection = stage.closest('.hero');
+      const glitchRecords = [];
+
+      let stageMetrics = {
+        width: 837,
+        height: 826,
+        scale: 1,
+        axisCX: 418,
+        axisCY: 413,
+        axisRad: (21 * Math.PI) / 180,
+        cosAxis: Math.cos((21 * Math.PI) / 180),
+        sinAxis: Math.sin((21 * Math.PI) / 180),
+        heroMinX: 16,
+        heroMaxX: 821,
+        heroMinY: 16,
+        heroMaxY: 810,
+        expandD: 208,
+        minX: 120,
+        maxX: 717,
+        minY: 120,
+        maxY: 706,
+        maxNudge: 87,
+        nodeD: 46,
+        dpr: 1
+      };
+
+      function updateStageMetrics() {
+        const sRect = stage.getBoundingClientRect();
+        const hRect = heroSection ? heroSection.getBoundingClientRect() : sRect;
+        const w = Math.max(1, sRect.width);
+        const h = Math.max(1, sRect.height);
+        const isMobile = window.innerWidth <= 960;
+        const baseColW = Math.max(240, w - (isMobile ? 40 : 200));
+
+        // Bold diagonal IEEE EMBS helix (+21deg clockwise on desktop, +14deg on mobile)
+        const axisDeg = isMobile ? 14 : 21;
+        const axisRad = (axisDeg * Math.PI) / 180;
+        const scale = isMobile
+          ? Math.min(Math.min(360, window.innerWidth * 0.88) / VIEW_W, (h + 56) / VIEW_H) * 1.08
+          : Math.min(baseColW / 540, h / 820) * 0.96;
+        const axisCX = isMobile ? w * 0.52 : w * 0.52;
+        const axisCY = h * 0.5;
+
+        // Clamp popups & expanded circles against the TRUE visible hero edges (not inner grid column)
+        const pad = 16;
+        const heroMinX = (hRect.left - sRect.left) + pad;
+        const heroMaxX = (hRect.right - sRect.left) - pad;
+        const heroMinY = pad;
+        const heroMaxY = h - pad;
+
+        const expandD = isMobile ? 154 : 208;
+        const minX = heroMinX + expandD * 0.5;
+        const maxX = Math.max(minX, heroMaxX - expandD * 0.5);
+        const minY = heroMinY + expandD * 0.5;
+        const maxY = Math.max(minY, heroMaxY - expandD * 0.5);
+        const nodeD = DOT_R * 2 * scale;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+        const targetCW = Math.round(w * dpr);
+        const targetCH = Math.round(h * dpr);
+        if (canvas.width !== targetCW || canvas.height !== targetCH) {
+          canvas.width = targetCW;
+          canvas.height = targetCH;
+        }
+
+        stageMetrics = {
+          width: w,
+          height: h,
+          scale,
+          axisCX,
+          axisCY,
+          axisRad,
+          cosAxis: Math.cos(axisRad),
+          sinAxis: Math.sin(axisRad),
+          heroMinX,
+          heroMaxX,
+          heroMinY,
+          heroMaxY,
+          expandD,
+          minX,
+          maxX,
+          minY,
+          maxY,
+          maxNudge: expandD * 0.42,
+          nodeD,
+          dpr
+        };
+
+        photoNodeRecords.forEach((rec) => {
+          rec.d = nodeD;
+          rec.el.style.setProperty('--node-d', `${nodeD.toFixed(1)}px`);
+          rec.el.style.setProperty('--node-expand-d', `${expandD}px`);
+        });
+      }
+
+      // Single fast Canvas2D pass inside one rotated diagonal coordinate frame (exact 1:1 stage space)
+      function drawHelixCanvas(angle, vOffset) {
+        const m = stageMetrics;
+        const scale = m.scale;
+        const dotR = DOT_R * scale;
+        const barW = BAR_STROKE * scale;
+        const sepW = 3 * scale;
+        const cosA = m.cosAxis;
+        const sinA = m.sinAxis;
+        const maxDiagVis = Math.hypot(m.width * 0.5, m.height * 0.5) + dotR * 2.5;
+
+        // Exact pixel-to-CSS scaling prevents any fractional DPI drift between canvas dots and overlays
+        ctx.setTransform(canvas.width / m.width, 0, 0, canvas.height / m.height, 0, 0);
+        ctx.clearRect(0, 0, m.width, m.height);
+        ctx.save();
+        ctx.translate(m.axisCX, m.axisCY);
+        ctx.rotate(m.axisRad);
+        ctx.lineCap = 'round';
+        ctx.lineWidth = barW;
+
+        for (let i = 0; i < helixRows.length; i++) {
+          const row = helixRows[i];
+          const rawY = row.baseY - vOffset;
+          const localY = -HALF_SPAN_Y + ((((rawY + HALF_SPAN_Y) % TOTAL_SPAN_Y) + TOTAL_SPAN_Y) % TOTAL_SPAN_Y);
+          const yRel = localY * scale;
+
+          const theta = row.baseTheta + angle;
+          const s = Math.sin(theta);
+          const c = Math.cos(theta);
+          const signedSpan = MAX_HALF_SPAN * s;
+          const absSpan = Math.abs(signedSpan);
+          const fullSpan = absSpan * 2;
+          const barLen = Math.max(0, fullSpan - GAP_OFFSET);
+          const dir = signedSpan >= 0 ? 1 : -1;
+          const barOpacity = barLen <= 0.5 ? 0 : Math.min(1, barLen / 22);
+          const purpleInFront = c >= 0;
+
+          const blueRelX = -signedSpan * scale;
+          const purpleRelX = signedSpan * scale;
+          const barEndRelX = blueRelX + dir * barLen * scale;
+
+          // Exact 1:1 .helix-stage local coordinates for hit-testing & overlay positioning
+          const bn = row.blueNode;
+          const pn = row.purpleNode;
+          const behindCrossing = fullSpan < 24;
+          bn.x = m.axisCX + blueRelX * cosA - yRel * sinA;
+          bn.y = m.axisCY + blueRelX * sinA + yRel * cosA;
+          bn.isFront = !purpleInFront;
+          bn.behindCrossing = behindCrossing && purpleInFront;
+
+          pn.x = m.axisCX + purpleRelX * cosA - yRel * sinA;
+          pn.y = m.axisCY + purpleRelX * sinA + yRel * cosA;
+          pn.isFront = purpleInFront;
+          pn.behindCrossing = behindCrossing && !purpleInFront;
+
+          if (Math.abs(yRel) > maxDiagVis) continue;
+
+          const enterOverlap = Math.max(0, Math.min(1, (55 - fullSpan) / 17));
+          const centerFade = Math.max(0, Math.min(1, fullSpan / 6));
+          const overlapSep = enterOverlap * centerFade;
+
+          // 1. Back dot
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = purpleInFront ? COLOR_BLUE : COLOR_PURPLE;
+          ctx.beginPath();
+          ctx.arc(purpleInFront ? blueRelX : purpleRelX, yRel, dotR, 0, TAU);
+          ctx.fill();
+
+          // 2. Blue lollipop bar
+          if (barOpacity > 0.004) {
+            ctx.globalAlpha = barOpacity;
+            ctx.strokeStyle = COLOR_BLUE;
+            ctx.lineWidth = barW;
+            ctx.beginPath();
+            ctx.moveTo(blueRelX, yRel);
+            ctx.lineTo(barEndRelX, yRel);
+            ctx.stroke();
+          }
+
+          // 3. Front dot (+ subtle knockout separation ring while crossing)
+          const frontX = purpleInFront ? purpleRelX : blueRelX;
+          if (overlapSep > 0.005) {
+            ctx.globalAlpha = overlapSep;
+            ctx.strokeStyle = COLOR_SEP;
+            ctx.lineWidth = sepW;
+            ctx.beginPath();
+            ctx.arc(frontX, yRel, dotR + sepW * 0.42, 0, TAU);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = purpleInFront ? COLOR_PURPLE : COLOR_BLUE;
+          ctx.beginPath();
+          ctx.arc(frontX, yRel, dotR, 0, TAU);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function layoutGlitchSlots() {
+        const m = stageMetrics;
+        const uHalf = MAX_HALF_SPAN * 1.18 * m.scale;
+        const vHalf = m.height * 0.54;
+        for (let i = 0; i < glitchRecords.length; i++) {
+          const rec = glitchRecords[i];
+          const uPx = rec.uNorm * uHalf;
+          const vPx = rec.vNorm * vHalf;
+          rec.x = m.axisCX + uPx * m.cosAxis - vPx * m.sinAxis;
+          rec.y = m.axisCY + uPx * m.sinAxis + vPx * m.cosAxis;
+          rec.el.style.left = `${rec.x.toFixed(1)}px`;
+          rec.el.style.top = `${rec.y.toFixed(1)}px`;
+        }
+      }
+
+      function layoutPhotoNodes() {
+        updateStageMetrics();
+        drawHelixCanvas(spinAngle, verticalOffset);
+        layoutGlitchSlots();
+      }
+
+      function syncSingleNodeElement(rec) {
+        const m = stageMetrics;
+        const clampedX = Math.max(m.minX, Math.min(m.maxX, rec.x));
+        const clampedY = Math.max(m.minY, Math.min(m.maxY, rec.y));
+        rec.exDx = Math.max(-m.maxNudge, Math.min(m.maxNudge, clampedX - rec.x));
+        rec.exDy = Math.max(-m.maxNudge, Math.min(m.maxNudge, clampedY - rec.y));
+        rec.el.style.left = `${rec.x.toFixed(1)}px`;
+        rec.el.style.top = `${rec.y.toFixed(1)}px`;
+        rec.el.style.setProperty('--ex-dx', `${rec.exDx.toFixed(1)}px`);
+        rec.el.style.setProperty('--ex-dy', `${rec.exDy.toFixed(1)}px`);
+      }
+
+      function hitTestHelixDot(lx, ly) {
+        // Keep the active expanded circle open while the pointer is anywhere inside it
+        if (activePhotoNodeRec && activeHeroMode === 'expandnodes') {
+          const r = activePhotoNodeRec;
+          const cx = r.x + r.exDx;
+          const cy = r.y + r.exDy;
+          const expandR = stageMetrics.expandD * 0.5 + 8;
+          if (Math.hypot(lx - cx, ly - cy) <= expandR) {
+            return r;
+          }
+        }
+        const hitR = stageMetrics.nodeD * 0.5 + 5;
+        // Prefer front-strand dots first so overlapping crossings always pick the front circle
+        for (let pass = 0; pass < 2; pass++) {
+          const wantFront = pass === 0;
+          for (let i = 0; i < photoNodeRecords.length; i++) {
+            const rec = photoNodeRecords[i];
+            if (rec.isFront !== wantFront) continue;
+            if (rec.behindCrossing) continue;
+            if (rec.y < -hitR || rec.y > stageMetrics.height + hitR) continue;
+            if (Math.hypot(lx - rec.x, ly - rec.y) <= hitR) {
+              return rec;
+            }
+          }
+        }
+        return null;
+      }
+
+      function activatePhotoNode(rec) {
+        clearTimeout(hidePopoverTimer);
+        clearTimeout(resumeSpinTimer);
+        if (activePhotoNodeRec === rec) return;
+
+        if (activePhotoNodeRec) {
+          activePhotoNodeRec.el.classList.remove('is-active');
+        }
+        activePhotoNodeRec = rec;
+
+        // Position this single node cleanly at its resting canvas dot before blooming open
+        syncSingleNodeElement(rec);
+        void rec.el.offsetWidth;
+        rec.el.classList.add('is-active');
+
+        if (activeHeroMode !== 'photonodes') {
+          nodePopover.classList.remove('is-open');
+          return;
+        }
+
+        nodePopoverImg.src = rec.moment.img;
+        nodePopoverImg.alt = rec.moment.alt;
+        nodePopoverTitle.textContent = rec.moment.title;
+        nodePopoverTag.textContent = rec.moment.tag;
+        nodePopover.style.setProperty('--pop-rot', `${rec.rot}deg`);
+
+        const isMobile = window.innerWidth <= 960;
+        const popW = isMobile ? 186 : 224;
+        const popH = isMobile ? 176 : 210;
+        const gap = rec.d * 0.5 + popW * 0.5 + 18;
+        const m = stageMetrics;
+        const canPopRight = rec.x + gap + popW * 0.5 <= m.heroMaxX;
+        const canPopLeft = rec.x - gap - popW * 0.5 >= m.heroMinX;
+        // Prefer popping toward the open left side for right-half dots, or right if left is tighter
+        const popLeft = rec.x >= m.axisCX ? canPopLeft : !canPopRight;
+        const rawX = popLeft ? rec.x - gap : rec.x + gap;
+        const targetX = Math.max(m.heroMinX + popW * 0.5, Math.min(m.heroMaxX - popW * 0.5, rawX));
+        const targetY = Math.max(m.heroMinY + popH * 0.5, Math.min(m.heroMaxY - popH * 0.5, rec.y));
+
+        nodePopover.style.left = `${targetX.toFixed(1)}px`;
+        nodePopover.style.top = `${targetY.toFixed(1)}px`;
+        nodePopover.classList.add('is-open');
+      }
+
+      function scheduleHidePhotoNode(delay = 70) {
+        clearTimeout(hidePopoverTimer);
+        hidePopoverTimer = setTimeout(() => {
+          nodePopover.classList.remove('is-open');
+          if (activePhotoNodeRec) {
+            activePhotoNodeRec.el.classList.remove('is-active');
+            activePhotoNodeRec = null;
+          }
+        }, delay);
+      }
+
+      photoNodeRecords.forEach((rec) => {
+        rec.el.addEventListener('click', (e) => {
+          if (performance.now() - lastTouchActivatedAt < 400) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        });
+        rec.el.addEventListener('focus', () => {
+          isHelixHoverPaused = true;
+          motionFactor = 0;
+          activatePhotoNode(rec);
+        });
+        rec.el.addEventListener('blur', () => {
+          scheduleHidePhotoNode(0);
+          if (!stage.matches(':hover')) {
+            clearTimeout(resumeSpinTimer);
+            resumeSpinTimer = setTimeout(() => { isHelixHoverPaused = false; }, 220);
+          }
+        });
+      });
+
+      layoutPhotoNodes();
+      window.addEventListener('resize', layoutPhotoNodes);
+
+      /* -------------------------------------------------------------------
+         MODE B (Digital Glitch): 48 dense, fixed, deterministically scattered
+         tiles covering the stage with 0% background gaps behind the cursor,
+         tighter hover radius (~165px desktop), black -> crisp photo blend.
+         ------------------------------------------------------------------- */
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const rand = mulberry32(2026042);
+      const glitchWidths = [114, 122, 130, 118, 126];
+      const glitchAspectRatios = ['4 / 3', '1 / 1', '5 / 4', '4 / 3', '6 / 5'];
+      const COLS = 8;
+      const ROWS_GRID = 11;
+
+      let momentCursor = 0;
+
+      for (let r = 0; r < ROWS_GRID; r++) {
+        // Normalized coordinate along the diagonal helix spine (-1 = top-right, +1 = bottom-left)
+        const vBase = -1 + (2 * r) / (ROWS_GRID - 1);
+        const rowShift = r % 2 === 1 ? 0.08 : -0.06;
+        for (let c = 0; c < COLS; c++) {
+          // Normalized coordinate across the helix width (-1 = left edge of helix, +1 = right edge)
+          const uBase = -1 + (2 * c) / (COLS - 1) + rowShift;
+          const ju = (rand() - 0.5) * 0.14;
+          const jv = (rand() - 0.5) * 0.09;
+          const uNorm = Math.max(-1.08, Math.min(1.08, uBase + ju));
+          const vNorm = Math.max(-1.05, Math.min(1.05, vBase + jv));
+          const w = glitchWidths[Math.floor(rand() * glitchWidths.length)];
+          const ar = glitchAspectRatios[Math.floor(rand() * glitchAspectRatios.length)];
+          const gx = (rand() > 0.5 ? 1 : -1) * (2 + Math.floor(rand() * 3));
+          const z = 10 + Math.floor(rand() * 24);
+          // Avoid putting identical photos directly adjacent by striding through MOMENTS
+          const moment = MOMENTS[(momentCursor + r * 2) % MOMENTS.length];
+          momentCursor++;
+
+          // Split tiles cleanly across back (behind DNA bars) and front (in front of DNA bars)
+          const isBack = rand() < 0.42;
+          const targetLayer = isBack ? backLayer : frontLayer;
+
+          const el = document.createElement('a');
+          el.href = '#what-we-do';
+          el.className = 'glitch-slot';
+          el.setAttribute('data-mock-route', moment.route);
+          el.setAttribute('data-index', String(momentCursor).padStart(2, '0'));
+          el.style.zIndex = z;
+          el.style.setProperty('--gw', `${w}px`);
+          el.style.setProperty('--gar', ar);
+          el.style.setProperty('--gx', `${gx}px`);
+          const pinRot = ((rand() - 0.5) * 5.2).toFixed(1);
+          const softRot = ((rand() - 0.5) * 14).toFixed(1);
+          el.style.setProperty('--prot', `${pinRot}deg`);
+          el.style.setProperty('--srot', `${softRot}deg`);
+          el.innerHTML = `<img src="${moment.img}" alt="${moment.alt}" /><div class="glitch-mask" aria-hidden="true"></div>`;
+          targetLayer.appendChild(el);
+          glitchRecords.push({
+            uNorm,
+            vNorm,
+            x: 0,
+            y: 0,
+            el,
+            active: false,
+            timers: []
+          });
+        }
+      }
+      layoutGlitchSlots();
+
+      function clearGlitchTimers(rec) {
+        rec.timers.forEach((t) => clearTimeout(t));
+        rec.timers = [];
+      }
+
+      function showDenseSlot(rec, dist) {
+        if (rec.active) return;
+        rec.active = true;
+        clearGlitchTimers(rec);
+
+        if (activeHeroMode === 'glitch') {
+          rec.el.classList.remove('g-exit', 'g-exit-cut', 'g-reveal', 'lens-open', 'pin-down', 'soft-open');
+          rec.el.classList.add('g-black');
+          const curtainDelay = 42 + Math.min(58, Math.round(dist * 0.32));
+          const t = setTimeout(() => {
+            if (!rec.active) return;
+            rec.el.classList.remove('g-black');
+            rec.el.classList.add('g-reveal');
+          }, curtainDelay);
+          rec.timers.push(t);
+        } else if (activeHeroMode === 'lens') {
+          rec.el.classList.remove('g-black', 'g-reveal', 'g-exit', 'g-exit-cut', 'pin-down', 'soft-open');
+          const stagger = Math.min(70, Math.round(dist * 0.3));
+          const t = setTimeout(() => {
+            if (!rec.active) return;
+            rec.el.classList.add('lens-open');
+          }, stagger);
+          rec.timers.push(t);
+        } else if (activeHeroMode === 'pinboard') {
+          rec.el.classList.remove('g-black', 'g-reveal', 'g-exit', 'g-exit-cut', 'lens-open', 'soft-open');
+          const stagger = Math.min(60, Math.round(dist * 0.25));
+          const t = setTimeout(() => {
+            if (!rec.active) return;
+            rec.el.classList.add('pin-down');
+          }, stagger);
+          rec.timers.push(t);
+        } else if (activeHeroMode === 'soft') {
+          rec.el.classList.remove('g-black', 'g-reveal', 'g-exit', 'g-exit-cut', 'lens-open', 'pin-down');
+          const stagger = Math.min(60, Math.round(dist * 0.25));
+          const t = setTimeout(() => {
+            if (!rec.active) return;
+            rec.el.classList.add('soft-open');
+          }, stagger);
+          rec.timers.push(t);
+        }
+      }
+
+      function hideDenseSlot(rec) {
+        if (!rec.active) return;
+        rec.active = false;
+        clearGlitchTimers(rec);
+
+        if (activeHeroMode === 'glitch') {
+          rec.el.classList.remove('g-black', 'g-reveal', 'g-exit-cut');
+          rec.el.classList.add('g-exit');
+          const t1 = setTimeout(() => {
+            if (rec.active) return;
+            rec.el.classList.remove('g-exit');
+            rec.el.classList.add('g-exit-cut');
+          }, 95);
+          const t2 = setTimeout(() => {
+            if (rec.active) return;
+            rec.el.classList.remove('g-exit-cut');
+          }, 225);
+          rec.timers.push(t1, t2);
+        } else if (activeHeroMode === 'lens') {
+          rec.el.classList.remove('lens-open');
+        } else if (activeHeroMode === 'pinboard') {
+          rec.el.classList.remove('pin-down');
+        } else if (activeHeroMode === 'soft') {
+          rec.el.classList.remove('soft-open');
+        }
+      }
+
+      function resetGlitchSlots() {
+        glitchRecords.forEach((rec) => {
+          rec.active = false;
+          clearGlitchTimers(rec);
+          rec.el.classList.remove('g-black', 'g-reveal', 'g-exit', 'g-exit-cut', 'lens-open', 'pin-down', 'soft-open');
+        });
+      }
+
+      function updateDenseForLocalPoint(px, py) {
+        const m = stageMetrics;
+        const isMobile = window.innerWidth <= 960;
+        const radius = isMobile
+          ? Math.min(68, Math.max(54, m.width * 0.165))
+          : Math.min(126, Math.max(96, (m.width - 200) * 0.195));
+
+        glitchRecords.forEach((rec) => {
+          const dist = Math.hypot(px - rec.x, py - rec.y);
+          if (dist <= radius) {
+            showDenseSlot(rec, dist);
+          } else {
+            hideDenseSlot(rec);
+          }
+        });
+      }
+
+      function updateDenseForPointer(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        updateDenseForLocalPoint(clientX - rect.left, clientY - rect.top);
+      }
+
+      // Mobile / touch-screen living helix spotlight:
+      // Single unified 60/120fps Hero animation loop (0 layout reads, 0 DOM writes during spin):
+      // Drives Retina <canvas> 2D spin + gentle upward float, plus mobile ambient spotlight when applicable.
+      let mobileTouchOverrideUntil = 0;
+      let ambientPhase = 0;
+      let lastHeroTs = performance.now();
+
+      function tickHeroAnimation(now) {
+        const dt = Math.min(0.05, Math.max(0, (now - lastHeroTs) / 1000));
+        lastHeroTs = now;
+
+        if (isHeroVisible) {
+          const paused = isHelixHoverPaused || Boolean(activePhotoNodeRec);
+          const targetFactor = (paused || prefersReducedMotion) ? 0 : 1;
+          const damping = paused ? 20 : 6;
+          motionFactor += (targetFactor - motionFactor) * Math.min(1, dt * damping);
+          if (motionFactor < 0.001 && paused) {
+            motionFactor = 0;
+          }
+
+          if (motionFactor > 0) {
+            spinAngle = (spinAngle + BASE_SPIN_SPEED * motionFactor * dt) % TAU;
+            verticalOffset = (verticalOffset + BASE_RISE_SPEED * motionFactor * dt) % TOTAL_SPAN_Y;
+            drawHelixCanvas(spinAngle, verticalOffset);
+          }
+
+          if (window.innerWidth <= 960 && now > mobileTouchOverrideUntil && !isNodeHeroMode(activeHeroMode)) {
+            ambientPhase += dt * 1.1;
+            const uAmb = Math.sin(ambientPhase * 1.15) * (MAX_HALF_SPAN * 0.5 * stageMetrics.scale);
+            const vAmb = Math.sin(ambientPhase * 0.72) * (stageMetrics.height * 0.24);
+            const ax = stageMetrics.axisCX + uAmb * stageMetrics.cosAxis - vAmb * stageMetrics.sinAxis;
+            const ay = stageMetrics.axisCY + uAmb * stageMetrics.sinAxis + vAmb * stageMetrics.cosAxis;
+            updateDenseForLocalPoint(ax, ay);
+          }
+        }
+        requestAnimationFrame(tickHeroAnimation);
+      }
+      requestAnimationFrame(tickHeroAnimation);
+
+      window.__applyHeroModeUI = function (key) {
+        stage.classList.remove('mode-lens', 'mode-pinboard', 'mode-soft', 'mode-photonodes', 'mode-expandnodes');
+        if (key === 'lens') stage.classList.add('mode-lens');
+        if (key === 'pinboard') stage.classList.add('mode-pinboard');
+        if (key === 'soft') stage.classList.add('mode-soft');
+        if (key === 'photonodes') stage.classList.add('mode-photonodes');
+        if (key === 'expandnodes') stage.classList.add('mode-expandnodes');
+        stage.style.cursor = '';
+        nodePopover.classList.remove('is-open');
+        if (activePhotoNodeRec) {
+          activePhotoNodeRec.el.classList.remove('is-active');
+          activePhotoNodeRec = null;
+        }
+        resetGlitchSlots();
+        layoutPhotoNodes();
+      };
+
+      stage.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') {
+          clearTimeout(resumeSpinTimer);
+          isHelixHoverPaused = true;
+        }
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'touch') {
+          clearTimeout(resumeSpinTimer);
+          isHelixHoverPaused = true;
+        }
+        if (isNodeHeroMode(activeHeroMode)) {
+          if (e.pointerType === 'touch') return;
+          const rect = stage.getBoundingClientRect();
+          const hit = hitTestHelixDot(e.clientX - rect.left, e.clientY - rect.top);
+          if (hit) {
+            motionFactor = 0;
+            stage.style.cursor = 'pointer';
+            activatePhotoNode(hit);
+          } else {
+            stage.style.cursor = '';
+            scheduleHidePhotoNode(60);
+          }
+          return;
+        }
+        if (window.innerWidth <= 960) mobileTouchOverrideUntil = performance.now() + 2600;
+        updateDenseForPointer(e.clientX, e.clientY);
+      });
+
+      stage.addEventListener('pointerleave', (e) => {
+        stage.style.cursor = '';
+        if (isNodeHeroMode(activeHeroMode)) {
+          const hadActive = Boolean(activePhotoNodeRec);
+          scheduleHidePhotoNode(0);
+          if (e.pointerType !== 'touch') {
+            clearTimeout(resumeSpinTimer);
+            // Let an expanded node finish collapsing cleanly into its solid dot before gliding back into motion
+            resumeSpinTimer = setTimeout(() => { isHelixHoverPaused = false; }, hadActive ? 250 : 0);
+          }
+          return;
+        }
+        if (e.pointerType !== 'touch') {
+          clearTimeout(resumeSpinTimer);
+          isHelixHoverPaused = false;
+        }
+        if (window.innerWidth > 960) {
+          glitchRecords.forEach(hideDenseSlot);
+        }
+      });
+
+      stage.addEventListener('touchstart', (e) => {
+        if (isNodeHeroMode(activeHeroMode)) {
+          if (e.target.closest('.dna-photo-node.is-active')) return;
+          const touch = e.touches[0];
+          if (!touch) return;
+          const rect = stage.getBoundingClientRect();
+          const hit = hitTestHelixDot(touch.clientX - rect.left, touch.clientY - rect.top);
+          if (hit) {
+            isHelixHoverPaused = true;
+            motionFactor = 0;
+            lastTouchActivatedAt = performance.now();
+            activatePhotoNode(hit);
+          } else {
+            scheduleHidePhotoNode(0);
+            clearTimeout(resumeSpinTimer);
+            resumeSpinTimer = setTimeout(() => { isHelixHoverPaused = false; }, 240);
+          }
+          return;
+        }
+        if (!e.touches[0]) return;
+        mobileTouchOverrideUntil = performance.now() + 3000;
+        updateDenseForPointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      stage.addEventListener('touchmove', (e) => {
+        if (isNodeHeroMode(activeHeroMode)) return;
+        if (!e.touches[0]) return;
+        mobileTouchOverrideUntil = performance.now() + 3000;
+        updateDenseForPointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      stage.addEventListener('click', (e) => {
+        if (isNodeHeroMode(activeHeroMode)) {
+          if (e.target.closest('.dna-photo-node.is-active')) return;
+          const rect = stage.getBoundingClientRect();
+          const hit = hitTestHelixDot(e.clientX - rect.left, e.clientY - rect.top);
+          if (hit) {
+            showRouteToast(hit.moment.route);
+          } else {
+            scheduleHidePhotoNode(0);
+            clearTimeout(resumeSpinTimer);
+            resumeSpinTimer = setTimeout(() => { isHelixHoverPaused = false; }, 240);
+          }
+          return;
+        }
+        if (e.target.closest('.glitch-slot')) return;
+        mobileTouchOverrideUntil = performance.now() + 3000;
+        updateDenseForPointer(e.clientX, e.clientY);
+      });
+    })();
+
+    function applyHeroMode(key, pushUrl = true) {
+      activeHeroMode = key;
+      const meta = HERO_MODES.find((m) => m.key === key) || HERO_MODES[0];
+      document.getElementById('hero-mode-label').textContent = meta.label;
+      if (window.__applyHeroModeUI) window.__applyHeroModeUI(key);
+      if (pushUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('hero', key);
+        window.history.replaceState({}, '', url);
+      }
+    }
+
+    function cycleHeroMode(dir) {
+      const idx = HERO_MODES.findIndex((m) => m.key === activeHeroMode);
+      const next = HERO_MODES[(idx + dir + HERO_MODES.length) % HERO_MODES.length];
+      applyHeroMode(next.key);
+    }
+
+    document.getElementById('hero-toggle-prev').addEventListener('click', () => cycleHeroMode(-1));
+    document.getElementById('hero-toggle-next').addEventListener('click', () => cycleHeroMode(1));
+    applyHeroMode(activeHeroMode, false);
+
+    /* =====================================================================
+       2. WHAT IS EMBS — 4-Column Accordion Interaction
+       ===================================================================== */
+    (function initEmbsAccordion() {
+      const cards = Array.from(document.querySelectorAll('.embs-card'));
+      cards.forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          cards.forEach((c) => c.classList.remove('is-active'));
+          card.classList.add('is-active');
+        });
+        card.addEventListener('click', () => {
+          cards.forEach((c) => c.classList.remove('is-active'));
+          card.classList.add('is-active');
+        });
+        card.addEventListener('focus', () => {
+          cards.forEach((c) => c.classList.remove('is-active'));
+          card.classList.add('is-active');
+        });
+      });
+    })();
+
+    /* =====================================================================
+       4. WHAT WE DO — POLAROID DATA + BOTH SWITCHABLE SCROLL CONCEPTS
+       ===================================================================== */
+    const POLAROIDS = [
+      {
+        title: 'Events',
+        caption: 'Events',
+        route: '/events',
+        img: 'assets/polaroid-events.jpg',
+        alt: 'Packed university engineering summit auditorium',
+        desc: 'Flagship biomedical summits like CUBES in partnership with SBME, annual conferences, industry panels, and career fairs across Cairo University.'
+      },
+      {
+        title: 'Activities',
+        caption: 'Activities',
+        route: '/activities',
+        img: 'assets/polaroid-activities.jpg',
+        alt: 'Hands-on student robotics and electronics workshop',
+        desc: 'Hands-on hardware workshops, biomedical AI hackathons, paper reading circles, graduation project showcases, and chapter podcasts.'
+      },
+      {
+        title: 'Committees',
+        caption: 'Committees',
+        route: '/committees',
+        img: 'assets/polaroid-committees.jpg',
+        alt: 'Biomedical engineering committee collaborating on signals and code',
+        desc: 'Twelve specialized committees spanning Technical, Creative, and Operations tracks across Cairo University.'
+      },
+      {
+        title: 'Community',
+        caption: 'Our Family',
+        route: '/about',
+        img: 'assets/embs-s-society.webp',
+        alt: 'IEEE EMBS Cairo University chapter members gathered by the Nile',
+        desc: 'Egypt\'s first EMBS Student Branch Chapter, built by generations of mentors, committee heads, and students pushing biomedical engineering forward.'
+      },
+      {
+        title: 'Leaderboards',
+        caption: 'Top Leaders',
+        route: '/leaderboards',
+        img: 'assets/embs-e-engineering.jpg',
+        alt: 'Biomedical prosthetic arm prototype on lab bench',
+        desc: 'Monthly published committee standings powered live by our chapter operations platform, recognizing consistency, craft, and attendance.'
+      }
+    ];
+
+    /* Build Idea 1 DOM (Wire Clothesline) */
+    const wireStage = document.getElementById('wire-stage');
+    const wireCards = POLAROIDS.map((item, idx) => {
+      const anchor = document.createElement('div');
+      anchor.className = 'wire-polaroid-anchor';
+      anchor.innerHTML = `
+        <div class="clothespin" aria-hidden="true"></div>
+        <a href="#what-we-do" class="polaroid" data-mock-route="${item.route}">
+          <div class="polaroid-photo-wrap">
+            <img src="${item.img}" alt="${item.alt}" />
+          </div>
+          <div class="polaroid-footer">
+            <span class="polaroid-label">${item.caption}</span>
+            <span class="polaroid-route">${item.route} ↗</span>
+          </div>
+        </a>
+      `;
+      wireStage.appendChild(anchor);
+      return { el: anchor, baseTilt: idx % 2 === 0 ? -3.2 : 3.0 };
+    });
+
+    /* Build Idea 2 DOM (Polaroid Bundle Deck) */
+    const bundleDeckStage = document.getElementById('bundle-deck-stage');
+    const bundleDotsWrap = document.getElementById('bundle-dots');
+    const bundleCounter = document.getElementById('bundle-counter');
+    const bundleTitle = document.getElementById('bundle-title');
+    const bundleDesc = document.getElementById('bundle-desc');
+    const bundleCta = document.getElementById('bundle-cta');
+    const bundleCtaLabel = document.getElementById('bundle-cta-label');
+
+    const bundleCardEls = POLAROIDS.map((item, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'bundle-card-wrap';
+      wrap.innerHTML = `
+        <a href="#what-we-do" class="polaroid" data-mock-route="${item.route}">
+          <div class="polaroid-photo-wrap">
+            <img src="${item.img}" alt="${item.alt}" />
+          </div>
+          <div class="polaroid-footer">
+            <span class="polaroid-label">${item.caption}</span>
+            <span class="polaroid-route">${item.route} ↗</span>
+          </div>
+        </a>
+      `;
+      bundleDeckStage.appendChild(wrap);
+
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'bundle-dot' + (idx === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', `Jump to ${item.title}`);
+      dot.addEventListener('click', () => scrollToBundleIndex(idx));
+      bundleDotsWrap.appendChild(dot);
+
+      return { el: wrap, dot, restRot: (idx % 2 === 0 ? -1 : 1) * (2.2 + (idx % 3) * 1.4) };
+    });
+
+    function scrollToBundleIndex(idx) {
+      const runway = document.getElementById('bundle-runway');
+      const maxScroll = runway.offsetHeight - window.innerHeight;
+      const targetProgress = idx / (POLAROIDS.length - 1);
+      const top = runway.getBoundingClientRect().top + window.scrollY + targetProgress * maxScroll;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    let currentBundleIdx = 0;
+    document.getElementById('bundle-prev').addEventListener('click', () => {
+      scrollToBundleIndex(Math.max(0, currentBundleIdx - 1));
+    });
+    document.getElementById('bundle-next').addEventListener('click', () => {
+      scrollToBundleIndex(Math.min(POLAROIDS.length - 1, currentBundleIdx + 1));
+    });
+
+    /* Variant Switcher */
+    const VARIANTS = [
+      { key: 'wire', label: 'Polaroids: Wire' },
+      { key: 'bundle', label: 'Polaroids: Bundle' }
+    ];
+
+    let activeVariant = new URLSearchParams(window.location.search).get('polaroids') === 'bundle' ? 'bundle' : 'wire';
+
+    function applyVariant(key, pushUrl = true) {
+      activeVariant = key;
+      document.getElementById('variant-wire').classList.toggle('is-visible', key === 'wire');
+      document.getElementById('variant-bundle').classList.toggle('is-visible', key === 'bundle');
+
+      document.querySelectorAll('.wwd-mode-btn').forEach((btn) => {
+        const match = btn.dataset.setVariant === key;
+        btn.classList.toggle('is-selected', match);
+        btn.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+
+      const meta = VARIANTS.find((v) => v.key === key);
+      document.getElementById('proto-label').textContent = meta.label;
+
+      if (pushUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('polaroids', key);
+        window.history.replaceState({}, '', url);
+      }
+      updateScrollAnimations();
+    }
+
+    document.querySelectorAll('.wwd-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyVariant(btn.dataset.setVariant));
+    });
+
+    function cycleVariant(dir) {
+      const idx = VARIANTS.findIndex((v) => v.key === activeVariant);
+      const next = VARIANTS[(idx + dir + VARIANTS.length) % VARIANTS.length];
+      applyVariant(next.key);
+    }
+
+    document.getElementById('proto-prev').addEventListener('click', () => cycleVariant(-1));
+    document.getElementById('proto-next').addEventListener('click', () => cycleVariant(1));
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowLeft') cycleVariant(-1);
+      if (e.key === 'ArrowRight') cycleVariant(1);
+    });
+
+    /* =====================================================================
+       5. SCROLL ENGINE — Wire + Bundle + Half-Arc Blackboard Eraser Sweep
+       ===================================================================== */
+    const wireRunway = document.getElementById('wire-runway');
+    const wireFill = document.getElementById('wire-track-fill');
+    const bundleRunway = document.getElementById('bundle-runway');
+
+    const boardRunway = document.getElementById('join-board');
+    const boardSurface = document.getElementById('board-surface');
+    const boardEqLayer = document.getElementById('board-equations-layer');
+    const boardRevealLayer = document.getElementById('board-reveal-layer');
+    const eraserArm = document.getElementById('eraser-arm');
+    const eraserHead = document.getElementById('eraser-head');
+    const joinBoardActions = document.getElementById('join-board-actions');
+    const boardTrackFill = document.getElementById('board-track-fill');
+    const siteHelixColEl = document.getElementById('site-helix-column');
+
+    let lastScrollY = window.scrollY;
+    let scrollVelocity = 0;
+
+    /* Mobile horizontal swipe state for Idea 1 Wire Clothesline */
+    let mobileWireProgress = 0;
+    let mobileWireTarget = 0;
+    let mobileWireVel = 0;
+    let wireDragging = false;
+    let wireDragStartX = 0;
+    let wireDragStartProgress = 0;
+    let wireDragMoved = false;
+    let wireLastPointerX = 0;
+    let wireSwipeRaf = null;
+
+    function isMobileWireMode() {
+      return window.innerWidth <= 960;
+    }
+
+    function renderWireAtProgress(p, swingVelocity) {
+      const vw = window.innerWidth;
+      wireFill.style.width = `${Math.round(p * 100)}%`;
+
+      const cardW = wireCards[0]?.el.offsetWidth || (vw < 700 ? 290 : 440);
+      const isMobile = isMobileWireMode();
+      const spacing = isMobile ? cardW + 34 : Math.max(cardW + 86, vw * 0.37);
+      const totalSpan = (POLAROIDS.length - 1) * spacing;
+      const startCenterX = isMobile ? vw * 0.5 : vw * 0.24;
+      const endCenterX = isMobile ? vw * 0.5 - totalSpan : vw * 0.76 - totalSpan;
+      const firstCardCenterX = startCenterX + (endCenterX - startCenterX) * p;
+
+      wireCards.forEach((c, idx) => {
+        const centerX = firstCardCenterX + idx * spacing;
+        const t = centerX / vw;
+        const clampedT = Math.max(0, Math.min(1, t));
+        // Scale Bezier sag proportionally to wire-stage height (610px desktop, 410px mobile)
+        const stageH = wireStage.offsetHeight || 610;
+        const sagScale = stageH / 610;
+        const wireY = (26 + 192 * clampedT * (1 - clampedT)) * sagScale;
+        const x = centerX - cardW * 0.5;
+        const tangentDeg = (0.5 - clampedT) * (isMobile ? 7 : 9);
+        const swingDeg = c.baseTilt + tangentDeg + swingVelocity * 0.18;
+        const distFromCenter = Math.abs(t - 0.5);
+        const scale = Math.max(0.92, 1.01 - distFromCenter * 0.1);
+        const opacity = t < -0.42 || t > 1.42 ? 0 : 1;
+
+        c.el.style.transform = `translate3d(${x.toFixed(1)}px, ${wireY.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${swingDeg.toFixed(2)}deg)`;
+        c.el.style.opacity = opacity;
+      });
+    }
+
+    function animateMobileWireSnap() {
+      if (!isMobileWireMode() || activeVariant !== 'wire') {
+        wireSwipeRaf = null;
+        return;
+      }
+      const diff = mobileWireTarget - mobileWireProgress;
+      mobileWireProgress += diff * 0.16;
+      mobileWireVel *= 0.82;
+      renderWireAtProgress(mobileWireProgress, wireDragging ? mobileWireVel : diff * 80);
+
+      if (wireDragging || Math.abs(diff) > 0.001 || Math.abs(mobileWireVel) > 0.15) {
+        wireSwipeRaf = requestAnimationFrame(animateMobileWireSnap);
+      } else {
+        mobileWireProgress = mobileWireTarget;
+        renderWireAtProgress(mobileWireProgress, 0);
+        wireSwipeRaf = null;
+      }
+    }
+
+    function startWireDrag(clientX) {
+      if (!isMobileWireMode() || activeVariant !== 'wire') return;
+      wireDragging = true;
+      wireDragMoved = false;
+      wireDragStartX = clientX;
+      wireLastPointerX = clientX;
+      wireDragStartProgress = mobileWireProgress;
+      mobileWireVel = 0;
+      wireStage.classList.add('is-dragging');
+      if (!wireSwipeRaf) wireSwipeRaf = requestAnimationFrame(animateMobileWireSnap);
+    }
+
+    function moveWireDrag(clientX) {
+      if (!wireDragging || !isMobileWireMode()) return;
+      const dx = clientX - wireDragStartX;
+      if (Math.abs(dx) > 8) wireDragMoved = true;
+
+      const cardW = wireCards[0]?.el.offsetWidth || 290;
+      const totalSpan = (POLAROIDS.length - 1) * (cardW + 34);
+      const nextP = Math.max(-0.06, Math.min(1.06, wireDragStartProgress - dx / Math.max(1, totalSpan)));
+      mobileWireVel = Math.max(-28, Math.min(28, (wireLastPointerX - clientX) * 0.9));
+      wireLastPointerX = clientX;
+      mobileWireTarget = nextP;
+      mobileWireProgress = nextP;
+    }
+
+    function endWireDrag() {
+      if (!wireDragging) return;
+      wireDragging = false;
+      wireStage.classList.remove('is-dragging');
+
+      // Snap to nearest Polaroid with flick-velocity bias
+      const stepCount = POLAROIDS.length - 1;
+      const projected = mobileWireProgress + mobileWireVel * 0.008;
+      const snappedIdx = Math.max(0, Math.min(stepCount, Math.round(projected * stepCount)));
+      mobileWireTarget = snappedIdx / stepCount;
+      if (!wireSwipeRaf) wireSwipeRaf = requestAnimationFrame(animateMobileWireSnap);
+    }
+
+    // Pointer + touch listeners for smooth horizontal wire swiping on mobile
+    wireStage.addEventListener('pointerdown', (e) => {
+      if (!isMobileWireMode()) return;
+      startWireDrag(e.clientX);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (wireDragging) moveWireDrag(e.clientX);
+    });
+    window.addEventListener('pointerup', endWireDrag);
+    window.addEventListener('pointercancel', endWireDrag);
+
+    // Suppress Polaroid link click when user just performed a horizontal swipe
+    wireStage.addEventListener('click', (e) => {
+      if (wireDragMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+        wireDragMoved = false;
+      }
+    }, true);
+
+    /* Compute effective page scroll excluding distance spent frozen inside sticky runways.
+       Result: the dim background helix scrolls 1:1 with normal sections, pauses dead-still
+       during pinned sections (What we do / Blackboard), and resumes seamlessly with zero jump. */
+    function updateSiteHelixScroll(scrollY) {
+      if (!siteHelixColEl) return;
+      const HEADER_H = 74;
+      const stickyRunways = [
+        activeVariant === 'wire' ? wireRunway : bundleRunway,
+        boardRunway
+      ];
+
+      let paused = 0;
+      stickyRunways.forEach((runway) => {
+        if (!runway || runway.offsetHeight === 0) return;
+        const lockDist = Math.max(0, runway.offsetHeight - (window.innerHeight - HEADER_H));
+        const rect = runway.getBoundingClientRect();
+        const startY = rect.top + scrollY - HEADER_H;
+        if (scrollY > startY) {
+          paused += Math.min(lockDist, scrollY - startY);
+        }
+      });
+
+      const effectiveY = Math.max(0, scrollY - paused);
+      siteHelixColEl.style.backgroundPosition = `center ${(-effectiveY).toFixed(1)}px`;
+    }
+
+    function getRunwayProgress(el) {
+      if (!el) return 0;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight;
+      if (total <= 0) return 0;
+      return Math.max(0, Math.min(1, -rect.top / total));
+    }
+
+    /* Single smooth half-arc wipe pivoted far below the chalkboard: (50%, 230%)
+       Uses the bottom-corner angle (widest corner from pivot) + margin so ALL 4 corners
+       clear cleanly at 0% and 100%. */
+    function applyBoardProgress(p) {
+      const clamped = Math.max(0, Math.min(1, p));
+      const rect = boardSurface.getBoundingClientRect();
+      const bw = Math.max(1, rect.width);
+      const bh = Math.max(1, rect.height);
+
+      // Pivot sits at (0.5 * bw, 2.3 * bh) — far below the bottom edge
+      const px = bw * 0.5;
+      const py = bh * 2.3;
+
+      // Sweep right-to-left across the full bottom-corner arc so all 4 corners clear cleanly
+      const bottomCornerAngle = Math.atan2(bw * 0.54, py - bh);
+      const maxAngle = bottomCornerAngle + 0.14;
+      const angle = maxAngle - clamped * (2 * maxAngle);
+      const deg = (angle * 180) / Math.PI;
+
+      if (clamped <= 0.005) {
+        boardRevealLayer.style.clipPath = 'inset(0 0 0 100%)';
+        boardEqLayer.style.clipPath = 'none';
+      } else if (clamped >= 0.995) {
+        boardRevealLayer.style.clipPath = 'none';
+        boardEqLayer.style.clipPath = 'inset(0 100% 0 0)';
+      } else {
+        const rayLen = Math.hypot(bw, py) * 2.6;
+        const rxPx = px + Math.sin(angle) * rayLen;
+        const ryPx = py - Math.cos(angle) * rayLen;
+        const rxPct = ((rxPx / bw) * 100).toFixed(2);
+        const ryPct = ((ryPx / bh) * 100).toFixed(2);
+
+        // Right side of the sweeping ray is wiped (Join EMBS!), left side still shows equations
+        boardRevealLayer.style.clipPath = `polygon(50% 230%, ${rxPct}% ${ryPct}%, 320% -220%, 320% 230%)`;
+        boardEqLayer.style.clipPath = `polygon(50% 230%, -220% 230%, -220% -220%, ${rxPct}% ${ryPct}%)`;
+      }
+
+      // Smooth physical press-on (0%->12%) and lift-off (88%->100%) instead of a hard opacity snap
+      const enterEase = Math.max(0, Math.min(1, clamped / 0.12));
+      const exitEase = Math.max(0, Math.min(1, (1 - clamped) / 0.12));
+      const smoothEdge = Math.min(enterEase, exitEase);
+      // Smoothstep curve for natural ease-in/ease-out
+      const easedAlpha = smoothEdge * smoothEdge * (3 - 2 * smoothEdge);
+      const liftFactor = 1 - easedAlpha; // 0 when pressed flat on board, 1 when lifted off
+
+      const armRadius = py - bh * 0.54 + liftFactor * 28;
+      const liftScale = 1 + liftFactor * 0.1;
+      eraserHead.style.transform = `translate(-50%, calc(-50% - ${armRadius.toFixed(1)}px)) scale(${liftScale.toFixed(3)})`;
+      eraserArm.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+      eraserArm.style.opacity = easedAlpha.toFixed(3);
+
+      // Fade CTAs in cleanly once the eraser clears the center
+      const ctaOpacity = Math.max(0, Math.min(1, (clamped - 0.72) / 0.22));
+      joinBoardActions.style.opacity = ctaOpacity.toFixed(2);
+      joinBoardActions.classList.toggle('is-ready', ctaOpacity > 0.6);
+
+      boardTrackFill.style.width = `${Math.round(clamped * 100)}%`;
+    }
+
+    function updateScrollAnimations() {
+      const vw = window.innerWidth;
+      const nowY = window.scrollY;
+      scrollVelocity = Math.max(-24, Math.min(24, (nowY - lastScrollY) * 0.35));
+      lastScrollY = nowY;
+
+      // --- IDEA 1: WIRE CLOTHESLINE ---
+      if (activeVariant === 'wire') {
+        if (isMobileWireMode()) {
+          renderWireAtProgress(mobileWireProgress, wireDragging ? mobileWireVel : 0);
+        } else {
+          const p = getRunwayProgress(wireRunway);
+          renderWireAtProgress(p, scrollVelocity);
+        }
+      }
+
+      // --- IDEA 2: BUNDLE STACKED DECK ---
+      if (activeVariant === 'bundle') {
+        const p = getRunwayProgress(bundleRunway);
+        const stepFloat = p * (POLAROIDS.length - 1);
+        const activeIdx = Math.min(POLAROIDS.length - 1, Math.round(stepFloat));
+
+        if (activeIdx !== currentBundleIdx || !bundleDesc.textContent) {
+          currentBundleIdx = activeIdx;
+          const item = POLAROIDS[activeIdx];
+          bundleCounter.textContent = `0${activeIdx + 1} / 0${POLAROIDS.length}`;
+          bundleTitle.textContent = item.title;
+          bundleDesc.textContent = item.desc;
+          bundleCta.setAttribute('data-mock-route', item.route);
+          bundleCtaLabel.textContent = `Explore ${item.title}`;
+          bundleCardEls.forEach((c, i) => c.dot.classList.toggle('is-active', i === activeIdx));
+        }
+
+        bundleCardEls.forEach((c, idx) => {
+          const delta = stepFloat - idx;
+          if (delta >= 0) {
+            const toss = Math.min(1, delta);
+            const tx = -toss * 460;
+            const ty = -toss * 34 + toss * toss * 72;
+            const rot = c.restRot - toss * 22;
+            const op = Math.max(0, 1 - toss * 1.15);
+            c.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(1 - toss * 0.08).toFixed(3)})`;
+            c.el.style.opacity = op.toFixed(3);
+            c.el.style.zIndex = 30 - idx;
+            c.el.style.pointerEvents = toss < 0.25 ? 'auto' : 'none';
+          } else {
+            const depth = -delta;
+            const scale = Math.max(0.84, 1 - depth * 0.045);
+            const ty = Math.min(34, depth * 11);
+            const tx = Math.min(26, depth * 8);
+            const op = depth > 3.2 ? 0 : Math.max(0.35, 1 - depth * 0.16);
+            c.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${c.restRot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+            c.el.style.opacity = op.toFixed(3);
+            c.el.style.zIndex = 30 - idx;
+            c.el.style.pointerEvents = 'none';
+          }
+        });
+      }
+
+      // --- SECTION 5: BLACKBOARD HALF-ARC ERASER REVEAL ---
+      const bp = getRunwayProgress(boardRunway);
+      applyBoardProgress(bp);
+
+      // --- SITE-WIDE BACKGROUND HELIX SPINE (scrolls normally, freezes during sticky runways) ---
+      updateSiteHelixScroll(nowY);
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updateScrollAnimations();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateScrollAnimations);
+
+    applyVariant(activeVariant, false);
+    updateScrollAnimations();
+  </script>
+</body>
+</html>
