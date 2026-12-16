@@ -80,9 +80,11 @@ export function HeroSection({
   );
 
   const openMomentLightbox = useCallback(
-    (nodeIdx: number) => {
+    (momentIndex: number) => {
       if (moments.length === 0) return;
-      setLightboxIndex(nodeIdx % moments.length);
+      setLightboxIndex(
+        ((momentIndex % moments.length) + moments.length) % moments.length
+      );
     },
     [moments.length]
   );
@@ -402,7 +404,7 @@ export function HeroSection({
         }
         e.stopPropagation();
         scheduleHidePhotoNode(0);
-        openMomentLightbox(rec.spec.idx);
+        openMomentLightbox(rec.spec.momentIndex);
       };
       const handleFocus = () => {
         isHelixHoverPaused = true;
@@ -597,7 +599,7 @@ export function HeroSection({
       const hit = hitTestHelixDot(e.clientX - rect.left, e.clientY - rect.top);
       if (hit) {
         scheduleHidePhotoNode(0);
-        openMomentLightbox(hit.spec.idx);
+        openMomentLightbox(hit.spec.momentIndex);
       } else {
         scheduleHidePhotoNode(0);
         clearTimeout(resumeSpinTimer);

@@ -96,23 +96,30 @@ describe("Home page", () => {
     }
   });
 
-  it("opens the gallery image viewer when a hero DNA node is clicked instead of navigating away", async () => {
+  it("opens the gallery image viewer on the exact clicked hero DNA node instead of navigating away", async () => {
     const user = userEvent.setup();
     render(await Home());
 
-    const heroNodeButton = screen.getAllByRole("button", {
+    const heroNodeButtons = screen.getAllByRole("button", {
       name: /View photo:/i,
-    })[0];
-    expect(heroNodeButton).toBeInTheDocument();
+    });
+    // Node index 1 uses the strided formula `(1 * 3 + 0) % 7 = 3` (Chapter Family),
+    // distinct from `1 % 7 = 1`, verifying the lightbox opens the exact clicked node's photo.
+    const sampleNode = heroNodeButtons[1];
+    expect(sampleNode).toHaveAttribute(
+      "aria-label",
+      "View photo: Chapter Family (About)"
+    );
 
-    await user.click(heroNodeButton);
+    await user.click(sampleNode);
 
-    const dialog = screen.getByRole("dialog");
+    const dialog = screen.getByRole("dialog", { name: "Chapter Family" });
     expect(dialog).toBeInTheDocument();
-    expect(within(dialog).getByText("1 / 7")).toBeInTheDocument();
+    expect(within(dialog).getByText("4 / 7")).toBeInTheDocument();
+    expect(within(dialog).getByText("Chapter Family")).toBeInTheDocument();
 
     await user.click(within(dialog).getByRole("button", { name: "Next photo" }));
-    expect(within(dialog).getByText("2 / 7")).toBeInTheDocument();
+    expect(within(dialog).getByText("5 / 7")).toBeInTheDocument();
 
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

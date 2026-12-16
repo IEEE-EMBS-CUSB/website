@@ -86,6 +86,7 @@ export interface HelixNodeSpec {
   strand: "blue" | "purple";
   color: string;
   kbFocusable: boolean;
+  momentIndex: number;
   moment: ChapterMoment;
 }
 
@@ -242,10 +243,11 @@ export function momentForNode(
     strand === "blue" &&
     rowIdx >= KB_ROWS_START &&
     rowIdx < KB_ROWS_START + source.length;
-  const moment = kbFocusable
-    ? source[rowIdx - KB_ROWS_START]
-    : source[(idx * 3 + rowIdx) % source.length];
+  const momentIndex = kbFocusable
+    ? rowIdx - KB_ROWS_START
+    : (idx * 3 + rowIdx) % source.length;
+  const moment = source[momentIndex];
   const color = strand === "blue" ? HELIX.COLOR_BLUE : HELIX.COLOR_PURPLE;
 
-  return { idx, rowIdx, strand, color, kbFocusable, moment };
+  return { idx, rowIdx, strand, color, kbFocusable, momentIndex, moment };
 }
