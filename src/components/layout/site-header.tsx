@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_LINKS, PORTAL_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -47,16 +49,27 @@ export function SiteHeader() {
         </Link>
 
         <ul className="hidden list-none items-center gap-7 desktop:flex">
-          {NAV_LINKS.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="text-[0.92rem] font-semibold text-ieee-navy/85 underline-offset-4 transition-colors hover:text-embs-purple"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "text-[0.92rem] font-semibold underline-offset-4 transition-colors hover:text-embs-purple",
+                    isActive ? "text-embs-purple" : "text-ieee-navy/85"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2.5">
@@ -97,17 +110,30 @@ export function SiteHeader() {
         )}
       >
         <ul className="flex list-none flex-col gap-0.5">
-          {NAV_LINKS.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="flex min-h-11 items-center rounded-lg px-3.5 text-[0.95rem] font-semibold text-ieee-navy transition-colors hover:bg-embs-purple-tint hover:text-embs-purple"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "flex min-h-11 items-center rounded-lg px-3.5 text-[0.95rem] font-semibold transition-colors hover:bg-embs-purple-tint hover:text-embs-purple",
+                    isActive
+                      ? "bg-embs-purple-tint text-embs-purple"
+                      : "text-ieee-navy"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </header>

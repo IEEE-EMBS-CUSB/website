@@ -7,13 +7,20 @@ import { NAV_LINKS, PORTAL_URL } from "@/lib/site";
 afterEach(cleanup);
 
 describe("SiteHeader", () => {
-  it("links every nav item to its real route", () => {
+  it("links every nav item including Home to its real route and marks Home active on /", () => {
     render(<SiteHeader />);
     const primary = screen.getByRole("navigation", { name: "Primary" });
     for (const link of NAV_LINKS) {
       const anchors = Array.from(primary.querySelectorAll(`a[href="${link.href}"]`));
       expect(anchors.length, link.label).toBeGreaterThan(0);
     }
+
+    const homeLink = screen.getByRole("link", { name: "Home" });
+    expect(homeLink).toHaveAttribute("href", "/");
+    expect(homeLink).toHaveAttribute("aria-current", "page");
+    expect(
+      screen.getByRole("link", { name: "About" })
+    ).not.toHaveAttribute("aria-current");
   });
 
   it("opens the member portal in a new tab", () => {

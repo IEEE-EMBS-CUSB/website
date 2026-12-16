@@ -8,6 +8,16 @@ import { JOIN_ACTIONS } from "@/lib/site";
 
 afterEach(cleanup);
 
+const IMPLEMENTED_ROUTES = new Set([
+  "/",
+  "/about",
+  "/committees",
+  "/events",
+  "/events/cubes",
+  "/activities",
+  "/leaderboards",
+  "/contact",
+]);
 const routable = new Set(generateStaticParams().map((p) => "/" + p.slug.join("/")));
 
 describe("stub routes", () => {
@@ -19,7 +29,9 @@ describe("stub routes", () => {
       ...POLAROIDS.map((p) => p.route),
       ...JOIN_ACTIONS.map((a) => a.href),
     ];
-    const missing = hrefs.filter((h) => h !== "/" && !routable.has(h));
+    const missing = hrefs.filter(
+      (h) => !IMPLEMENTED_ROUTES.has(h) && !routable.has(h)
+    );
     expect(missing).toEqual([]);
   });
 
@@ -28,9 +40,14 @@ describe("stub routes", () => {
   });
 
   it("renders a titled placeholder with a way home", async () => {
-    render(await StubPage({ params: Promise.resolve({ slug: ["events", "cubes"] }) }));
-    expect(screen.getByRole("heading", { level: 1, name: "CUBES Summit" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Back to home/ })).toHaveAttribute("href", "/");
+    render(await StubPage({ params: Promise.resolve({ slug: ["join"] }) }));
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Apply for Season 26/27" })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Back to home/ })).toHaveAttribute(
+      "href",
+      "/"
+    );
   });
 
   it("404s on an undeclared path", async () => {

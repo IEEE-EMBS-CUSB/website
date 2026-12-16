@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import {
   HELIX,
   computeRow,
@@ -13,6 +13,7 @@ import {
   type HelixNodeSpec,
   type StageMetrics,
 } from "@/lib/helix";
+import type { PromoAnnouncement } from "@/lib/promo";
 import { cn } from "@/lib/utils";
 
 const NODE_SPECS: readonly HelixNodeSpec[] = Array.from(
@@ -37,7 +38,11 @@ interface LiveNodeRecord {
   behindCrossing: boolean;
 }
 
-export function HeroSection() {
+interface HeroSectionProps {
+  promo?: PromoAnnouncement | null;
+}
+
+export function HeroSection({ promo = null }: HeroSectionProps) {
   const router = useRouter();
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -626,14 +631,91 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="pointer-events-none relative z-[24] mx-auto flex min-h-svh w-full max-w-[1360px] flex-col justify-between px-5 pt-[86px] pb-[84px] desktop:px-9 desktop:pt-[122px] desktop:pb-[118px]">
-        <div className="ml-auto max-w-[26ch] text-right desktop:max-w-[460px]">
-          <p className="text-[0.92rem] leading-[1.48] font-normal tracking-[-0.01em] text-balance text-muted-foreground desktop:text-[clamp(1.02rem,1.35vw,1.24rem)]">
-            Cairo University&apos;s IEEE EMBS chapter,
-            <br />
-            building biomedical systems and research.
-          </p>
-        </div>
+      <div
+        className={cn(
+          "pointer-events-none relative z-[24] mx-auto flex min-h-svh w-full max-w-[1360px] flex-col justify-between px-5 pb-[84px] desktop:px-9 desktop:pb-[118px]",
+          promo?.enabled
+            ? "pt-[122px] desktop:pt-[144px]"
+            : "pt-[86px] desktop:pt-[122px]"
+        )}
+      >
+        {promo?.enabled ? (
+          <aside
+            data-slot="promo-option-hero"
+            aria-label="Featured chapter announcement"
+            className="pointer-events-auto relative ml-auto w-full max-w-[440px] overflow-hidden rounded-xl bg-[#46124f] text-left text-white shadow-[0_24px_54px_rgba(70,18,79,0.28)] ring-1 ring-white/15"
+          >
+            <div
+              aria-hidden="true"
+              className="relative z-10 h-1 w-full bg-cubes-gold"
+            />
+
+            {promo.image && (
+              <Image
+                src={promo.image.src}
+                alt={promo.image.alt}
+                fill
+                sizes="(max-width: 960px) 92vw, 440px"
+                style={
+                  promo.image.objectPosition
+                    ? { objectPosition: promo.image.objectPosition }
+                    : undefined
+                }
+                className="object-cover"
+              />
+            )}
+
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(102deg,#4d1357_0%,#6b1e76_48%,rgba(15,28,46,0.74)_78%,rgba(15,28,46,0.28)_100%)]"
+            />
+
+            <div className="relative z-10 p-5 desktop:p-6">
+              <p className="max-w-[26ch] font-heading text-lg leading-[1.16] font-extrabold tracking-[-0.025em] text-white desktop:text-[1.3rem]">
+                {promo.title}
+              </p>
+              {promo.description && (
+                <p className="mt-2 max-w-[34ch] text-sm leading-[1.58] text-white/88">
+                  {promo.description}
+                </p>
+              )}
+              <div className="mt-4">
+                {promo.external ? (
+                  <a
+                    href={promo.ctaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-cubes-gold px-5 text-sm font-extrabold text-ieee-navy shadow-[0_10px_24px_rgba(255,198,39,0.28)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <span>{promo.ctaLabel}</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <Link
+                    href={promo.ctaHref}
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-cubes-gold px-5 text-sm font-extrabold text-ieee-navy shadow-[0_10px_24px_rgba(255,198,39,0.28)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <span>{promo.ctaLabel}</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="relative z-10 h-1 w-full bg-cubes-gold"
+            />
+          </aside>
+        ) : (
+          <div className="ml-auto max-w-[26ch] text-right desktop:max-w-[460px]">
+            <p className="text-[0.92rem] leading-[1.48] font-normal tracking-[-0.01em] text-balance text-muted-foreground desktop:text-[clamp(1.02rem,1.35vw,1.24rem)]">
+              Cairo University&apos;s IEEE EMBS chapter,
+              <br />
+              building biomedical systems and research.
+            </p>
+          </div>
+        )}
 
         <div className="mt-auto max-w-[720px]">
           <h1 className="text-[clamp(2.55rem,11.2vw,3.45rem)] leading-none font-light tracking-[-0.028em] text-balance text-ieee-navy desktop:text-[clamp(3.35rem,6.4vw,5.9rem)] desktop:leading-[0.99]">
