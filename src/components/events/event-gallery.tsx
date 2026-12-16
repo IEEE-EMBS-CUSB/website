@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { useState } from "react";
+import { Maximize2 } from "lucide-react";
+import { ImageLightbox } from "@/components/ui/image-lightbox";
 import type { EventGalleryPhoto } from "@/lib/events";
 import { cn } from "@/lib/utils";
 
@@ -127,30 +128,8 @@ export function EventGallery({
 }: EventGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (activeIndex === null) return;
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setActiveIndex(null);
-      } else if (event.key === "ArrowRight") {
-        setActiveIndex((prev) =>
-          prev === null ? null : (prev + 1) % photos.length
-        );
-      } else if (event.key === "ArrowLeft") {
-        setActiveIndex((prev) =>
-          prev === null ? null : (prev - 1 + photos.length) % photos.length
-        );
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [activeIndex, photos.length]);
-
   if (photos.length === 0) return null;
 
-  const activePhoto = activeIndex !== null ? photos[activeIndex] : null;
   const description =
     subtitle ??
     `Moments captured across ${eventTitle}. Select any photograph to view it full screen.`;
@@ -232,74 +211,11 @@ export function EventGallery({
         </div>
       </div>
 
-      {activePhoto && activeIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activePhoto.caption ?? activePhoto.alt}
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#050b14]/94 p-4 backdrop-blur-sm desktop:p-8"
-          onClick={() => setActiveIndex(null)}
-        >
-          <div
-            className="relative flex w-full max-w-5xl flex-col gap-4"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between text-sm text-white/75">
-              <span className="font-semibold tabular-nums">
-                {activeIndex + 1} / {photos.length}
-              </span>
-              <button
-                type="button"
-                aria-label="Close photo viewer"
-                onClick={() => setActiveIndex(null)}
-                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/18 bg-white/8 text-white transition-colors duration-200 hover:bg-white/18 motion-reduce:transition-none"
-              >
-                <X className="size-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-black/50">
-              <Image
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                fill
-                sizes="90vw"
-                className="object-contain"
-              />
-            </div>
-
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-base text-white/90">
-                {activePhoto.caption ?? activePhoto.alt}
-              </p>
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Previous photo"
-                  onClick={() =>
-                    setActiveIndex(
-                      (activeIndex - 1 + photos.length) % photos.length
-                    )
-                  }
-                  className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/18 bg-white/8 text-white transition-colors duration-200 hover:bg-white/18 motion-reduce:transition-none"
-                >
-                  <ChevronLeft className="size-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next photo"
-                  onClick={() =>
-                    setActiveIndex((activeIndex + 1) % photos.length)
-                  }
-                  className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/18 bg-white/8 text-white transition-colors duration-200 hover:bg-white/18 motion-reduce:transition-none"
-                >
-                  <ChevronRight className="size-5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <ImageLightbox
+        photos={photos}
+        activeIndex={activeIndex}
+        onChangeIndex={setActiveIndex}
+      />
     </section>
   );
 }

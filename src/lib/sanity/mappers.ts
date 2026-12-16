@@ -525,7 +525,7 @@ export function mapSiteSettings(
 
   const brandLogo =
     resolveMediaAsset(raw.brandLogo, {
-      width: 240,
+      width: 1200,
       fallback: fallback.brandLogo,
     }) ?? fallback.brandLogo;
 
@@ -610,14 +610,14 @@ export function mapHomePage(
 
   const moments = (raw.helixMoments ?? [])
     .map((m): ChapterMoment | null => {
-      const img = urlForImage(m.image, { width: 720, quality: 80 });
-      if (!img || !m.title?.trim() || !m.route?.trim()) return null;
+      const img = urlForImage(m.image, { width: 1400, quality: 82 });
+      if (!img || !m.title?.trim()) return null;
       return {
         img,
         title: m.title.trim(),
         tag: m.tag?.trim() || "Chapter",
         alt: m.image?.alt?.trim() || m.title.trim(),
-        route: m.route.trim(),
+        route: m.route?.trim() || "",
       };
     })
     .filter((m): m is ChapterMoment => m !== null);

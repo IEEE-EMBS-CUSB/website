@@ -2,9 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import {
+  ImageLightbox,
+  type LightboxPhoto,
+} from "@/components/ui/image-lightbox";
 import {
   HELIX,
   computeRow,
@@ -20,7 +23,7 @@ import { cn } from "@/lib/utils";
 interface LiveNodeRecord {
   spec: HelixNodeSpec;
   anchor: HTMLDivElement;
-  el: HTMLAnchorElement;
+  el: HTMLButtonElement;
   x: number;
   y: number;
   exDx: number;
@@ -50,11 +53,12 @@ export function HeroSection({
   promo,
   scrollTargetHref = "#trusted-by",
 }: HeroSectionProps) {
-  const router = useRouter();
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const anchorRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const linkRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const nodeButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const lightboxOpenRef = useRef(false);
 
   const activePromo = promo !== undefined ? promo : (data?.cornerPromo ?? null);
   const moments = data?.moments ?? MOMENTS;
@@ -62,6 +66,30 @@ export function HeroSection({
   const headlinePrefix = data?.headlinePrefix ?? "You make us";
   const headlineEmphasis = data?.headlineEmphasis ?? "who we are";
   const scrollAriaLabel = data?.scrollAriaLabel ?? "Scroll to next section";
+
+  const lightboxPhotos = useMemo<readonly LightboxPhoto[]>(
+    () =>
+      moments.map((moment, index) => ({
+        id: `hero-moment-${index}`,
+        src: moment.img,
+        alt: moment.alt,
+        eyebrow: moment.tag,
+        caption: moment.title,
+      })),
+    [moments]
+  );
+
+  const openMomentLightbox = useCallback(
+    (nodeIdx: number) => {
+      if (moments.length === 0) return;
+      setLightboxIndex(nodeIdx % moments.length);
+    },
+    [moments.length]
+  );
+
+  useEffect(() => {
+    lightboxOpenRef.current = lightboxIndex !== null;
+  }, [lightboxIndex]);
 
   const nodeSpecs = useMemo<readonly HelixNodeSpec[]>(
     () =>
@@ -90,7 +118,7 @@ export function HeroSection({
     const records: LiveNodeRecord[] = [];
     for (let i = 0; i < nodeSpecs.length; i++) {
       const anchor = anchorRefs.current[i];
-      const el = linkRefs.current[i];
+      const el = nodeButtonRefs.current[i];
       if (!anchor || !el) continue;
       records.push({
         spec: nodeSpecs[i],
@@ -370,7 +398,11 @@ export function HeroSection({
         if (performance.now() - lastTouchActivatedAt < 400) {
           e.preventDefault();
           e.stopPropagation();
+          return;
         }
+        e.stopPropagation();
+        scheduleHidePhotoNode(0);
+        openMomentLightbox(rec.spec.idx);
       };
       const handleFocus = () => {
         isHelixHoverPaused = true;
@@ -419,7 +451,10 @@ export function HeroSection({
       lastHeroTs = now;
 
       if (isHeroVisible) {
-        const paused = isHelixHoverPaused || Boolean(activeNodeRec);
+        const paused =
+          isHelixHoverPaused ||
+          Boolean(activeNodeRec) ||
+          lightboxOpenRef.current;
         const targetFactor = paused || prefersReducedMotion ? 0 : 1;
         const damping = paused ? 20 : 6;
         motionFactor +=
@@ -561,7 +596,8 @@ export function HeroSection({
       const rect = stage.getBoundingClientRect();
       const hit = hitTestHelixDot(e.clientX - rect.left, e.clientY - rect.top);
       if (hit) {
-        router.push(hit.spec.moment.route);
+        scheduleHidePhotoNode(0);
+        openMomentLightbox(hit.spec.idx);
       } else {
         scheduleHidePhotoNode(0);
         clearTimeout(resumeSpinTimer);
@@ -588,7 +624,7 @@ export function HeroSection({
       stage.removeEventListener("click", handleStageClick);
       for (const cleanup of nodeCleanups) cleanup();
     };
-  }, [router, nodeSpecs]);
+  }, [openMomentLightbox, nodeSpecs]);
 
   return (
     <section
@@ -617,18 +653,18 @@ export function HeroSection({
               }}
               className="dna-node-anchor"
             >
-              <Link
+              <button
+                type="button"
                 ref={(el) => {
-                  linkRefs.current[spec.idx] = el;
+                  nodeButtonRefs.current[spec.idx] = el;
                 }}
-                href={spec.moment.route}
                 tabIndex={spec.kbFocusable ? 0 : -1}
-                aria-label={`${spec.moment.title} (${spec.moment.tag})`}
+                aria-label={`View photo: ${spec.moment.title} (${spec.moment.tag})`}
                 style={
                   { "--node-color": spec.color } as React.CSSProperties
                 }
                 className={cn(
-                  "dna-photo-node",
+                  "dna-photo-node p-0 text-left",
                   spec.kbFocusable && "is-kb-focusable"
                 )}
               >
@@ -647,7 +683,7 @@ export function HeroSection({
                     {spec.moment.tag}
                   </span>
                 </span>
-              </Link>
+              </button>
             </div>
           ))}
         </div>
@@ -760,6 +796,12 @@ export function HeroSection({
       >
         <ChevronDown className="size-[18px]" aria-hidden="true" />
       </a>
+
+      <ImageLightbox
+        photos={lightboxPhotos}
+        activeIndex={lightboxIndex}
+        onChangeIndex={setLightboxIndex}
+      />
     </section>
   );
 }

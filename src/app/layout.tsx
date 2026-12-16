@@ -49,38 +49,62 @@ export const viewport: Viewport = {
   themeColor: "#772583",
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
-  title: {
-    default: "IEEE EMBS Cairo University",
-    template: "%s | IEEE EMBS Cairo University",
-  },
-  description:
-    "IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter: building biomedical systems and research.",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    siteName: "IEEE EMBS Cairo University",
-    title: "IEEE EMBS Cairo University",
-    description:
-      "IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter: building biomedical systems and research.",
-    images: [
-      {
-        url: "/ieee-embs-logo.png",
-        width: 3961,
-        height: 1551,
-        alt: "IEEE EMBS Cairo University Student Branch Chapter",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary",
-    title: "IEEE EMBS Cairo University",
-    description:
-      "IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter: building biomedical systems and research.",
-    images: ["/ieee-embs-logo.png"],
-  },
-};
+function buildOgLogoUrl(logoSrc: string): string {
+  if (!logoSrc.startsWith("https://cdn.sanity.io/")) {
+    return logoSrc;
+  }
+  try {
+    const url = new URL(logoSrc);
+    url.searchParams.set("w", "1200");
+    url.searchParams.set("h", "630");
+    url.searchParams.set("fit", "fill");
+    url.searchParams.set("bg", "ffffff");
+    url.searchParams.set("pad", "90");
+    url.searchParams.set("fm", "png");
+    url.searchParams.delete("auto");
+    return url.toString();
+  } catch {
+    return logoSrc;
+  }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const title = settings.siteTitle;
+  const description = settings.defaultSeoDescription;
+  const ogLogoUrl = buildOgLogoUrl(settings.brandLogo.src);
+  const isSanityOg = ogLogoUrl.startsWith("https://cdn.sanity.io/");
+
+  return {
+    metadataBase: new URL(getSiteUrl()),
+    title: {
+      default: title,
+      template: `%s | ${title}`,
+    },
+    description,
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: title,
+      title,
+      description,
+      images: [
+        {
+          url: ogLogoUrl,
+          width: isSanityOg ? 1200 : 3961,
+          height: isSanityOg ? 630 : 1551,
+          alt: settings.brandLogo.alt || title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogLogoUrl],
+    },
+  };
+}
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [settings, isDraftMode] = await Promise.all([

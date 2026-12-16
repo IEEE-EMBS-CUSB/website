@@ -80,9 +80,8 @@ export const homePage = defineType({
             }),
             defineField({
               name: "route",
-              title: "Target path",
+              title: "Optional reference path (not navigated — opens photo viewer)",
               type: "string",
-              validation: (rule) => rule.required(),
             }),
             defineField({
               name: "image",

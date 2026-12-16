@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import Home from "@/app/page";
 import { HeaderPromoBar } from "@/components/home/header-promo-bar";
 import { HeroSection } from "@/components/home/hero-section";
@@ -93,6 +94,28 @@ describe("Home page", () => {
         within(whatWeDo).getByText(label, { selector: "span" })
       ).toBeInTheDocument();
     }
+  });
+
+  it("opens the gallery image viewer when a hero DNA node is clicked instead of navigating away", async () => {
+    const user = userEvent.setup();
+    render(await Home());
+
+    const heroNodeButton = screen.getAllByRole("button", {
+      name: /View photo:/i,
+    })[0];
+    expect(heroNodeButton).toBeInTheDocument();
+
+    await user.click(heroNodeButton);
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+    expect(within(dialog).getByText("1 / 7")).toBeInTheDocument();
+
+    await user.click(within(dialog).getByRole("button", { name: "Next photo" }));
+    expect(within(dialog).getByText("2 / 7")).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("marks the scroll runways so the page helix can pause on them", async () => {
