@@ -1,1 +1,0 @@
-import{t as e}from"./compiler-runtime-DD_m_FrR.js";import{o as t,r as n}from"./Button-c3b29078-CLoWNKnx.js";import{t as r}from"./jsx-runtime-gGIMCLGM.js";var i=e(),a=r(),o=e=>{let r=(0,i.c)(2),o;return r[0]===e.children?o=r[1]:(o=(0,a.jsx)(t,{delay:n,children:e.children}),r[0]=e.children,r[1]=o),o};export{o as t};

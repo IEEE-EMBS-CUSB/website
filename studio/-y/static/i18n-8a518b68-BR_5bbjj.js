@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["static/resources-b0d60c1a-DiMmE-ib.js","static/helpers-036ca1ed-LPrTV6JG.js","static/_dangerously_use_private_internals_that_do_not_follow_semver-Cxf6HlQJ.js","static/bundle-DgnUGfP5.css"])))=>i.map(i=>d[i]);
-import{n as e}from"./helpers-036ca1ed-LPrTV6JG.js";import{t}from"./preload-helper-DdBB-4Xk.js";var n=`vision`,r=e({locale:`en-US`,namespace:n,resources:()=>t(()=>import(`./resources-b0d60c1a-DiMmE-ib.js`),__vite__mapDeps([0,1,2,3]))});export{r as n,n as t};

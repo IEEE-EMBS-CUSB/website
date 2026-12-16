@@ -1,1 +1,0 @@
-import{l as e,s as t}from"./from-BWer3Z0L.js";function n(e,n,r,i,a){return function(o,s){var c=r,l=n,u=0;o.subscribe(t(s,function(t){var n=u++;l=c?e(l,t,n):(c=!0,t),i&&s.next(l)},a&&(function(){c&&s.next(l),s.complete()})))}}function r(t,r){return e(n(t,r,arguments.length>=2,!0))}export{n,r as t};

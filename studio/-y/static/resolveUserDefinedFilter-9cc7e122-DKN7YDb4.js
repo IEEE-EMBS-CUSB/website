@@ -1,1 +1,0 @@
-import{n as e}from"./paths-CFL6c_BW.js";async function t(t){let{options:n,document:r,valuePath:i,perspective:a,getClient:o}=t;if(!n)return{};if(typeof n.filter==`function`){let t=i.slice(0,-1),s=e(r,t);return await n.filter({document:r,parentPath:t,parent:s,perspective:a,getClient:o})}return{filter:n.filter,params:`filterParams`in n?n.filterParams:void 0}}export{t};

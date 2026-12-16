@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{t}from"./react-DFmRXFOZ.js";import{ht as n}from"./_singletons-B7KDHOG5.js";var r=e(t(),1);function i(){let e=(0,r.use)(n);if(!e)throw Error(`PaneLayout: missing context value`);return e}export{i as t};

@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["static/resources-b50742f7-2QYbk4JF.js","static/helpers-036ca1ed-LPrTV6JG.js"])))=>i.map(i=>d[i]);
-import{t as e}from"./preload-helper-DdBB-4Xk.js";var t=`tasks`,n={locale:`en-US`,namespace:t,resources:()=>e(()=>import(`./resources-b50742f7-2QYbk4JF.js`),__vite__mapDeps([0,1]))};export{n,t};
