@@ -7,7 +7,7 @@ const CONTENT_SECURITY_POLICY = [
   "img-src 'self' data: blob: https://cdn.sanity.io",
   "font-src 'self' data:",
   "connect-src 'self'",
-  "frame-ancestors 'none'",
+  "frame-ancestors 'self' https://embs-cusb.sanity.studio http://localhost:3333",
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
@@ -17,10 +17,6 @@ const SECURITY_HEADERS = [
   {
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
-  },
-  {
-    key: "X-Frame-Options",
-    value: "DENY",
   },
   {
     key: "X-Content-Type-Options",

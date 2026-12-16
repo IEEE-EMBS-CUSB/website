@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getSiteSettingsSync } from "@/lib/cms/site-settings";
+import { getSiteSettingsSync } from "@/lib/cms/site-settings-defaults";
 import type { SiteSettings } from "@/lib/cms/types";
 
 interface SiteFooterProps {

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
-import { getSiteSettingsSync } from "@/lib/cms/site-settings";
+import { getSiteSettingsSync } from "@/lib/cms/site-settings-defaults";
 import type { SiteSettings } from "@/lib/cms/types";
 import { cn } from "@/lib/utils";
 

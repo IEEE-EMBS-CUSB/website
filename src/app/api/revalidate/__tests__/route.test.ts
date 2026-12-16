@@ -2,10 +2,12 @@ import type { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const revalidateTagMock = vi.fn();
+const revalidatePathMock = vi.fn();
 const parseBodyMock = vi.fn();
 
 vi.mock("next/cache", () => ({
   revalidateTag: (...args: unknown[]) => revalidateTagMock(...args),
+  revalidatePath: (...args: unknown[]) => revalidatePathMock(...args),
 }));
 
 vi.mock("next-sanity/webhook", () => ({
@@ -27,6 +29,7 @@ describe("POST /api/revalidate", () => {
 
   beforeEach(() => {
     revalidateTagMock.mockReset();
+    revalidatePathMock.mockReset();
     parseBodyMock.mockReset();
   });
 

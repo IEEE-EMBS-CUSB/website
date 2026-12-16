@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CHAPTER_PARTNER_LOGOS } from "@/lib/cms/site-settings";
+import { CHAPTER_PARTNER_LOGOS } from "@/lib/cms/site-settings-defaults";
 import type { HomePageData, PartnerLogo } from "@/lib/cms/types";
 import { cn } from "@/lib/utils";
 

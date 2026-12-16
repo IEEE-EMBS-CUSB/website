@@ -7,9 +7,11 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { HeaderPromoBar } from "@/components/home/header-promo-bar";
+import { DraftModeControls } from "@/components/layout/draft-mode-controls";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { getSiteSettings } from "@/lib/cms/site-settings";
+import { isDraftModeEnabled } from "@/lib/sanity/client";
 import { getSiteUrl } from "@/lib/site-url";
 
 const openSans = Open_Sans({
@@ -72,7 +74,10 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const settings = await getSiteSettings();
+  const [settings, isDraftMode] = await Promise.all([
+    getSiteSettings(),
+    isDraftModeEnabled(),
+  ]);
   const sitewidePromo =
     settings.headerPromo?.enabled && settings.headerPromo.scope === "sitewide"
       ? settings.headerPromo
@@ -94,6 +99,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {sitewidePromo && <HeaderPromoBar promo={sitewidePromo} />}
         {children}
         <SiteFooter settings={settings} />
+        {isDraftMode && <DraftModeControls />}
       </body>
     </html>
   );

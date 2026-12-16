@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 import { parseBody } from "next-sanity/webhook";
 import { getRevalidationTagsForDocument } from "@/lib/sanity/queries";
@@ -54,6 +54,9 @@ export async function POST(req: NextRequest) {
   const tags = getRevalidationTagsForDocument(documentType, slug);
   for (const tag of tags) {
     revalidateTag(tag, { expire: 0 });
+  }
+  if (documentType === "siteSettings" || documentType === "homePage") {
+    revalidatePath("/", "layout");
   }
 
   return NextResponse.json({
