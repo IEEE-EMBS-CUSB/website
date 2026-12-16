@@ -1,0 +1,1 @@
+var e=Object.freeze({}),t=Object.freeze([]);export{e as n,t};

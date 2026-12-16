@@ -1,0 +1,1 @@
+import{N as e}from"./format-CV6Scifa.js";function t(){return!!e().scheduledDrafts?.enabled}export{t};

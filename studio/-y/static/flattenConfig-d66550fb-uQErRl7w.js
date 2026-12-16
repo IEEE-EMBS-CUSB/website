@@ -1,0 +1,1 @@
+function e(e){let t=typeof e;if(t===`object`){if(e===null)return`null`;if(Array.isArray(e))return`array`;if(e instanceof Object&&e.constructor.name!==`Object`)return e.constructor.name}return t}var t=({plugins:e=[],...n},r)=>{let i={config:n,path:[...r,n.name]};return[...e.flatMap(e=>t(e,[...r,n.name])),i]};export{e as n,t};

@@ -1,10 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import StubPage, { generateStaticParams } from "@/app/[...slug]/page";
-import { NAV_LINKS, FOOTER_CHAPTER_LINKS, STUB_ROUTES } from "@/lib/site";
-import { MOMENTS } from "@/lib/moments";
-import { POLAROIDS } from "@/lib/polaroids";
-import { JOIN_ACTIONS } from "@/lib/site";
+import JoinPage from "@/app/join/page";
+import { getHomePageData } from "@/lib/cms/home";
+import { getSiteSettings } from "@/lib/cms/site-settings";
 
 afterEach(cleanup);
 
@@ -17,40 +15,43 @@ const IMPLEMENTED_ROUTES = new Set([
   "/activities",
   "/leaderboards",
   "/contact",
+  "/join",
 ]);
-const routable = new Set(generateStaticParams().map((p) => "/" + p.slug.join("/")));
 
-describe("stub routes", () => {
-  it("covers every internal link the landing page can emit", () => {
+describe("site routes and recruitment page", () => {
+  it("resolves every internal navigation and landing-page link to an implemented route", async () => {
+    const [settings, home] = await Promise.all([
+      getSiteSettings(),
+      getHomePageData(),
+    ]);
+
     const hrefs = [
-      ...NAV_LINKS.map((l) => l.href),
-      ...FOOTER_CHAPTER_LINKS.map((l) => l.href),
-      ...MOMENTS.map((m) => m.route),
-      ...POLAROIDS.map((p) => p.route),
-      ...JOIN_ACTIONS.map((a) => a.href),
-    ];
-    const missing = hrefs.filter(
-      (h) => !IMPLEMENTED_ROUTES.has(h) && !routable.has(h)
-    );
+      ...settings.navLinks.map((l) => l.href),
+      ...settings.footerChapterLinks.map((l) => l.href),
+      ...home.hero.moments.map((m) => m.route),
+      ...home.whatWeDo.cards.map((p) => p.route),
+      ...home.blackboard.actions.map((a) => a.href),
+    ].filter((href) => href.startsWith("/"));
+
+    const missing = hrefs.filter((href) => !IMPLEMENTED_ROUTES.has(href));
     expect(missing).toEqual([]);
   });
 
-  it("only exposes declared routes", () => {
-    expect(routable.size).toBe(Object.keys(STUB_ROUTES).length);
-  });
+  it("renders the closed recruitment state cleanly on /join when recruitment is not open", async () => {
+    render(await JoinPage());
 
-  it("renders a titled placeholder with a way home", async () => {
-    render(await StubPage({ params: Promise.resolve({ slug: ["join"] }) }));
     expect(
-      screen.getByRole("heading", { level: 1, name: "Apply for Season 26/27" })
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Recruitment is currently closed/i,
+      })
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Back to home/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Back to home/i })).toHaveAttribute(
       "href",
       "/"
     );
-  });
-
-  it("404s on an undeclared path", async () => {
-    await expect(StubPage({ params: Promise.resolve({ slug: ["nope"] }) })).rejects.toThrow();
+    expect(
+      screen.getByRole("link", { name: /Explore committees/i })
+    ).toHaveAttribute("href", "/committees");
   });
 });

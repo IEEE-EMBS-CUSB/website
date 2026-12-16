@@ -6,9 +6,16 @@ import { CheckCircle2, Send } from "lucide-react";
 interface ContactFormProps {
   topics: readonly string[];
   fallbackEmail: string;
+  heading?: string;
+  subtitle?: string;
 }
 
-export function ContactForm({ topics, fallbackEmail }: ContactFormProps) {
+export function ContactForm({
+  topics,
+  fallbackEmail,
+  heading = "Send a message",
+  subtitle = "Inquiries go directly to our chapter leadership and partnerships team.",
+}: ContactFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [organization, setOrganization] = useState("");
@@ -106,11 +113,9 @@ export function ContactForm({ topics, fallbackEmail }: ContactFormProps) {
     >
       <div>
         <h2 className="font-heading text-xl font-bold text-ieee-navy">
-          Send a message
+          {heading}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Inquiries go directly to our chapter leadership and partnerships team.
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
       </div>
 
       {/* Honeypot field hidden from assistive tech and sighted visitors */}

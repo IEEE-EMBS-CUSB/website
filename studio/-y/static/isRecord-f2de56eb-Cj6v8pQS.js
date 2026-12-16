@@ -1,0 +1,1 @@
+function e(e){return!!e&&typeof e==`object`&&!Array.isArray(e)}export{e as t};

@@ -1,0 +1,1 @@
+var e=new Map,t=new Set;function n(e,t){return JSON.stringify([e,t])}function r(e){t.add(e)}function i(e){return t.has(e)}function a(t,r,i){let a=n(t,r.split(`;`).slice(1).join(`;`));if(e.delete(a),e.set(a,i),e.size>500){let[t]=e.keys();e.delete(t)}}function o(t,r){return e.get(n(t,r))}export{r as i,i as n,a as r,o as t};

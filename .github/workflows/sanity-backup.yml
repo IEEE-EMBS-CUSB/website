@@ -1,0 +1,51 @@
+name: Sanity Dataset Backup
+
+on:
+  schedule:
+    # Run on the 1st of every month at 03:00 UTC (Sanity Free retains only 3 days of history)
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export-production:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: studio/pnpm-lock.yaml
+
+      - name: Install studio CLI dependencies
+        run: pnpm --dir studio install --frozen-lockfile
+
+      - name: Export Sanity production dataset
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_BACKUP_TOKEN }}
+          SANITY_STUDIO_PROJECT_ID: 1w7c1fvd
+          SANITY_STUDIO_DATASET: production
+        run: |
+          if [ -z "$SANITY_AUTH_TOKEN" ]; then
+            echo "SANITY_BACKUP_TOKEN secret is not configured. Create a Viewer token in sanity.io/manage -> API -> Tokens and add it to GitHub repo secrets."
+            exit 1
+          fi
+          BACKUP_DATE=$(date -u +%Y-%m-%d)
+          mkdir -p backups
+          pnpm --dir studio exec sanity dataset export production "../backups/production-${BACKUP_DATE}.tar.gz" --no-drafts
+
+      - name: Upload dataset backup artifact (90-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanity-production-backup-${{ github.run_id }}
+          path: backups/*.tar.gz
+          retention-days: 90

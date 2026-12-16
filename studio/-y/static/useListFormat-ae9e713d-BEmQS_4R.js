@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{t}from"./react-DFmRXFOZ.js";import{st as n}from"./_singletons-B7KDHOG5.js";import{t as r}from"./intlCache-58adccd3-B9ZtiPC1.js";var i=e(t(),1);function a(e={}){let t=(0,i.use)(n)?.currentLocale.id;return t?r.listFormat(t,e):r.listFormat(`en-US`,{...e,style:`narrow`})}export{a as t};

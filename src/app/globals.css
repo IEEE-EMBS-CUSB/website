@@ -31,6 +31,7 @@
   --color-cubes-gold: var(--cubes-gold);
 
   /* Public website extensions (prototypes/home-design-prototype.html) */
+  --color-brand-gold: var(--brand-gold);
   --color-embs-purple-bright: var(--embs-purple-bright);
   --color-embs-lilac: var(--embs-lilac);
   --color-paper: var(--paper);
@@ -87,6 +88,7 @@
   --cubes-gold: #ffc627;
 
   /* Public website extensions (prototypes/home-design-prototype.html) */
+  --brand-gold: var(--cubes-gold);
   --embs-purple-bright: #8e2e9c;
   --embs-lilac: #e9d5ff;
   --paper: #fdfcf9;

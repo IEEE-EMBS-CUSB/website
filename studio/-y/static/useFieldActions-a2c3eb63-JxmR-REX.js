@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{t}from"./react-DFmRXFOZ.js";import{J as n}from"./_singletons-B7KDHOG5.js";var r=e(t(),1);function i(){return(0,r.use)(n)}export{i as t};

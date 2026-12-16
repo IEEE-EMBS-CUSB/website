@@ -1,0 +1,3 @@
+import{t as e}from"./isString-C-Jlu7gu.js";function t(t){let n=[`projectId`in t&&"`projectId` not allowed in plugin configuration",`dataset`in t&&"`dataset` not allowed in plugin configuration"].filter(e);if(n.length)throw Error(`Invalid plugin configuration:
+${n.map(e=>`	${e}`).join(`
+`)}`)}function n(e){if(typeof e==`function`){let n=e;return e=>{let r=n(e);return t(r),r}}return t(e),()=>e}export{n as t};

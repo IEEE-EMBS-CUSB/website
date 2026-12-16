@@ -1,0 +1,1 @@
+import{i as e,u as t}from"./shareReplay-D-ZgZkxz.js";var n={};function r(r){let a=r.observeAuth().pipe(e(()=>t(n))),o=r.config();return[a,o.auth?void 0:i(o)]}function i(e){let{token:t,withCredentials:r}=e;return t?{token:t}:r?{withCredentials:!0}:n}export{r as t};

@@ -1,32 +1,15 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Globe, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
-import {
-  InstagramIcon,
-  LinkedInIcon,
-  YouTubeIcon,
-} from "@/components/icons/social-icons";
+import { SocialPlatformIcon } from "@/components/icons/social-icons";
 import { PageHero } from "@/components/layout/page-hero";
-import { getContactPageData, type SocialChannel } from "@/lib/contact";
+import { getContactPageData } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
     "Contact IEEE EMBS Cairo University Student Branch Chapter for partnerships, speakers, sponsorships, and official social channels.",
 };
-
-function SocialIcon({ platform }: { platform: SocialChannel["platform"] }) {
-  switch (platform) {
-    case "LinkedIn":
-      return <LinkedInIcon className="size-4 text-ieee-blue" />;
-    case "Instagram":
-      return <InstagramIcon className="size-4 text-embs-purple" />;
-    case "YouTube":
-      return <YouTubeIcon className="size-4 text-embs-purple" />;
-    default:
-      return <Globe className="size-4 text-embs-teal-deep" aria-hidden="true" />;
-  }
-}
 
 export default async function ContactPage() {
   const data = await getContactPageData();
@@ -49,6 +32,8 @@ export default async function ContactPage() {
             <ContactForm
               topics={data.inquiryTopics}
               fallbackEmail={data.primaryEmail}
+              heading={data.formHeading}
+              subtitle={data.formSubtitle}
             />
           </div>
 
@@ -56,11 +41,10 @@ export default async function ContactPage() {
             <div className="space-y-6">
               <div>
                 <h2 className="font-heading text-xl font-bold text-ieee-navy">
-                  Direct contact
+                  {data.directContactHeading}
                 </h2>
                 <p className="mt-2 text-base leading-[1.7] text-muted-foreground">
-                  One point of contact for CUBES sponsorships, clinical talks,
-                  hospital visits, and chapter questions.
+                  {data.directContactBody}
                 </p>
               </div>
 
@@ -105,7 +89,7 @@ export default async function ContactPage() {
 
             <div>
               <h2 className="font-heading text-xl font-bold text-ieee-navy">
-                Follow the chapter
+                {data.socialsHeading}
               </h2>
               <ul className="mt-4 divide-y divide-border border-y border-border">
                 {data.socials.map((social) => (
@@ -117,7 +101,10 @@ export default async function ContactPage() {
                       className="group flex items-center justify-between gap-3 py-3 text-sm transition-colors duration-200 hover:text-embs-purple motion-reduce:transition-none"
                     >
                       <span className="inline-flex items-center gap-2.5 font-semibold text-ieee-navy group-hover:text-embs-purple">
-                        <SocialIcon platform={social.platform} />
+                        <SocialPlatformIcon
+                          platform={social.platform}
+                          className="size-4"
+                        />
                         <span>{social.platform}</span>
                         <span className="font-normal text-muted-foreground">
                           {social.handle}

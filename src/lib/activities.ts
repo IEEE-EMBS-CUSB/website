@@ -1,28 +1,22 @@
-import type { PageBannerConfig } from "@/components/layout/page-hero";
+import type {
+  ActivitiesPageData,
+  ActivityShowcaseItem,
+} from "@/lib/cms/types";
+import { sanityFetch } from "@/lib/sanity/client";
+import {
+  mapActivitiesPage,
+  type RawActivitiesPage,
+} from "@/lib/sanity/mappers";
+import { ACTIVITIES_PAGE_QUERY, SANITY_TAGS } from "@/lib/sanity/queries";
 
-export interface ActivityShowcaseItem {
-  id: string;
-  title: string;
-  summary: string;
-  highlights: readonly string[];
-  image: {
-    src: string;
-    alt: string;
-    objectPosition?: string;
-  };
-}
-
-export interface ActivitiesPageData {
-  title: string;
-  subtitle: string;
-  banner: PageBannerConfig | null;
-  activities: readonly ActivityShowcaseItem[];
-}
+export type { ActivitiesPageData, ActivityShowcaseItem };
 
 const ACTIVITIES_DATA: ActivitiesPageData = {
   title: "Activities",
   subtitle:
     "How IEEE EMBS Cairo University members learn, build, and collaborate across workshops, talks, hackathons, and lab projects.",
+  seoDescription:
+    "Committee workshops, speaker sessions, hackathons, projects, reading circles, and hospital visits at IEEE EMBS Cairo University.",
   banner: null,
   activities: [
     {
@@ -77,7 +71,7 @@ const ACTIVITIES_DATA: ActivitiesPageData = {
         "Full-cycle biomedical engineering prototypes spanning EMG-driven prosthetic hands, ECG arrhythmia classifiers, Unity rehabilitation exercises, and campus web tools.",
       highlights: [
         "Small cross-functional teams shipping tested hardware, firmware, and software repositories",
-        "Public demonstrations on the CUBES exhibition floor and regional IEEE student competitions",
+        "Public demonstrations at chapter exhibitions and regional IEEE student competitions",
       ],
       image: {
         src: "/images/embs-e-engineering.jpg",
@@ -116,8 +110,22 @@ const ACTIVITIES_DATA: ActivitiesPageData = {
       },
     },
   ],
+  bottomCta: {
+    enabled: true,
+    surface: "paper",
+    heading: "Interested in joining our activities?",
+    body: "Explore our committees to find the workshops and project tracks that match your goals.",
+    primaryAction: {
+      label: "Explore committees",
+      href: "/committees",
+    },
+  },
 };
 
 export async function getActivitiesPageData(): Promise<ActivitiesPageData> {
-  return ACTIVITIES_DATA;
+  const raw = await sanityFetch<RawActivitiesPage>({
+    query: ACTIVITIES_PAGE_QUERY,
+    tags: [SANITY_TAGS.activitiesPage],
+  });
+  return mapActivitiesPage(raw, ACTIVITIES_DATA);
 }

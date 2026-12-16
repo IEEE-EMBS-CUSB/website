@@ -1,0 +1,1 @@
+import{t as e}from"./compiler-runtime-DD_m_FrR.js";import{t}from"./CommonDateRange-d0609a3e-PvB0iq90.js";import{t as n}from"./jsx-runtime-gGIMCLGM.js";var r=e(),i=n();function a(e){let n=(0,r.c)(2),a;return n[0]===e?a=n[1]:(a=(0,i.jsx)(t,{...e,isDateTime:!0}),n[0]=e,n[1]=a),a}export{a as default};

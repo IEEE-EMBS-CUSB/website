@@ -12,12 +12,10 @@ import {
 } from "lucide-react";
 import { EventAgenda } from "@/components/events/event-agenda";
 import { EventGallery } from "@/components/events/event-gallery";
-import {
-  DEFAULT_EVENT_SECTION_ORDER,
-  getEventBySlug,
-  type EventSectionBlock,
-  type EventSponsor,
-} from "@/lib/events";
+import { CtaBanner } from "@/components/layout/cta-banner";
+import { buildEventHeroScrims } from "@/lib/banner-scrim";
+import type { EventSectionBlock, EventSponsor } from "@/lib/cms/types";
+import { getEventBySlug } from "@/lib/events";
 import { fetchPortalEventAvailability } from "@/lib/events-availability-api";
 import { formatDisplayDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -37,13 +35,41 @@ export async function generateMetadata({
     return { title: "Event not found" };
   }
 
+  const ogImage = event.branding.headerImageUrl ?? event.coverImage.src;
+
   return {
     title: event.title,
     description: event.summary,
+    openGraph: {
+      title: event.title,
+      description: event.summary,
+      images: ogImage
+        ? [
+            {
+              url: ogImage,
+              alt: event.branding.headerImageAlt ?? event.coverImage.alt,
+            },
+          ]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: event.title,
+      description: event.summary,
+      images: ogImage ? [ogImage] : undefined,
+    },
   };
 }
 
-function SponsorsBand({ sponsors }: { sponsors: readonly EventSponsor[] }) {
+function SponsorsBand({
+  heading = "Sponsors & Partners",
+  subtitle = "Academic institutions and industry partners supporting this event.",
+  sponsors,
+}: {
+  heading?: string;
+  subtitle?: string;
+  sponsors: readonly EventSponsor[];
+}) {
   return (
     <section
       aria-labelledby="event-sponsors-heading"
@@ -55,11 +81,13 @@ function SponsorsBand({ sponsors }: { sponsors: readonly EventSponsor[] }) {
             id="event-sponsors-heading"
             className="text-balance text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ieee-navy"
           >
-            Sponsors &amp; Partners
+            {heading}
           </h2>
-          <p className="mt-2 max-w-[54ch] text-base leading-[1.68] text-muted-foreground">
-            Academic institutions and industry partners supporting this event.
-          </p>
+          {subtitle && (
+            <p className="mt-2 max-w-[54ch] text-base leading-[1.68] text-muted-foreground">
+              {subtitle}
+            </p>
+          )}
         </div>
 
         <ul className="grid grid-cols-1 gap-x-8 gap-y-10 border-t border-border pt-10 sm:grid-cols-2 desktop:grid-cols-4">
@@ -119,14 +147,16 @@ export default async function EventDetailPage({
     notFound();
   }
 
-  const showLogo =
-    (event.sections.showLogo ?? true) && Boolean(event.branding.logoUrl);
-  const showRegistration = event.sections.showRegistration ?? false;
-  const showLogistics = event.sections.showLogistics ?? true;
-  const showSessionsToggle = event.sections.showSessions ?? false;
+  const showBackLink = event.showBackLink ?? true;
+  const showLogo = (event.showLogo ?? true) && Boolean(event.branding.logoUrl);
+  const showRegistration = event.showRegistration ?? false;
+  const showLogistics = event.showLogistics ?? true;
+  const hasSessionsBlock = event.sections.some(
+    (block) => block._type === "sessionsBlock"
+  );
 
   const shouldFetchAvailability =
-    (showRegistration || showSessionsToggle) && Boolean(event.platformEventSlug);
+    (showRegistration || hasSessionsBlock) && Boolean(event.platformEventSlug);
   const availability = shouldFetchAvailability
     ? await fetchPortalEventAvailability(event.platformEventSlug)
     : null;
@@ -136,6 +166,7 @@ export default async function EventDetailPage({
     /^#[0-9a-fA-F]{6}$/.test(event.branding.accentColor)
       ? event.branding.accentColor
       : "#ffc627";
+  const heroScrims = buildEventHeroScrims(event.branding.gradientColor);
 
   const canRegister = Boolean(
     showRegistration &&
@@ -143,26 +174,10 @@ export default async function EventDetailPage({
       availability.registerUrl
   );
 
-  const showOverview =
-    (event.sections.showOverview ?? true) && event.storyParagraphs.length > 0;
-  const showHighlights =
-    (event.sections.showHighlights ?? true) && event.highlights.length > 0;
   const showDetailsRail = showLogo || showLogistics;
-  const showAgenda =
-    (event.sections.showAgenda ?? true) && event.agenda.length > 0;
-  const showSessions =
-    showSessionsToggle &&
-    Boolean(availability?.hasSessions && availability.sessions.length > 0);
-  const showSpeakers =
-    (event.sections.showSpeakers ?? true) && event.speakers.length > 0;
-  const showSponsors =
-    (event.sections.showSponsors ?? true) && event.sponsors.length > 0;
-  const showGallery =
-    (event.sections.showGallery ?? false) && event.gallery.length > 0;
-  const showFaq = (event.sections.showFaq ?? false) && event.faq.length > 0;
-
-  const sectionOrder = event.sections.order ?? DEFAULT_EVENT_SECTION_ORDER;
-  const overviewIncludedInOrder = sectionOrder.includes("overview");
+  const firstOverviewKey = event.sections.find(
+    (block) => block._type === "overviewBlock"
+  )?._key;
 
   const renderDetailsRail = (horizontal: boolean) => {
     if (!showDetailsRail) return null;
@@ -276,111 +291,125 @@ export default async function EventDetailPage({
     );
   };
 
-  const renderOverviewBand = () => {
-    const hasEditorialContent = showOverview || showHighlights;
-    if (!hasEditorialContent && !showDetailsRail) return null;
-
-    return (
-      <section
-        key="overview"
-        aria-labelledby={showOverview ? "event-overview-heading" : undefined}
-        aria-label={!showOverview ? "Event overview and details" : undefined}
-        className="bg-white"
-      >
-        <div className="mx-auto max-w-[1200px] px-5 py-16 desktop:px-8 desktop:py-24">
-          {hasEditorialContent ? (
-            <div className="grid grid-cols-1 gap-12 desktop:grid-cols-12 desktop:gap-14">
-              <div
-                className={cn(
-                  "space-y-10",
-                  showDetailsRail ? "desktop:col-span-7" : "desktop:col-span-12"
-                )}
-              >
-                {showOverview && (
-                  <div className="space-y-4">
-                    <h2
-                      id="event-overview-heading"
-                      className="text-balance text-[clamp(1.85rem,3.2vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.03em] text-ieee-navy"
-                    >
-                      {event.sections.overviewHeading ?? "About this event"}
-                    </h2>
-                    {event.storyParagraphs.map((paragraph, index) => (
-                      <p
-                        key={index}
-                        className="max-w-[60ch] text-base leading-[1.78] text-foreground/84"
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                )}
-
-                {showHighlights && (
-                  <div className="border-t border-border pt-8">
-                    <h3 className="font-heading text-lg font-extrabold text-ieee-navy">
-                      Highlights
-                    </h3>
-                    <div className="mt-4 divide-y divide-border border-b border-border">
-                      {event.highlights.map((pillar) => (
-                        <div key={pillar.id} className="py-4 first:pt-2">
-                          <h4 className="font-heading text-base font-bold text-ieee-navy">
-                            {pillar.title}
-                          </h4>
-                          <p className="mt-1 max-w-[58ch] text-base leading-[1.68] text-muted-foreground">
-                            {pillar.description}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {renderDetailsRail(false)}
-            </div>
-          ) : (
-            renderDetailsRail(true)
-          )}
-        </div>
-      </section>
-    );
-  };
-
   const renderSection = (block: EventSectionBlock): ReactNode => {
-    switch (block) {
-      case "overview":
-        return renderOverviewBand();
+    switch (block._type) {
+      case "overviewBlock": {
+        const hasParagraphs = block.paragraphs.length > 0;
+        const highlights = block.highlights ?? [];
+        const hasHighlights =
+          (block.showHighlights ?? true) && highlights.length > 0;
+        const attachRail = block._key === firstOverviewKey && showDetailsRail;
 
-      case "gallery":
-        if (!showGallery) return null;
+        if (!hasParagraphs && !hasHighlights && !attachRail) return null;
+
+        return (
+          <section
+            key={block._key}
+            aria-labelledby={
+              hasParagraphs ? `event-overview-${block._key}` : undefined
+            }
+            aria-label={!hasParagraphs ? "Event overview and details" : undefined}
+            className="bg-white"
+          >
+            <div className="mx-auto max-w-[1200px] px-5 py-16 desktop:px-8 desktop:py-24">
+              {hasParagraphs || hasHighlights ? (
+                <div className="grid grid-cols-1 gap-12 desktop:grid-cols-12 desktop:gap-14">
+                  <div
+                    className={cn(
+                      "space-y-10",
+                      attachRail ? "desktop:col-span-7" : "desktop:col-span-12"
+                    )}
+                  >
+                    {hasParagraphs && (
+                      <div className="space-y-4">
+                        <h2
+                          id={`event-overview-${block._key}`}
+                          className="text-balance text-[clamp(1.85rem,3.2vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.03em] text-ieee-navy"
+                        >
+                          {block.heading ?? "About this event"}
+                        </h2>
+                        {block.paragraphs.map((paragraph, index) => (
+                          <p
+                            key={index}
+                            className="max-w-[60ch] text-base leading-[1.78] text-foreground/84"
+                          >
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+
+                    {hasHighlights && (
+                      <div className="border-t border-border pt-8">
+                        <h3 className="font-heading text-lg font-extrabold text-ieee-navy">
+                          {block.highlightsHeading ?? "Highlights"}
+                        </h3>
+                        <div className="mt-4 divide-y divide-border border-b border-border">
+                          {highlights.map((pillar) => (
+                            <div key={pillar.id} className="py-4 first:pt-2">
+                              <h4 className="font-heading text-base font-bold text-ieee-navy">
+                                {pillar.title}
+                              </h4>
+                              <p className="mt-1 max-w-[58ch] text-base leading-[1.68] text-muted-foreground">
+                                {pillar.description}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {attachRail && renderDetailsRail(false)}
+                </div>
+              ) : (
+                attachRail && renderDetailsRail(true)
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      case "galleryBlock":
+        if (block.photos.length === 0) return null;
         return (
           <EventGallery
-            key="gallery"
-            photos={event.gallery}
+            key={block._key}
+            photos={block.photos}
             eventTitle={event.title}
-            heading={event.sections.galleryHeading}
-            subtitle={event.sections.gallerySubtitle}
+            heading={block.heading}
+            subtitle={block.subtitle}
           />
         );
 
-      case "agenda":
-        if (!showAgenda) return null;
+      case "agendaBlock":
+        if (block.items.length === 0) return null;
         return (
           <div
-            key="agenda"
+            key={block._key}
             className="border-t border-border bg-[var(--paper)] py-14 desktop:py-20"
           >
             <div className="mx-auto max-w-[1200px] px-5 desktop:px-8">
-              <EventAgenda items={event.agenda} accentColor={accentColor} />
+              <EventAgenda
+                items={block.items}
+                accentColor={accentColor}
+                heading={block.heading}
+                subtitle={block.subtitle}
+              />
             </div>
           </div>
         );
 
-      case "sessions":
-        if (!showSessions || !availability) return null;
+      case "sessionsBlock":
+        if (
+          !availability?.hasSessions ||
+          availability.sessions.length === 0
+        ) {
+          return null;
+        }
         return (
           <section
-            key="sessions"
+            key={block._key}
             aria-labelledby="event-sessions-heading"
             className="border-t border-border bg-white"
           >
@@ -390,12 +419,14 @@ export default async function EventDetailPage({
                   id="event-sessions-heading"
                   className="text-balance text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ieee-navy"
                 >
-                  Sessions &amp; Workshops
+                  {block.heading ?? "Sessions & Workshops"}
                 </h2>
                 <p className="mt-2 max-w-[56ch] text-base leading-[1.68] text-muted-foreground">
                   {availability.isBookingOpen
-                    ? "Reserve individual workshop or clinic seats after completing event registration."
-                    : "Session booking is currently closed."}
+                    ? (block.openSubtitle ??
+                      "Reserve individual workshop or clinic seats after completing event registration.")
+                    : (block.closedSubtitle ??
+                      "Session booking is currently closed.")}
                 </p>
               </div>
 
@@ -478,11 +509,11 @@ export default async function EventDetailPage({
           </section>
         );
 
-      case "speakers":
-        if (!showSpeakers) return null;
+      case "speakersBlock":
+        if (block.speakers.length === 0) return null;
         return (
           <section
-            key="speakers"
+            key={block._key}
             aria-labelledby="event-speakers-heading"
             className="border-t border-border bg-white"
           >
@@ -491,10 +522,10 @@ export default async function EventDetailPage({
                 id="event-speakers-heading"
                 className="text-balance text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ieee-navy"
               >
-                Featured speakers
+                {block.heading ?? "Featured speakers"}
               </h2>
               <ul className="mt-8 grid grid-cols-1 gap-8 border-t border-border pt-8 sm:grid-cols-2 desktop:grid-cols-3">
-                {event.speakers.map((speaker) => (
+                {block.speakers.map((speaker) => (
                   <li key={speaker.id}>
                     <p className="font-heading text-lg font-bold text-ieee-navy">
                       {speaker.name}
@@ -512,15 +543,22 @@ export default async function EventDetailPage({
           </section>
         );
 
-      case "sponsors":
-        if (!showSponsors) return null;
-        return <SponsorsBand key="sponsors" sponsors={event.sponsors} />;
+      case "sponsorsBlock":
+        if (block.sponsors.length === 0) return null;
+        return (
+          <SponsorsBand
+            key={block._key}
+            heading={block.heading}
+            subtitle={block.subtitle}
+            sponsors={block.sponsors}
+          />
+        );
 
-      case "faq":
-        if (!showFaq) return null;
+      case "faqBlock":
+        if (block.items.length === 0) return null;
         return (
           <section
-            key="faq"
+            key={block._key}
             aria-labelledby="event-faq-heading"
             className="border-t border-border bg-white"
           >
@@ -529,10 +567,10 @@ export default async function EventDetailPage({
                 id="event-faq-heading"
                 className="text-balance text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ieee-navy"
               >
-                Frequently asked questions
+                {block.heading ?? "Frequently asked questions"}
               </h2>
               <dl className="mt-6 divide-y divide-border border-y border-border">
-                {event.faq.map((entry) => (
+                {block.items.map((entry) => (
                   <div key={entry.id} className="py-5">
                     <dt className="font-heading text-base font-bold text-ieee-navy">
                       {entry.question}
@@ -547,6 +585,15 @@ export default async function EventDetailPage({
           </section>
         );
 
+      case "ctaBlock":
+        return (
+          <CtaBanner
+            key={block._key}
+            config={block.banner}
+            headingId={`event-cta-${block._key}`}
+          />
+        );
+
       default:
         return null;
     }
@@ -558,6 +605,7 @@ export default async function EventDetailPage({
       <section
         data-slot="event-banner"
         aria-labelledby="event-detail-heading"
+        style={{ backgroundColor: heroScrims.backgroundColor }}
         className="relative flex min-h-[70svh] flex-col justify-between overflow-hidden bg-ieee-navy desktop:min-h-[78svh]"
       >
         {event.branding.headerImageUrl && (
@@ -577,21 +625,25 @@ export default async function EventDetailPage({
         )}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,18,40,0.62)_0%,rgba(0,22,48,0.26)_38%,rgba(0,22,48,0.88)_100%)]"
+          style={{ backgroundImage: heroScrims.vertical }}
+          className="absolute inset-0"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(104deg,rgba(0,22,48,0.88)_0%,rgba(0,32,68,0.52)_48%,transparent_84%)]"
+          style={{ backgroundImage: heroScrims.horizontal }}
+          className="absolute inset-0"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pt-28 desktop:px-8 desktop:pt-32">
-          <Link
-            href="/events"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/82 transition-colors duration-200 hover:text-white motion-reduce:transition-none"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            <span>Back to events</span>
-          </Link>
+          {showBackLink && (
+            <Link
+              href="/events"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-white/82 transition-colors duration-200 hover:text-white motion-reduce:transition-none"
+            >
+              <ArrowLeft className="size-4" aria-hidden="true" />
+              <span>Back to events</span>
+            </Link>
+          )}
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pt-16 pb-14 desktop:px-8 desktop:pb-20">
@@ -611,7 +663,7 @@ export default async function EventDetailPage({
                 href={availability.registerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-cubes-gold px-6 text-sm font-bold text-ieee-navy transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-gold px-6 text-sm font-bold text-ieee-navy transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <span>Register</span>
                 <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -621,7 +673,7 @@ export default async function EventDetailPage({
                 availability.maxRegistrations !== null && (
                   <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/84 tabular-nums">
                     <Users
-                      className="size-4 text-cubes-gold"
+                      className="size-4 text-brand-gold"
                       aria-hidden="true"
                     />
                     <span>
@@ -641,8 +693,8 @@ export default async function EventDetailPage({
         />
       </section>
 
-      {/* If Sanity removed "overview" from order, still render the details rail cleanly when enabled */}
-      {!overviewIncludedInOrder && showDetailsRail && (
+      {/* If no overviewBlock is present in Sanity sections[], still render the details rail cleanly */}
+      {!firstOverviewKey && showDetailsRail && (
         <section
           aria-label="Event details"
           className="border-b border-border bg-white"
@@ -653,8 +705,8 @@ export default async function EventDetailPage({
         </section>
       )}
 
-      {/* Unified composable Sanity sections in configured order */}
-      {sectionOrder.map((block) => renderSection(block))}
+      {/* Sanity Page Builder sections[] rendered in configured order */}
+      {event.sections.map((block) => renderSection(block))}
     </main>
   );
 }

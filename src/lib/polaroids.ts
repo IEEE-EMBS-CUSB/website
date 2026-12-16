@@ -1,9 +1,6 @@
-export interface PolaroidItem {
-  caption: string;
-  route: string;
-  img: string;
-  alt: string;
-}
+import type { WireCardItem } from "@/lib/cms/types";
+
+export type PolaroidItem = WireCardItem;
 
 export const POLAROIDS: readonly PolaroidItem[] = [
   {

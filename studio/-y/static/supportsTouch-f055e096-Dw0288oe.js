@@ -1,0 +1,1 @@
+var e=t();function t(){return typeof window>`u`?!1:`ontouchstart`in window||navigator.maxTouchPoints>0||navigator.msMaxTouchPoints>0}export{e as t};

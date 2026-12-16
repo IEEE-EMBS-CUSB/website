@@ -41,6 +41,12 @@ function validatePayload(
   if (!EMAIL_PATTERN.test(email) || email.length > 200) {
     return { ok: false, error: "Please enter a valid email address." };
   }
+  if (organization.length > 160) {
+    return {
+      ok: false,
+      error: "Organization name must be at most 160 characters.",
+    };
+  }
   if (!topic || topic.length > 120) {
     return { ok: false, error: "Please select an inquiry topic." };
   }
@@ -57,52 +63,67 @@ function validatePayload(
   };
 }
 
-/**
- * Persists a `contactInquiry` document to Sanity when write credentials are
- * configured; otherwise accepts the submission in local preview mode.
- * Pair with a Sanity Webhook or Resend/SMTP to dispatch email notifications.
- */
-async function storeInSanity(
-  inquiry: ValidatedInquiry
-): Promise<{ stored: "sanity" | "mock" }> {
-  const projectId = process.env.SANITY_PROJECT_ID;
-  const dataset = process.env.SANITY_DATASET;
-  const writeToken = process.env.SANITY_API_WRITE_TOKEN;
+class UpstreamContactError extends Error {
+  constructor(
+    public readonly status: number,
+    public readonly clientMessage?: string
+  ) {
+    super(`EMBS-PLATFORM contact forwarding failed (${status})`);
+  }
+}
 
-  if (!projectId || !dataset || !writeToken) {
+/**
+ * Forwards validated inquiries to the private contact endpoint on EMBS-PLATFORM
+ * when configured (never storing visitor PII in Sanity's public Free dataset).
+ * Falls back to local preview mode when `EMBS_PLATFORM_CONTACT_URL` is unset.
+ */
+async function forwardToPlatform(
+  inquiry: ValidatedInquiry,
+  forwardedFor?: string | null
+): Promise<{ stored: "platform" | "mock" }> {
+  const endpoint = process.env.EMBS_PLATFORM_CONTACT_URL?.trim();
+  const secret = process.env.EMBS_PLATFORM_CONTACT_SECRET?.trim();
+
+  if (!endpoint) {
     return { stored: "mock" };
   }
 
-  const endpoint = `https://${encodeURIComponent(projectId)}.api.sanity.io/v2025-02-19/data/mutate/${encodeURIComponent(dataset)}`;
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (secret) {
+    headers.Authorization = `Bearer ${secret}`;
+  }
+  if (forwardedFor) {
+    headers["X-Forwarded-For"] = forwardedFor;
+  }
+
   const response = await fetch(endpoint, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${writeToken}`,
-    },
+    headers,
     body: JSON.stringify({
-      mutations: [
-        {
-          create: {
-            _type: "contactInquiry",
-            name: inquiry.name,
-            email: inquiry.email,
-            organization: inquiry.organization || undefined,
-            topic: inquiry.topic,
-            message: inquiry.message,
-            submittedAt: new Date().toISOString(),
-            status: "new",
-          },
-        },
-      ],
+      ...inquiry,
+      organization: inquiry.organization || undefined,
+      submittedAt: new Date().toISOString(),
     }),
   });
 
   if (!response.ok) {
-    throw new Error(`Sanity contactInquiry mutation failed (${response.status})`);
+    let clientMessage: string | undefined;
+    if (response.status === 429) {
+      try {
+        const errorBody = (await response.json()) as { error?: unknown };
+        if (typeof errorBody.error === "string") {
+          clientMessage = errorBody.error;
+        }
+      } catch {
+        // ignore JSON parse errors
+      }
+    }
+    throw new UpstreamContactError(response.status, clientMessage);
   }
 
-  return { stored: "sanity" };
+  return { stored: "platform" };
 }
 
 export async function POST(request: NextRequest) {
@@ -116,7 +137,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Silently accept honeypot-triggered bot submissions without storing them
+  // Silently accept honeypot-triggered bot submissions without forwarding them
   if (
     body &&
     typeof body === "object" &&
@@ -131,13 +152,26 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: validated.error }, { status: 400 });
   }
 
+  const forwardedFor =
+    request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip");
+
   try {
-    const result = await storeInSanity(validated.data);
+    const result = await forwardToPlatform(validated.data, forwardedFor);
     return NextResponse.json(
       { ok: true, destination: result.stored },
       { status: 200 }
     );
-  } catch {
+  } catch (err) {
+    if (err instanceof UpstreamContactError && err.status === 429) {
+      return NextResponse.json(
+        {
+          error:
+            err.clientMessage ??
+            "Too many contact requests. Please wait a few minutes and try again.",
+        },
+        { status: 429 }
+      );
+    }
     return NextResponse.json(
       {
         error:

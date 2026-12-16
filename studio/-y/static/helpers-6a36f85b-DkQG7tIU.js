@@ -1,0 +1,1 @@
+function e(e,t){if(!e||!t)return 0;let n=t-e;return Math.round(n/e*100)}function t(e,t){return e<1e3?t(e,`byte`):e<1e6?t(e/1e3,`kilobyte`):e<1e9?t(e/1e6,`megabyte`):e<1e12?t(e/1e9,`gigabyte`):t(e/1e12,`terabyte`)}export{e as n,t};

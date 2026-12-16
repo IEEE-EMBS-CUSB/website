@@ -6,24 +6,37 @@ import { PromoSpotlightSection } from "@/components/home/promo-spotlight-section
 import { SiteHelixBackdrop } from "@/components/home/site-helix-backdrop";
 import { TrustedBySection } from "@/components/home/trusted-by-section";
 import { WhatWeDoSection } from "@/components/home/what-we-do-section";
-import {
-  HEADER_PROMO_PREVIEW,
-  HERO_CORNER_PROMO_PREVIEW,
-  MID_PAGE_PROMO_PREVIEW,
-} from "@/lib/promo";
+import { getHomePageData } from "@/lib/cms/home";
+import { getSiteSettings } from "@/lib/cms/site-settings";
 
-export default function Home() {
+export default async function Home() {
+  const [data, settings] = await Promise.all([
+    getHomePageData(),
+    getSiteSettings(),
+  ]);
+
+  const homeHeaderPromo =
+    settings.headerPromo?.enabled && settings.headerPromo.scope !== "sitewide"
+      ? settings.headerPromo
+      : null;
+  const scrollTargetHref = data.belowHeroPromo?.enabled
+    ? "#featured-announcement"
+    : "#trusted-by";
+
   return (
     <>
-      <HeaderPromoBar promo={HEADER_PROMO_PREVIEW} />
+      {homeHeaderPromo && <HeaderPromoBar promo={homeHeaderPromo} />}
       <SiteHelixBackdrop />
       <main id="main-content" className="flex-1">
-        <HeroSection promo={HERO_CORNER_PROMO_PREVIEW} />
-        <PromoSpotlightSection promo={MID_PAGE_PROMO_PREVIEW} />
-        <TrustedBySection />
-        <WhatIsEmbsSection />
-        <WhatWeDoSection />
-        <BlackboardSection />
+        <HeroSection
+          data={data.hero}
+          scrollTargetHref={scrollTargetHref}
+        />
+        <PromoSpotlightSection promo={data.belowHeroPromo} />
+        <TrustedBySection data={data.trustedBy} />
+        <WhatIsEmbsSection data={data.whatIsEmbs} />
+        <WhatWeDoSection data={data.whatWeDo} />
+        <BlackboardSection data={data.blackboard} />
       </main>
     </>
   );

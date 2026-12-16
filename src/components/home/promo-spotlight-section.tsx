@@ -1,17 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { PromoAnnouncement } from "@/lib/promo";
+import type { PromoBannerConfig } from "@/lib/cms/types";
 
 interface PromoSpotlightSectionProps {
-  promo: PromoAnnouncement | null;
+  promo: PromoBannerConfig | null;
 }
 
 export function PromoSpotlightSection({ promo }: PromoSpotlightSectionProps) {
   if (!promo?.enabled) return null;
 
   const ctaClassName =
-    "inline-flex h-13 items-center gap-2.5 rounded-lg bg-cubes-gold px-7 text-base font-extrabold text-ieee-navy shadow-[0_12px_30px_rgba(255,198,39,0.28)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+    "inline-flex h-13 items-center gap-2.5 rounded-lg bg-brand-gold px-7 text-base font-extrabold text-ieee-navy shadow-[0_12px_30px_rgba(255,198,39,0.28)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
   return (
     <section
@@ -22,7 +22,7 @@ export function PromoSpotlightSection({ promo }: PromoSpotlightSectionProps) {
     >
       <div
         aria-hidden="true"
-        className="relative z-10 h-1 w-full bg-cubes-gold"
+        className="relative z-10 h-1 w-full bg-brand-gold"
       />
 
       {promo.image && (
@@ -81,7 +81,7 @@ export function PromoSpotlightSection({ promo }: PromoSpotlightSectionProps) {
         </div>
       </div>
 
-      <div aria-hidden="true" className="relative z-10 h-1 w-full bg-cubes-gold" />
+      <div aria-hidden="true" className="relative z-10 h-1 w-full bg-brand-gold" />
     </section>
   );
 }

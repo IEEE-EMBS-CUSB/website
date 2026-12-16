@@ -1,0 +1,1 @@
+var e=[`sanity/schedules`];function t(t){return!t.__internalApplicationType||!e.includes(t.__internalApplicationType)}export{t};

@@ -8,9 +8,16 @@ import { cn } from "@/lib/utils";
 interface EventAgendaProps {
   items: readonly EventAgendaItem[];
   accentColor: string;
+  heading?: string;
+  subtitle?: string;
 }
 
-export function EventAgenda({ items, accentColor }: EventAgendaProps) {
+export function EventAgenda({
+  items,
+  accentColor,
+  heading = "Agenda",
+  subtitle = "Session times are listed in Cairo local time.",
+}: EventAgendaProps) {
   const tracks = Array.from(
     new Set(items.map((item) => item.track).filter((t): t is string => Boolean(t)))
   );
@@ -32,11 +39,9 @@ export function EventAgenda({ items, accentColor }: EventAgendaProps) {
             id="event-agenda-heading"
             className="font-heading text-xl font-bold text-ieee-navy desktop:text-2xl"
           >
-            Agenda
+            {heading}
           </h2>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            Session times are listed in Cairo local time.
-          </p>
+          <p className="mt-1.5 text-sm text-muted-foreground">{subtitle}</p>
         </div>
 
         {tracks.length > 1 && (

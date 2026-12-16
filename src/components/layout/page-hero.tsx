@@ -1,22 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { buildPageBannerScrim } from "@/lib/banner-scrim";
+import type { PageBannerConfig } from "@/lib/cms/types";
 import { cn } from "@/lib/utils";
 
-export interface PageBannerConfig {
-  title: string;
-  subtitle: string;
-  imageSrc: string;
-  imageAlt: string;
-  imagePosition?: string;
-  logoSrc?: string;
-  logoAlt?: string;
-  logoInvert?: boolean;
-  ctaHref?: string;
-  ctaLabel?: string;
-  ctaExternal?: boolean;
-  scrimDirection?: "bottom" | "left";
-}
+export type { PageBannerConfig };
 
 interface PageHeroProps {
   title: string;
@@ -54,15 +43,16 @@ export function PageHero({
     );
   }
 
-  const scrimClass =
-    banner.scrimDirection === "left"
-      ? "bg-[linear-gradient(105deg,rgba(0,22,48,0.94)_0%,rgba(0,32,68,0.82)_44%,rgba(0,40,85,0.22)_82%,rgba(0,40,85,0.12)_100%)]"
-      : "bg-[linear-gradient(180deg,rgba(0,40,85,0.28)_0%,rgba(0,40,85,0.44)_44%,rgba(0,26,56,0.92)_82%,rgba(0,22,48,0.98)_100%)]";
+  const scrim = buildPageBannerScrim(
+    banner.scrimDirection,
+    banner.gradientColor
+  );
 
   return (
     <section
       data-slot="page-banner"
       aria-labelledby={headingId}
+      style={{ backgroundColor: scrim.backgroundColor }}
       className={cn(
         "relative flex min-h-[76svh] items-end overflow-hidden bg-ieee-navy desktop:min-h-[84svh]",
         className
@@ -81,7 +71,12 @@ export function PageHero({
         }
         className="object-cover"
       />
-      <div aria-hidden="true" className={cn("absolute inset-0", scrimClass)} />
+      <div
+        aria-hidden="true"
+        data-slot="page-banner-scrim"
+        style={{ backgroundImage: scrim.backgroundImage }}
+        className="absolute inset-0"
+      />
 
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pt-32 pb-14 desktop:px-8 desktop:pb-20">
         {banner.logoSrc && (
@@ -113,7 +108,7 @@ export function PageHero({
                 href={banner.ctaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-cubes-gold px-6 text-sm font-bold text-ieee-navy transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-gold px-6 text-sm font-bold text-ieee-navy transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <span>{banner.ctaLabel}</span>
                 <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -121,7 +116,7 @@ export function PageHero({
             ) : (
               <Link
                 href={banner.ctaHref}
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-cubes-gold px-6 text-sm font-bold text-ieee-navy transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-gold px-6 text-sm font-bold text-ieee-navy transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <span>{banner.ctaLabel}</span>
                 <ArrowRight className="size-4" aria-hidden="true" />

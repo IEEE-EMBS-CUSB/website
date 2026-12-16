@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import {
   HELIX,
@@ -13,13 +13,9 @@ import {
   type HelixNodeSpec,
   type StageMetrics,
 } from "@/lib/helix";
-import type { PromoAnnouncement } from "@/lib/promo";
+import type { HomePageData, PromoBannerConfig } from "@/lib/cms/types";
+import { MOMENTS } from "@/lib/moments";
 import { cn } from "@/lib/utils";
-
-const NODE_SPECS: readonly HelixNodeSpec[] = Array.from(
-  { length: HELIX.ROWS * 2 },
-  (_, idx) => momentForNode(idx)
-);
 
 interface LiveNodeRecord {
   spec: HelixNodeSpec;
@@ -38,16 +34,42 @@ interface LiveNodeRecord {
   behindCrossing: boolean;
 }
 
+const DEFAULT_TAGLINE_LINES = [
+  "Cairo University's IEEE EMBS chapter,",
+  "building biomedical systems and research.",
+] as const;
+
 interface HeroSectionProps {
-  promo?: PromoAnnouncement | null;
+  data?: HomePageData["hero"];
+  promo?: PromoBannerConfig | null;
+  scrollTargetHref?: string;
 }
 
-export function HeroSection({ promo = null }: HeroSectionProps) {
+export function HeroSection({
+  data,
+  promo,
+  scrollTargetHref = "#trusted-by",
+}: HeroSectionProps) {
   const router = useRouter();
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const anchorRefs = useRef<Array<HTMLDivElement | null>>([]);
   const linkRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+
+  const activePromo = promo !== undefined ? promo : (data?.cornerPromo ?? null);
+  const moments = data?.moments ?? MOMENTS;
+  const taglineLines = data?.taglineLines ?? DEFAULT_TAGLINE_LINES;
+  const headlinePrefix = data?.headlinePrefix ?? "You make us";
+  const headlineEmphasis = data?.headlineEmphasis ?? "who we are";
+  const scrollAriaLabel = data?.scrollAriaLabel ?? "Scroll to next section";
+
+  const nodeSpecs = useMemo<readonly HelixNodeSpec[]>(
+    () =>
+      Array.from({ length: HELIX.ROWS * 2 }, (_, idx) =>
+        momentForNode(idx, moments)
+      ),
+    [moments]
+  );
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -66,12 +88,12 @@ export function HeroSection({ promo = null }: HeroSectionProps) {
       rootStyles.getPropertyValue("--embs-purple").trim() || HELIX.COLOR_PURPLE;
 
     const records: LiveNodeRecord[] = [];
-    for (let i = 0; i < NODE_SPECS.length; i++) {
+    for (let i = 0; i < nodeSpecs.length; i++) {
       const anchor = anchorRefs.current[i];
       const el = linkRefs.current[i];
       if (!anchor || !el) continue;
       records.push({
-        spec: NODE_SPECS[i],
+        spec: nodeSpecs[i],
         anchor,
         el,
         x: 0,
@@ -566,7 +588,7 @@ export function HeroSection({ promo = null }: HeroSectionProps) {
       stage.removeEventListener("click", handleStageClick);
       for (const cleanup of nodeCleanups) cleanup();
     };
-  }, [router]);
+  }, [router, nodeSpecs]);
 
   return (
     <section
@@ -587,7 +609,7 @@ export function HeroSection({ promo = null }: HeroSectionProps) {
           aria-label="Featured chapter moments"
           className="pointer-events-none absolute inset-0 z-[35] overflow-visible"
         >
-          {NODE_SPECS.map((spec) => (
+          {nodeSpecs.map((spec) => (
             <div
               key={spec.idx}
               ref={(el) => {
@@ -634,12 +656,12 @@ export function HeroSection({ promo = null }: HeroSectionProps) {
       <div
         className={cn(
           "pointer-events-none relative z-[24] mx-auto flex min-h-svh w-full max-w-[1360px] flex-col justify-between px-5 pb-[84px] desktop:px-9 desktop:pb-[118px]",
-          promo?.enabled
+          activePromo?.enabled
             ? "pt-[122px] desktop:pt-[144px]"
             : "pt-[86px] desktop:pt-[122px]"
         )}
       >
-        {promo?.enabled ? (
+        {activePromo?.enabled ? (
           <aside
             data-slot="promo-option-hero"
             aria-label="Featured chapter announcement"
@@ -647,18 +669,18 @@ export function HeroSection({ promo = null }: HeroSectionProps) {
           >
             <div
               aria-hidden="true"
-              className="relative z-10 h-1 w-full bg-cubes-gold"
+              className="relative z-10 h-1 w-full bg-brand-gold"
             />
 
-            {promo.image && (
+            {activePromo.image && (
               <Image
-                src={promo.image.src}
-                alt={promo.image.alt}
+                src={activePromo.image.src}
+                alt={activePromo.image.alt}
                 fill
                 sizes="(max-width: 960px) 92vw, 440px"
                 style={
-                  promo.image.objectPosition
-                    ? { objectPosition: promo.image.objectPosition }
+                  activePromo.image.objectPosition
+                    ? { objectPosition: activePromo.image.objectPosition }
                     : undefined
                 }
                 className="object-cover"
@@ -672,30 +694,30 @@ export function HeroSection({ promo = null }: HeroSectionProps) {
 
             <div className="relative z-10 p-5 desktop:p-6">
               <p className="max-w-[26ch] font-heading text-lg leading-[1.16] font-extrabold tracking-[-0.025em] text-white desktop:text-[1.3rem]">
-                {promo.title}
+                {activePromo.title}
               </p>
-              {promo.description && (
+              {activePromo.description && (
                 <p className="mt-2 max-w-[34ch] text-sm leading-[1.58] text-white/88">
-                  {promo.description}
+                  {activePromo.description}
                 </p>
               )}
               <div className="mt-4">
-                {promo.external ? (
+                {activePromo.external ? (
                   <a
-                    href={promo.ctaHref}
+                    href={activePromo.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-cubes-gold px-5 text-sm font-extrabold text-ieee-navy shadow-[0_10px_24px_rgba(255,198,39,0.28)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-gold px-5 text-sm font-extrabold text-ieee-navy shadow-[0_10px_24px_rgba(255,198,39,0.28)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    <span>{promo.ctaLabel}</span>
+                    <span>{activePromo.ctaLabel}</span>
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </a>
                 ) : (
                   <Link
-                    href={promo.ctaHref}
-                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-cubes-gold px-5 text-sm font-extrabold text-ieee-navy shadow-[0_10px_24px_rgba(255,198,39,0.28)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    href={activePromo.ctaHref}
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-gold px-5 text-sm font-extrabold text-ieee-navy shadow-[0_10px_24px_rgba(255,198,39,0.28)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    <span>{promo.ctaLabel}</span>
+                    <span>{activePromo.ctaLabel}</span>
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
                 )}
@@ -704,24 +726,27 @@ export function HeroSection({ promo = null }: HeroSectionProps) {
 
             <div
               aria-hidden="true"
-              className="relative z-10 h-1 w-full bg-cubes-gold"
+              className="relative z-10 h-1 w-full bg-brand-gold"
             />
           </aside>
         ) : (
           <div className="ml-auto max-w-[26ch] text-right desktop:max-w-[460px]">
             <p className="text-[0.92rem] leading-[1.48] font-normal tracking-[-0.01em] text-balance text-muted-foreground desktop:text-[clamp(1.02rem,1.35vw,1.24rem)]">
-              Cairo University&apos;s IEEE EMBS chapter,
-              <br />
-              building biomedical systems and research.
+              {taglineLines.map((line, index) => (
+                <span key={index}>
+                  {index > 0 && <br />}
+                  {line}
+                </span>
+              ))}
             </p>
           </div>
         )}
 
         <div className="mt-auto max-w-[720px]">
           <h1 className="text-[clamp(2.55rem,11.2vw,3.45rem)] leading-none font-light tracking-[-0.028em] text-balance text-ieee-navy desktop:text-[clamp(3.35rem,6.4vw,5.9rem)] desktop:leading-[0.99]">
-            You make us{" "}
+            {headlinePrefix}{" "}
             <span className="block font-extrabold tracking-[-0.04em] text-embs-purple italic">
-              who we are
+              {headlineEmphasis}
               <span className="ml-[0.02em] text-ieee-blue not-italic">.</span>
             </span>
           </h1>
@@ -729,9 +754,9 @@ export function HeroSection({ promo = null }: HeroSectionProps) {
       </div>
 
       <a
-        href="#trusted-by"
-        aria-label="Scroll to Trusted by"
-        className="pointer-events-auto absolute bottom-[18px] left-1/2 z-[26] inline-flex size-11 -translate-x-1/2 items-center justify-center rounded-full border border-[rgba(15,28,46,0.1)] bg-white/78 text-ieee-navy backdrop-blur-sm transition-all hover:translate-y-0.5 hover:border-embs-purple hover:text-embs-purple desktop:bottom-7"
+        href={scrollTargetHref}
+        aria-label={scrollAriaLabel}
+        className="pointer-events-auto absolute bottom-[18px] left-1/2 z-[26] inline-flex size-11 -translate-x-1/2 items-center justify-center rounded-full border border-[rgba(15,28,46,0.1)] bg-white/78 text-ieee-navy backdrop-blur-sm transition-[transform,border-color,color] duration-200 hover:translate-y-0.5 hover:border-embs-purple hover:text-embs-purple motion-reduce:transition-none motion-reduce:hover:translate-y-0 desktop:bottom-7"
       >
         <ChevronDown className="size-[18px]" aria-hidden="true" />
       </a>

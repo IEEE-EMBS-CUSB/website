@@ -3,12 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { boardReveal } from "@/lib/board";
+import type { HomePageData, StickyNoteItem } from "@/lib/cms/types";
 import { runwayProgress } from "@/lib/scroll";
 import { JOIN_ACTIONS } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-export function BlackboardSection() {
+const DEFAULT_NOTES: readonly StickyNoteItem[] = [
+  { id: "note-dept", lines: ["CU", "SBME"], tone: "yellow" },
+  { id: "note-embs", lines: ["IEEE", "EMBS"], tone: "lilac" },
+];
+
+interface BlackboardSectionProps {
+  data?: HomePageData["blackboard"];
+}
+
+export function BlackboardSection({ data }: BlackboardSectionProps) {
   const runwayRef = useRef<HTMLElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
   const equationsRef = useRef<HTMLDivElement>(null);
@@ -17,6 +28,7 @@ export function BlackboardSection() {
   const headRef = useRef<HTMLDivElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
+  const enabled = data ? data.enabled : true;
 
   useEffect(() => {
     const runway = runwayRef.current;
@@ -104,33 +116,50 @@ export function BlackboardSection() {
     };
   }, []);
 
+  if (!enabled) return null;
+
+  const ariaLabel = data?.ariaLabel ?? "Join EMBS";
+  const stickyNotes = data?.stickyNotes ?? DEFAULT_NOTES;
+  const beforeImage = data?.beforeImage ?? {
+    src: "/images/chalkboard-equations.jpg",
+    alt: "Classroom blackboard filled with handwritten math and biomedical engineering equations",
+  };
+  const afterImage = data?.afterImage ?? {
+    src: "/images/chalkboard-join-embs.jpg",
+    alt: "Hand-chalked Join EMBS! with sketchy underlines, stars, and rocket doodles on a wiped blackboard",
+  };
+  const actions = data?.actions ?? JOIN_ACTIONS;
+
   return (
     <section
       id="join-board"
-      aria-label="Join EMBS"
+      aria-label={ariaLabel}
       ref={runwayRef}
       data-scroll-runway
       className="board-runway relative z-[2]"
     >
       <div className="board-sticky">
         <div className="chalkboard-frame">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[22%] left-[-30px] z-[14] hidden w-[68px] -rotate-7 bg-[var(--note-yellow)] px-[7px] py-[9px] font-hand text-[1.05rem] leading-[1.05] font-bold text-[var(--note-ink)] shadow-[3px_6px_14px_rgba(0,0,0,0.35)] desktop:block"
-          >
-            CU
-            <br />
-            SBME
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[52%] left-[-30px] z-[14] hidden w-[68px] rotate-5 bg-embs-lilac px-[7px] py-[9px] font-hand text-[1.05rem] leading-[1.05] font-bold text-[var(--note-ink)] shadow-[3px_6px_14px_rgba(0,0,0,0.35)] desktop:block"
-          >
-            Note:
-            <br />
-            S26/27
-          </div>
+          {stickyNotes.slice(0, 2).map((note, idx) => (
+            <div
+              key={note.id}
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute left-[-30px] z-[14] hidden w-[68px] px-[7px] py-[9px] font-hand text-[1.05rem] leading-[1.05] font-bold text-[var(--note-ink)] shadow-[3px_6px_14px_rgba(0,0,0,0.35)] desktop:block",
+                idx === 0 ? "top-[22%] -rotate-7" : "top-[52%] rotate-5",
+                note.tone === "yellow"
+                  ? "bg-[var(--note-yellow)]"
+                  : "bg-embs-lilac"
+              )}
+            >
+              {note.lines.map((line, lineIdx) => (
+                <span key={lineIdx}>
+                  {lineIdx > 0 && <br />}
+                  {line}
+                </span>
+              ))}
+            </div>
+          ))}
 
           <div
             ref={surfaceRef}
@@ -138,8 +167,8 @@ export function BlackboardSection() {
           >
             <div ref={equationsRef} className="absolute inset-0 z-[2]">
               <Image
-                src="/images/chalkboard-equations.jpg"
-                alt="Classroom blackboard filled with handwritten math and biomedical engineering equations"
+                src={beforeImage.src}
+                alt={beforeImage.alt}
                 fill
                 sizes="(max-width: 960px) 100vw, 1060px"
                 className="pointer-events-none block object-cover select-none"
@@ -148,8 +177,8 @@ export function BlackboardSection() {
 
             <div ref={revealRef} className="absolute inset-0 z-[3]">
               <Image
-                src="/images/chalkboard-join-embs.jpg"
-                alt="Hand-chalked Join EMBS! with sketchy underlines, stars, and rocket doodles on a wiped blackboard"
+                src={afterImage.src}
+                alt={afterImage.alt}
                 fill
                 sizes="(max-width: 960px) 100vw, 1060px"
                 className="pointer-events-none block object-cover select-none"
@@ -159,26 +188,49 @@ export function BlackboardSection() {
                 ref={actionsRef}
                 className="join-board-actions absolute bottom-[10%] left-1/2 z-[5] flex w-[min(520px,86%)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 desktop:bottom-[15%] desktop:gap-3.5"
               >
-                {JOIN_ACTIONS.map((action) =>
-                  action.primary ? (
-                    <Link
+                {actions.map((action) => {
+                  const className = action.primary
+                    ? "inline-flex h-11 items-center gap-2.5 rounded-[10px] border-2 border-white/28 bg-embs-purple px-3.5 font-heading text-[0.82rem] font-bold text-white shadow-[0_12px_28px_rgba(0,0,0,0.42)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-embs-purple-bright motion-reduce:transition-none motion-reduce:hover:translate-y-0 desktop:h-[50px] desktop:px-[26px] desktop:text-[0.96rem]"
+                    : "inline-flex h-11 items-center gap-2 rounded-[10px] border-[1.5px] border-white/42 bg-[rgba(15,28,46,0.45)] px-3.5 font-heading text-[0.82rem] font-semibold text-background transition-colors duration-200 hover:border-white hover:bg-[rgba(15,28,46,0.72)] motion-reduce:transition-none desktop:h-[50px] desktop:px-5 desktop:text-[0.92rem]";
+
+                  const content = (
+                    <>
+                      <span>{action.label}</span>
+                      {action.primary &&
+                        ("external" in action && action.external ? (
+                          <ArrowUpRight
+                            className="size-[17px]"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <ArrowRight
+                            className="size-[17px]"
+                            aria-hidden="true"
+                          />
+                        ))}
+                    </>
+                  );
+
+                  return "external" in action && action.external ? (
+                    <a
                       key={action.href}
                       href={action.href}
-                      className="inline-flex h-11 items-center gap-2.5 rounded-[10px] border-2 border-white/28 bg-embs-purple px-3.5 font-heading text-[0.82rem] font-bold text-white shadow-[0_12px_28px_rgba(0,0,0,0.42)] transition-all hover:-translate-y-0.5 hover:bg-embs-purple-bright desktop:h-[50px] desktop:px-[26px] desktop:text-[0.96rem]"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={className}
                     >
-                      <span>{action.label}</span>
-                      <ArrowRight className="size-[17px]" aria-hidden="true" />
-                    </Link>
+                      {content}
+                    </a>
                   ) : (
                     <Link
                       key={action.href}
                       href={action.href}
-                      className="inline-flex h-11 items-center gap-2 rounded-[10px] border-[1.5px] border-white/42 bg-[rgba(15,28,46,0.45)] px-3.5 font-heading text-[0.82rem] font-semibold text-background transition-colors hover:border-white hover:bg-[rgba(15,28,46,0.72)] desktop:h-[50px] desktop:px-5 desktop:text-[0.92rem]"
+                      className={className}
                     >
-                      <span>{action.label}</span>
+                      {content}
                     </Link>
-                  )
-                )}
+                  );
+                })}
               </div>
             </div>
           </div>

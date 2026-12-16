@@ -1,59 +1,55 @@
-export interface ChapterMoment {
-  img: string;
-  title: string;
-  tag: string;
-  alt: string;
-  route: string;
-}
+import type { ChapterMoment } from "@/lib/cms/types";
+
+export type { ChapterMoment };
 
 export const MOMENTS: readonly ChapterMoment[] = [
   {
     img: "/images/polaroid-events.jpg",
     title: "CUBES Summit",
-    tag: "S26",
-    alt: "CUBES Summit",
+    tag: "Events",
+    alt: "Students seated in a Cairo University summit auditorium",
     route: "/events/cubes",
   },
   {
     img: "/images/polaroid-activities.jpg",
     title: "Robotics Lab",
-    tag: "S25",
-    alt: "Robotics Workshop",
-    route: "/activities/robotics-workshop",
+    tag: "Activities",
+    alt: "Engineering students wiring a robotics prototype together",
+    route: "/activities",
   },
   {
     img: "/images/polaroid-committees.jpg",
     title: "AI & Signals",
-    tag: "S26",
-    alt: "AI & Signals Study Circle",
+    tag: "Committees",
+    alt: "Students reviewing ECG waveforms and code notebooks",
     route: "/committees",
   },
   {
     img: "/images/embs-s-society.webp",
     title: "Chapter Family",
-    tag: "S26",
-    alt: "EMBS Chapter Family",
+    tag: "About",
+    alt: "IEEE EMBS Cairo University members gathered by the Nile",
     route: "/about",
   },
   {
     img: "/images/embs-e-engineering.jpg",
     title: "Prosthetics Lab",
-    tag: "S25",
-    alt: "Biomedical Prosthetics Lab",
+    tag: "Projects",
+    alt: "Biomedical prosthetic hand prototype on a lab bench",
     route: "/activities",
   },
   {
     img: "/images/embs-b-biology.jpg",
     title: "Bio Microscopy",
-    tag: "S24",
-    alt: "Fluorescence Bio Lab",
+    tag: "R&D",
+    alt: "Fluorescence microscope illuminated in a biomedical lab",
     route: "/committees",
   },
   {
     img: "/images/embs-m-medicine.jpg",
     title: "Med Imaging",
-    tag: "S24",
-    alt: "Clinical Diagnostics",
+    tag: "Clinical",
+    alt: "Clinical MRI scanner room and diagnostic display",
     route: "/activities",
   },
 ];

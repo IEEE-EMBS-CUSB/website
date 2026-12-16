@@ -1,0 +1,1 @@
+function e(e,t){let{currentUser:n,document:r,parent:i,value:a,path:o}=t;return typeof e==`boolean`||e===void 0?!!e:e({document:r,parent:i,value:a,currentUser:n,path:o})===!0}export{e as t};

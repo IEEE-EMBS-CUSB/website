@@ -6,8 +6,11 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+import { HeaderPromoBar } from "@/components/home/header-promo-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { getSiteSettings } from "@/lib/cms/site-settings";
+import { getSiteUrl } from "@/lib/site-url";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -45,15 +48,36 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "IEEE EMBS Cairo University",
     template: "%s | IEEE EMBS Cairo University",
   },
   description:
     "IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter: building biomedical systems and research.",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "IEEE EMBS Cairo University",
+    title: "IEEE EMBS Cairo University",
+    description:
+      "IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter: building biomedical systems and research.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "IEEE EMBS Cairo University",
+    description:
+      "IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter: building biomedical systems and research.",
+  },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const settings = await getSiteSettings();
+  const sitewidePromo =
+    settings.headerPromo?.enabled && settings.headerPromo.scope === "sitewide"
+      ? settings.headerPromo
+      : null;
+
   return (
     <html
       lang="en"
@@ -66,9 +90,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        <SiteHeader />
+        <SiteHeader settings={settings} />
+        {sitewidePromo && <HeaderPromoBar promo={sitewidePromo} />}
         {children}
-        <SiteFooter />
+        <SiteFooter settings={settings} />
       </body>
     </html>
   );

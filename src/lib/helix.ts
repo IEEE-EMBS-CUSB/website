@@ -231,16 +231,20 @@ export function computeRow(
 
 const KB_ROWS_START = Math.floor(HELIX.ROWS * 0.5) - 3;
 
-export function momentForNode(idx: number): HelixNodeSpec {
+export function momentForNode(
+  idx: number,
+  moments: readonly ChapterMoment[] = MOMENTS
+): HelixNodeSpec {
+  const source = moments.length > 0 ? moments : MOMENTS;
   const rowIdx = Math.floor(idx / 2);
   const strand: "blue" | "purple" = idx % 2 === 0 ? "blue" : "purple";
   const kbFocusable =
     strand === "blue" &&
     rowIdx >= KB_ROWS_START &&
-    rowIdx < KB_ROWS_START + MOMENTS.length;
+    rowIdx < KB_ROWS_START + source.length;
   const moment = kbFocusable
-    ? MOMENTS[rowIdx - KB_ROWS_START]
-    : MOMENTS[(idx * 3 + rowIdx) % MOMENTS.length];
+    ? source[rowIdx - KB_ROWS_START]
+    : source[(idx * 3 + rowIdx) % source.length];
   const color = strand === "blue" ? HELIX.COLOR_BLUE : HELIX.COLOR_PURPLE;
 
   return { idx, rowIdx, strand, color, kbFocusable, moment };

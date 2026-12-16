@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Megaphone, X } from "lucide-react";
-import type { PromoAnnouncement } from "@/lib/promo";
+import type { PromoBannerConfig } from "@/lib/cms/types";
 
 interface HeaderPromoBarProps {
-  promo: PromoAnnouncement | null;
+  promo: PromoBannerConfig | null;
 }
 
 export function HeaderPromoBar({ promo }: HeaderPromoBarProps) {
@@ -30,7 +30,7 @@ export function HeaderPromoBar({ promo }: HeaderPromoBarProps) {
     >
       <div className="pointer-events-auto inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/14 bg-ieee-navy/94 py-1.5 pr-2 pl-3.5 text-white shadow-[0_10px_28px_rgba(0,22,48,0.22)] backdrop-blur-md desktop:gap-3 desktop:pr-2.5 desktop:pl-4">
         <Megaphone
-          className="hidden size-3.5 shrink-0 text-cubes-gold sm:block"
+          className="hidden size-3.5 shrink-0 text-brand-gold sm:block"
           aria-hidden="true"
         />
 
@@ -43,14 +43,14 @@ export function HeaderPromoBar({ promo }: HeaderPromoBarProps) {
             href={promo.ctaHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cubes-gold px-3 py-1 text-xs font-bold text-ieee-navy transition-colors duration-200 hover:bg-[#ffd24d] motion-reduce:transition-none"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-ieee-navy transition-colors duration-200 hover:bg-[#ffd24d] motion-reduce:transition-none"
           >
             {ctaContent}
           </a>
         ) : (
           <Link
             href={promo.ctaHref}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cubes-gold px-3 py-1 text-xs font-bold text-ieee-navy transition-colors duration-200 hover:bg-[#ffd24d] motion-reduce:transition-none"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-ieee-navy transition-colors duration-200 hover:bg-[#ffd24d] motion-reduce:transition-none"
           >
             {ctaContent}
           </Link>

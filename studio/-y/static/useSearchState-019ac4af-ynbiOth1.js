@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{t}from"./react-DFmRXFOZ.js";import{zt as n}from"./_singletons-B7KDHOG5.js";var r=e(t(),1);function i(){let e=(0,r.use)(n);if(e===void 0)throw Error(`useSearchState must be used within an SearchProvider`);return e}export{i as t};

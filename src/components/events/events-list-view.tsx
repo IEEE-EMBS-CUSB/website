@@ -31,6 +31,9 @@ interface EventsListViewProps {
   ongoingBanner: PageBannerConfig | null;
   title?: string;
   subtitle?: string;
+  listHeading?: string;
+  listSubtitle?: string;
+  showStatusFilters?: boolean;
 }
 
 export function EventsListView({
@@ -38,6 +41,9 @@ export function EventsListView({
   ongoingBanner,
   title = "Events",
   subtitle = "Flagship summits, clinical talks, and campus prototype exhibitions hosted by IEEE EMBS Cairo University.",
+  listHeading = "Chapter events",
+  listSubtitle = "Open any event for the full agenda, speaker lineup, gallery, and registration details.",
+  showStatusFilters = true,
 }: EventsListViewProps) {
   const [filter, setFilter] = useState<FilterOption>("all");
 
@@ -66,40 +72,41 @@ export function EventsListView({
                 id="events-list-heading"
                 className="text-balance text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ieee-navy"
               >
-                Season 26/27 events
+                {listHeading}
               </h2>
               <p className="mt-2.5 max-w-[56ch] text-base leading-[1.7] text-muted-foreground">
-                Open any event for the full agenda, speaker lineup, and
-                registration link on the Member Portal.
+                {listSubtitle}
               </p>
             </div>
 
-            <div
-              role="tablist"
-              aria-label="Filter events by status"
-              className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border border-border bg-muted/70 p-1"
-            >
-              {FILTERS.map((option) => {
-                const isSelected = filter === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setFilter(option.id)}
-                    className={cn(
-                      "min-h-9 shrink-0 cursor-pointer rounded-md px-3.5 text-sm font-semibold whitespace-nowrap transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ieee-blue",
-                      isSelected
-                        ? "bg-ieee-navy text-white"
-                        : "text-muted-foreground hover:text-ieee-navy"
-                    )}
-                  >
-                    {option.label}
-                  </button>
-                );
-              })}
-            </div>
+            {showStatusFilters && (
+              <div
+                role="tablist"
+                aria-label="Filter events by status"
+                className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg border border-border bg-muted/70 p-1"
+              >
+                {FILTERS.map((option) => {
+                  const isSelected = filter === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setFilter(option.id)}
+                      className={cn(
+                        "min-h-9 shrink-0 cursor-pointer rounded-md px-3.5 text-sm font-semibold whitespace-nowrap transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ieee-blue",
+                        isSelected
+                          ? "bg-ieee-navy text-white"
+                          : "text-muted-foreground hover:text-ieee-navy"
+                      )}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {visibleEvents.length === 0 ? (

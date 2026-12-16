@@ -101,10 +101,10 @@ describe("Committees page", () => {
     render(await CommitteesPage());
 
     expect(
-      screen.getByRole("link", { name: /Apply for Season 26\/27/ })
+      screen.getByRole("link", { name: /Join the chapter/i })
     ).toHaveAttribute("href", "/join");
     expect(
-      screen.getByRole("link", { name: /Open Member Portal/ })
+      screen.getByRole("link", { name: /Open Member Portal/i })
     ).toHaveAttribute("target", "_blank");
   });
 });

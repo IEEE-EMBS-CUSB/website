@@ -1,0 +1,1 @@
+var e=(()=>{if(typeof process<`u`&&process.versions!==void 0&&process.versions.node!==void 0)return!1;let e=`__tmp_supports_local_storage`;try{return typeof localStorage>`u`?!1:(localStorage.setItem(e,`---`),localStorage.removeItem(e),!0)}catch{return!1}})();export{e as t};

@@ -1,30 +1,28 @@
-import type { PageBannerConfig } from "@/components/layout/page-hero";
-import { PORTAL_URL } from "@/lib/site";
+import { getSiteSettings, getSiteSettingsSync } from "@/lib/cms/site-settings";
+import type { ContactPageData, SocialChannel } from "@/lib/cms/types";
+import { sanityFetch } from "@/lib/sanity/client";
+import { mapContactPage, type RawContactPage } from "@/lib/sanity/mappers";
+import { CONTACT_PAGE_QUERY, SANITY_TAGS } from "@/lib/sanity/queries";
 
-export interface SocialChannel {
-  id: string;
-  platform: "LinkedIn" | "Instagram" | "YouTube" | "Linktree" | "Member Portal";
-  handle: string;
-  href: string;
-}
+export type { ContactPageData, SocialChannel };
 
-export interface ContactPageData {
-  title: string;
-  subtitle: string;
-  banner: PageBannerConfig | null;
-  primaryEmail: string;
-  campusLocation: string;
-  campusDetail: string;
-  inquiryTopics: readonly string[];
-  socials: readonly SocialChannel[];
-}
+const site = getSiteSettingsSync();
 
 const CONTACT_DATA: ContactPageData = {
   title: "Contact",
   subtitle:
     "Send a message to IEEE EMBS Cairo University for sponsorships, clinical speakers, academic partnerships, or chapter questions.",
+  seoDescription:
+    "Contact IEEE EMBS Cairo University Student Branch Chapter for partnerships, speakers, sponsorships, and official social channels.",
   banner: null,
-  primaryEmail: "contact@embs.ieeecusb.org",
+  formHeading: "Send a message",
+  formSubtitle:
+    "Inquiries go directly to our chapter leadership and partnerships team.",
+  directContactHeading: "Direct contact",
+  directContactBody:
+    "One point of contact for event sponsorships, clinical talks, hospital visits, and chapter questions.",
+  socialsHeading: "Follow the chapter",
+  primaryEmail: site.primaryEmail,
   campusLocation: "Faculty of Engineering, Cairo University",
   campusDetail:
     "Systems & Biomedical Engineering Department, Giza, Egypt (IEEE Egypt Section).",
@@ -34,40 +32,16 @@ const CONTACT_DATA: ContactPageData = {
     "Hospital Visit or Internship",
     "General Chapter Inquiry",
   ],
-  socials: [
-    {
-      id: "linkedin",
-      platform: "LinkedIn",
-      handle: "IEEE EMBS Cairo University",
-      href: "https://www.linkedin.com/company/ieee-engineering-in-medicine-and-biology-society-cairo-university-chapter",
-    },
-    {
-      id: "instagram",
-      platform: "Instagram",
-      handle: "@ieee_embs_cusb",
-      href: "https://www.instagram.com/ieee_embs_cusb",
-    },
-    {
-      id: "youtube",
-      platform: "YouTube",
-      handle: "@ieee_embs_cusb",
-      href: "https://www.youtube.com/@ieee_embs_cusb",
-    },
-    {
-      id: "linktree",
-      platform: "Linktree",
-      handle: "linktr.ee/ieee_embs_cusb",
-      href: "https://linktr.ee/ieee_embs_cusb",
-    },
-    {
-      id: "portal",
-      platform: "Member Portal",
-      handle: "portal.embs.ieeecusb.org",
-      href: PORTAL_URL,
-    },
-  ],
+  socials: site.socials.filter((social) => social.showOnContact ?? true),
 };
 
 export async function getContactPageData(): Promise<ContactPageData> {
-  return CONTACT_DATA;
+  const [raw, settings] = await Promise.all([
+    sanityFetch<RawContactPage>({
+      query: CONTACT_PAGE_QUERY,
+      tags: [SANITY_TAGS.contactPage],
+    }),
+    getSiteSettings(),
+  ]);
+  return mapContactPage(raw, CONTACT_DATA, settings);
 }

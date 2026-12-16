@@ -4,11 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { NAV_LINKS, PORTAL_URL } from "@/lib/site";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { getSiteSettingsSync } from "@/lib/cms/site-settings";
+import type { SiteSettings } from "@/lib/cms/types";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+interface SiteHeaderProps {
+  settings?: SiteSettings;
+}
+
+export function SiteHeader({ settings = getSiteSettingsSync() }: SiteHeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -27,6 +32,9 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [open]);
 
+  const headerCtaClassName =
+    "inline-flex h-9 items-center gap-2 rounded-lg bg-embs-purple px-3 text-[0.8rem] font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-px hover:bg-embs-purple-deep hover:shadow-[0_8px_18px_rgba(0,0,0,0.16)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 desktop:h-10 desktop:px-[18px] desktop:text-[0.88rem]";
+
   return (
     <header className="pointer-events-none fixed inset-x-0 top-[10px] z-[60] px-3 desktop:top-[14px] desktop:px-[22px]">
       <nav
@@ -35,21 +43,21 @@ export function SiteHeader() {
       >
         <Link
           href="/"
-          aria-label="IEEE EMBS Cairo University Home"
+          aria-label={`${settings.siteTitle} Home`}
           className="inline-flex shrink-0 items-center"
         >
           <Image
-            src="/ieee-embs-logo.png"
-            alt="IEEE Cairo University EMBS"
-            width={102}
-            height={40}
+            src={settings.brandLogo.src}
+            alt={settings.brandLogo.alt}
+            width={settings.brandLogo.width ?? 102}
+            height={settings.brandLogo.height ?? 40}
             preload
             className="block h-[30px] w-auto desktop:h-10"
           />
         </Link>
 
         <ul className="hidden list-none items-center gap-7 desktop:flex">
-          {NAV_LINKS.map((item) => {
+          {settings.navLinks.map((item) => {
             const isActive =
               item.href === "/"
                 ? pathname === "/"
@@ -61,7 +69,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "text-[0.92rem] font-semibold underline-offset-4 transition-colors hover:text-embs-purple",
+                    "text-[0.92rem] font-semibold underline-offset-4 transition-colors duration-200 hover:text-embs-purple motion-reduce:transition-none",
                     isActive ? "text-embs-purple" : "text-ieee-navy/85"
                   )}
                 >
@@ -73,15 +81,22 @@ export function SiteHeader() {
         </ul>
 
         <div className="flex items-center gap-2.5">
-          <a
-            href={PORTAL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-embs-purple px-3 text-[0.8rem] font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all hover:-translate-y-px hover:bg-embs-purple-deep hover:shadow-[0_8px_18px_rgba(0,0,0,0.16)] desktop:h-10 desktop:px-[18px] desktop:text-[0.88rem]"
-          >
-            <span>Member Portal</span>
-            <ArrowUpRight className="size-[15px]" aria-hidden="true" />
-          </a>
+          {settings.headerCta.external ? (
+            <a
+              href={settings.headerCta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={headerCtaClassName}
+            >
+              <span>{settings.headerCta.label}</span>
+              <ArrowUpRight className="size-[15px]" aria-hidden="true" />
+            </a>
+          ) : (
+            <Link href={settings.headerCta.href} className={headerCtaClassName}>
+              <span>{settings.headerCta.label}</span>
+              <ArrowRight className="size-[15px]" aria-hidden="true" />
+            </Link>
+          )}
 
           <button
             ref={buttonRef}
@@ -90,7 +105,7 @@ export function SiteHeader() {
             aria-controls="mobile-nav-drawer"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((prev) => !prev)}
-            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-white text-ieee-navy transition-colors hover:border-embs-purple hover:text-embs-purple desktop:hidden"
+            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-white text-ieee-navy transition-colors duration-200 hover:border-embs-purple hover:text-embs-purple motion-reduce:transition-none desktop:hidden"
           >
             {open ? (
               <X className="size-5" aria-hidden="true" />
@@ -110,7 +125,7 @@ export function SiteHeader() {
         )}
       >
         <ul className="flex list-none flex-col gap-0.5">
-          {NAV_LINKS.map((item) => {
+          {settings.navLinks.map((item) => {
             const isActive =
               item.href === "/"
                 ? pathname === "/"
@@ -123,7 +138,7 @@ export function SiteHeader() {
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "flex min-h-11 items-center rounded-lg px-3.5 text-[0.95rem] font-semibold transition-colors hover:bg-embs-purple-tint hover:text-embs-purple",
+                    "flex min-h-11 items-center rounded-lg px-3.5 text-[0.95rem] font-semibold transition-colors duration-200 hover:bg-embs-purple-tint hover:text-embs-purple motion-reduce:transition-none",
                     isActive
                       ? "bg-embs-purple-tint text-embs-purple"
                       : "text-ieee-navy"

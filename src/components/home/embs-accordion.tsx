@@ -2,18 +2,12 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import type { AccordionPillar, HomePageData } from "@/lib/cms/types";
 import { cn } from "@/lib/utils";
 
-interface Pillar {
-  letter: "E" | "M" | "B" | "S";
-  rest: string;
-  description: string;
-  img: string;
-  alt: string;
-}
-
-const PILLARS: readonly Pillar[] = [
+const DEFAULT_PILLARS: readonly AccordionPillar[] = [
   {
+    id: "engineering",
     letter: "E",
     rest: "ngineering",
     description:
@@ -22,6 +16,7 @@ const PILLARS: readonly Pillar[] = [
     alt: "Biomedical prosthetic robotic arm on engineering workbench",
   },
   {
+    id: "medicine",
     letter: "M",
     rest: "edicine",
     description:
@@ -30,6 +25,7 @@ const PILLARS: readonly Pillar[] = [
     alt: "Clinical MRI and diagnostic imaging suite",
   },
   {
+    id: "biology",
     letter: "B",
     rest: "iology",
     description:
@@ -38,6 +34,7 @@ const PILLARS: readonly Pillar[] = [
     alt: "Optical fluorescence microscope in biomedical lab",
   },
   {
+    id: "society",
     letter: "S",
     rest: "ociety",
     description:
@@ -47,16 +44,28 @@ const PILLARS: readonly Pillar[] = [
   },
 ];
 
-export function EmbsAccordion() {
-  const [activeLetter, setActiveLetter] = useState<Pillar["letter"]>("S");
+interface EmbsAccordionProps {
+  pillars?: readonly AccordionPillar[];
+  defaultActiveLetter?: string;
+}
+
+export function EmbsAccordion({
+  pillars = DEFAULT_PILLARS,
+  defaultActiveLetter = "S",
+}: EmbsAccordionProps) {
+  const initialLetter =
+    pillars.find((p) => p.letter === defaultActiveLetter)?.letter ??
+    pillars[0]?.letter ??
+    "S";
+  const [activeLetter, setActiveLetter] = useState<string>(initialLetter);
 
   return (
     <div className="embs-accordion" id="embs-accordion">
-      {PILLARS.map((pillar) => {
+      {pillars.map((pillar) => {
         const isActive = activeLetter === pillar.letter;
         return (
           <article
-            key={pillar.letter}
+            key={pillar.id}
             data-letter={pillar.letter}
             role="button"
             tabIndex={0}
@@ -100,19 +109,32 @@ export function EmbsAccordion() {
   );
 }
 
-export function WhatIsEmbsSection() {
+interface WhatIsEmbsSectionProps {
+  data?: HomePageData["whatIsEmbs"];
+}
+
+export function WhatIsEmbsSection({ data }: WhatIsEmbsSectionProps) {
+  if (data && !data.enabled) return null;
+
+  const heading = data?.heading ?? "What is EMBS";
+  const pillars = data?.pillars ?? DEFAULT_PILLARS;
+  const defaultActiveLetter = data?.defaultActiveLetter ?? "S";
+
   return (
     <section
       id="what-is-embs"
-      aria-label="What is EMBS"
+      aria-label={heading}
       className="relative z-[2] bg-[rgba(0,40,85,0.76)] text-white"
     >
       <div className="mx-auto max-w-[1320px] px-7 pt-[68px] pb-[34px]">
         <h2 className="text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-white">
-          What is EMBS
+          {heading}
         </h2>
       </div>
-      <EmbsAccordion />
+      <EmbsAccordion
+        pillars={pillars}
+        defaultActiveLetter={defaultActiveLetter}
+      />
     </section>
   );
 }

@@ -1,33 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { CommitteeTrackId } from "@/lib/committees";
+import type { BrandAccentTone } from "@/lib/cms/types";
 import { cn } from "@/lib/utils";
 
 export interface TrackJumpItem {
-  id: CommitteeTrackId;
+  id: string;
   label: string;
+  accentTone?: BrandAccentTone;
 }
 
 interface TrackJumpNavProps {
   tracks: readonly TrackJumpItem[];
 }
 
-const TRACK_ACTIVE_STYLES: Record<CommitteeTrackId, string> = {
-  technical:
-    "bg-embs-teal-deep text-white shadow-[0_2px_10px_rgba(0,115,119,0.24)]",
-  creative:
-    "bg-embs-purple text-white shadow-[0_2px_10px_rgba(119,37,131,0.24)]",
-  operations:
-    "bg-ieee-blue text-white shadow-[0_2px_10px_rgba(0,98,155,0.24)]",
+const TONE_ACTIVE_STYLES: Record<BrandAccentTone, string> = {
+  teal: "bg-embs-teal-deep text-white shadow-[0_2px_10px_rgba(0,115,119,0.24)]",
+  purple: "bg-embs-purple text-white shadow-[0_2px_10px_rgba(119,37,131,0.24)]",
+  blue: "bg-ieee-blue text-white shadow-[0_2px_10px_rgba(0,98,155,0.24)]",
+  gold: "bg-brand-gold text-ieee-navy shadow-[0_2px_10px_rgba(255,198,39,0.28)]",
 };
 
 const ACTIVATION_OFFSET_PX = 190;
 
 export function TrackJumpNav({ tracks }: TrackJumpNavProps) {
-  const [activeId, setActiveId] = useState<CommitteeTrackId>(
-    tracks[0]?.id ?? "technical"
-  );
+  const [activeId, setActiveId] = useState<string>(tracks[0]?.id ?? "");
 
   useEffect(() => {
     const elements = tracks
@@ -36,8 +33,7 @@ export function TrackJumpNav({ tracks }: TrackJumpNavProps) {
         el: document.getElementById(track.id),
       }))
       .filter(
-        (entry): entry is { id: CommitteeTrackId; el: HTMLElement } =>
-          entry.el !== null
+        (entry): entry is { id: string; el: HTMLElement } => entry.el !== null
       );
 
     if (elements.length === 0) return;
@@ -55,7 +51,7 @@ export function TrackJumpNav({ tracks }: TrackJumpNavProps) {
         return;
       }
 
-      let current: CommitteeTrackId = elements[0].id;
+      let current = elements[0].id;
       for (const entry of elements) {
         if (entry.el.getBoundingClientRect().top <= ACTIVATION_OFFSET_PX) {
           current = entry.id;
@@ -91,6 +87,9 @@ export function TrackJumpNav({ tracks }: TrackJumpNavProps) {
         >
           {tracks.map((track) => {
             const isActive = activeId === track.id;
+            const activeStyle =
+              TONE_ACTIVE_STYLES[track.accentTone ?? "teal"] ??
+              TONE_ACTIVE_STYLES.teal;
 
             return (
               <a
@@ -99,9 +98,9 @@ export function TrackJumpNav({ tracks }: TrackJumpNavProps) {
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => setActiveId(track.id)}
                 className={cn(
-                  "inline-flex min-h-10 shrink-0 items-center justify-center rounded-full px-4 text-[0.86rem] font-semibold whitespace-nowrap transition-all motion-reduce:transition-none desktop:min-h-10 desktop:px-5 desktop:text-[0.9rem]",
+                  "inline-flex min-h-10 shrink-0 items-center justify-center rounded-full px-4 text-[0.86rem] font-semibold whitespace-nowrap transition-colors duration-200 motion-reduce:transition-none desktop:min-h-10 desktop:px-5 desktop:text-[0.9rem]",
                   isActive
-                    ? TRACK_ACTIVE_STYLES[track.id]
+                    ? activeStyle
                     : "text-ieee-navy/75 hover:bg-muted/80 hover:text-ieee-navy"
                 )}
               >

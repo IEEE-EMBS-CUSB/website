@@ -4,15 +4,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
+import type { HomePageData } from "@/lib/cms/types";
 import { POLAROIDS } from "@/lib/polaroids";
 import { runwayProgress } from "@/lib/scroll";
 import { wireCardLayout } from "@/lib/wire";
 
-export function WhatWeDoSection() {
+interface WhatWeDoSectionProps {
+  data?: HomePageData["whatWeDo"];
+}
+
+export function WhatWeDoSection({ data }: WhatWeDoSectionProps) {
   const runwayRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const enabled = data ? data.enabled : true;
+  const heading = data?.heading ?? "What we do";
+  const cards = data?.cards ?? POLAROIDS;
+  const cardCount = cards.length;
 
   useEffect(() => {
     const runway = runwayRef.current;
@@ -51,11 +60,11 @@ export function WhatWeDoSection() {
       const stageH = stage.offsetHeight || 610;
       const isMobile = isMobileWireMode();
 
-      for (let idx = 0; idx < POLAROIDS.length; idx++) {
+      for (let idx = 0; idx < cardCount; idx++) {
         const el = cardRefs.current[idx];
         if (!el) continue;
         const layout = wireCardLayout({
-          count: POLAROIDS.length,
+          count: cardCount,
           vw,
           cardW,
           stageH,
@@ -115,7 +124,7 @@ export function WhatWeDoSection() {
       if (Math.abs(dx) > 8) wireDragMoved = true;
 
       const cardW = cardRefs.current[0]?.offsetWidth || 290;
-      const totalSpan = (POLAROIDS.length - 1) * (cardW + 34);
+      const totalSpan = Math.max(1, cardCount - 1) * (cardW + 34);
       const nextP = Math.max(
         -0.06,
         Math.min(1.06, wireDragStartProgress - dx / Math.max(1, totalSpan))
@@ -134,7 +143,7 @@ export function WhatWeDoSection() {
       wireDragging = false;
       stage.classList.remove("is-dragging");
 
-      const stepCount = POLAROIDS.length - 1;
+      const stepCount = Math.max(1, cardCount - 1);
       const projected = mobileWireProgress + mobileWireVel * 0.008;
       const snappedIdx = Math.max(
         0,
@@ -221,17 +230,19 @@ export function WhatWeDoSection() {
       if (wireSwipeRaf !== null) window.cancelAnimationFrame(wireSwipeRaf);
       if (scrollRaf !== null) window.cancelAnimationFrame(scrollRaf);
     };
-  }, []);
+  }, [cardCount]);
+
+  if (!enabled || cards.length === 0) return null;
 
   return (
     <section
       id="what-we-do"
-      aria-label="What we do"
+      aria-label={heading}
       className="what-we-do-section relative z-[2] border-b border-border"
     >
       <div className="mx-auto max-w-[1320px] px-5 pt-[54px] pb-2.5 desktop:px-7 desktop:pt-[76px] desktop:pb-[18px]">
         <h2 className="text-[clamp(2.2rem,4.2vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.035em] text-ieee-navy">
-          What we do
+          {heading}
         </h2>
       </div>
 
@@ -259,7 +270,7 @@ export function WhatWeDoSection() {
               />
             </svg>
 
-            {POLAROIDS.map((item, idx) => (
+            {cards.map((item, idx) => (
               <div
                 key={item.route}
                 ref={(el) => {

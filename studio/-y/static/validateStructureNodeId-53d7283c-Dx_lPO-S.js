@@ -1,0 +1,1 @@
+var e=/([^A-Za-z0-9-_.])/,t=`__edit__`;function n(n){if(typeof n!=`string`)return{isValid:!1,reason:`invalidType`,type:typeof n};let[r]=n.match(e)||[];return r?{isValid:!1,reason:`disallowedCharacter`,character:r}:n.startsWith(t)?{isValid:!1,reason:`reservedPrefix`,prefix:t}:{isValid:!0}}export{n as t};

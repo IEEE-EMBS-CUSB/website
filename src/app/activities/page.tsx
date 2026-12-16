@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { CtaBanner } from "@/components/layout/cta-banner";
 import { PageHero } from "@/components/layout/page-hero";
 import { getActivitiesPageData } from "@/lib/activities";
 
@@ -81,32 +80,7 @@ export default async function ActivitiesPage() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="activities-cta-heading"
-        className="border-t border-border bg-[var(--paper)]"
-      >
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-5 py-14 desktop:flex-row desktop:items-center desktop:px-8 desktop:py-16">
-          <div>
-            <h2
-              id="activities-cta-heading"
-              className="text-xl font-extrabold tracking-[-0.02em] text-ieee-navy desktop:text-[1.65rem]"
-            >
-              Interested in joining our activities?
-            </h2>
-            <p className="mt-2 max-w-[56ch] text-base leading-[1.68] text-muted-foreground">
-              Explore our twelve committees to find the workshops and project
-              tracks that match your goals.
-            </p>
-          </div>
-          <Link
-            href="/committees"
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-embs-purple px-5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-embs-purple-deep motion-reduce:transition-none"
-          >
-            <span>Explore committees</span>
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <CtaBanner config={data.bottomCta} headingId="activities-cta-heading" />
     </main>
   );
 }

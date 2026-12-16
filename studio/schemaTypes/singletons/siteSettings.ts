@@ -1,0 +1,141 @@
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+export const siteSettings = defineType({
+  name: "siteSettings",
+  title: "Site Settings",
+  type: "document",
+  groups: [
+    { name: "identity", title: "Chapter Identity", default: true },
+    { name: "navigation", title: "Header & Footer" },
+    { name: "recruitment", title: "Recruitment (/join)" },
+    { name: "socials", title: "Official Socials" },
+  ],
+  fields: [
+    defineField({
+      name: "siteTitle",
+      title: "Site title",
+      type: "string",
+      group: "identity",
+      initialValue: "IEEE EMBS Cairo University",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "defaultSeoDescription",
+      title: "Default SEO description",
+      type: "text",
+      rows: 2,
+      group: "identity",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "currentSeasonLabel",
+      title: "Current season label",
+      type: "string",
+      group: "identity",
+      description: 'e.g. "Season 26/27"',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "portalUrl",
+      title: "Member & HR Portal URL",
+      type: "url",
+      group: "identity",
+      initialValue: "https://portal.embs.ieeecusb.org",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "primaryEmail",
+      title: "Primary chapter contact email",
+      type: "string",
+      group: "identity",
+      initialValue: "contact@embs.ieeecusb.org",
+      validation: (rule) => rule.required().email(),
+    }),
+    defineField({
+      name: "brandLogo",
+      title: "Chapter logo",
+      type: "imageAsset",
+      group: "identity",
+      description:
+        "Transparent PNG used in color on the header and inverted white in the footer.",
+    }),
+    defineField({
+      name: "navLinks",
+      title: "Header navigation links",
+      type: "array",
+      group: "navigation",
+      of: [defineArrayMember({ type: "ctaLink" })],
+    }),
+    defineField({
+      name: "headerCta",
+      title: "Header primary button",
+      type: "ctaLink",
+      group: "navigation",
+    }),
+    defineField({
+      name: "footerDescription",
+      title: "Footer chapter description",
+      type: "text",
+      rows: 3,
+      group: "navigation",
+    }),
+    defineField({
+      name: "footerChapterHeading",
+      title: "Footer column 1 heading",
+      type: "string",
+      group: "navigation",
+      initialValue: "Chapter",
+    }),
+    defineField({
+      name: "footerChapterLinks",
+      title: "Footer column 1 links",
+      type: "array",
+      group: "navigation",
+      of: [defineArrayMember({ type: "ctaLink" })],
+    }),
+    defineField({
+      name: "footerExternalHeading",
+      title: "Footer column 2 heading",
+      type: "string",
+      group: "navigation",
+      initialValue: "IEEE & Portal",
+    }),
+    defineField({
+      name: "footerExternalLinks",
+      title: "Footer column 2 links",
+      type: "array",
+      group: "navigation",
+      of: [defineArrayMember({ type: "ctaLink" })],
+    }),
+    defineField({
+      name: "footerLegalLeft",
+      title: "Footer bottom left text",
+      type: "string",
+      group: "navigation",
+    }),
+    defineField({
+      name: "footerLegalRight",
+      title: "Footer bottom right text",
+      type: "string",
+      group: "navigation",
+    }),
+    defineField({
+      name: "recruitment",
+      title: "Recruitment configuration",
+      type: "recruitmentConfig",
+      group: "recruitment",
+    }),
+    defineField({
+      name: "socials",
+      title: "Official social channels",
+      type: "array",
+      group: "socials",
+      of: [defineArrayMember({ type: "socialChannel" })],
+    }),
+  ],
+  preview: {
+    prepare() {
+      return { title: "Site Settings" };
+    },
+  },
+});

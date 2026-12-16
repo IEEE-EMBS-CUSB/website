@@ -1,0 +1,1 @@
+import{p as e}from"./useStudioWorkspacesByProjectIdDataset-ax7Fclgj-DNkC8mXy.js";var t=e({name:`Navigated to Content Releases`,version:1,description:`User navigated to the content releases list view`}),n=e({name:`Navigated to Scheduled Drafts`,version:1,description:`User navigated to the scheduled drafts list view`});export{n,t};

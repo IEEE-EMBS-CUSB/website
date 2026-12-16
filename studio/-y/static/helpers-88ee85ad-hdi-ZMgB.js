@@ -1,0 +1,1 @@
+function e(e){return`inset 0 0 0 ${e.width}px ${e.color}`}function t(t){let{base:n,border:r,focusRing:i}=t,a=i.offset+i.width,o=0-i.offset,s=n?n.bg:`var(--card-bg-color)`;return[o>0&&`inset 0 0 0 ${o}px var(--card-focus-ring-color)`,r&&e(r),o<0&&`0 0 0 ${0-o}px ${s}`,a>0&&`0 0 0 ${a}px var(--card-focus-ring-color)`].filter(Boolean).join(`,`)}export{t as n,e as t};
