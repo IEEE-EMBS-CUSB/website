@@ -16,4 +16,12 @@ describe("SiteFooter", () => {
     expect(ieee).toHaveAttribute("target", "_blank");
     expect(ieee).toHaveAttribute("rel", expect.stringContaining("noreferrer"));
   });
+
+  it("renders the footer logo inverted white without a white pill container", () => {
+    render(<SiteFooter />);
+    const logo = screen.getByAltText("IEEE Cairo University EMBS");
+    expect(logo.className).toContain("brightness-0");
+    expect(logo.className).toContain("invert");
+    expect(logo.closest(".bg-white")).toBeNull();
+  });
 });

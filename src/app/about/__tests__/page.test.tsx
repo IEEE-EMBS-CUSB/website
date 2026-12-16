@@ -15,6 +15,13 @@ describe("About page", () => {
       })
     ).toBeInTheDocument();
 
+    const heroLogo = screen.getByAltText("IEEE EMBS Cairo University");
+    expect(heroLogo.className).toContain("brightness-0");
+    expect(heroLogo.className).toContain("invert");
+    expect(
+      document.querySelector('[data-slot="page-banner"]')
+    ).toContainElement(heroLogo);
+
     expect(
       screen.getByRole("heading", { level: 2, name: /Our Mission/i })
     ).toBeInTheDocument();

@@ -9,6 +9,9 @@ export interface PageBannerConfig {
   imageSrc: string;
   imageAlt: string;
   imagePosition?: string;
+  logoSrc?: string;
+  logoAlt?: string;
+  logoInvert?: boolean;
   ctaHref?: string;
   ctaLabel?: string;
   ctaExternal?: boolean;
@@ -81,6 +84,18 @@ export function PageHero({
       <div aria-hidden="true" className={cn("absolute inset-0", scrimClass)} />
 
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pt-32 pb-14 desktop:px-8 desktop:pb-20">
+        {banner.logoSrc && (
+          <Image
+            src={banner.logoSrc}
+            alt={banner.logoAlt ?? ""}
+            width={154}
+            height={60}
+            className={cn(
+              "mb-6 block h-11 w-auto object-contain desktop:h-14",
+              banner.logoInvert && "brightness-0 invert"
+            )}
+          />
+        )}
         <h1
           id={headingId}
           className="max-w-[16ch] text-balance text-[clamp(2.5rem,5.6vw,4.8rem)] leading-[0.98] font-extrabold tracking-[-0.035em] text-white"

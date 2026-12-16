@@ -59,6 +59,9 @@ const ABOUT_DATA: AboutPageData = {
     imageAlt:
       "IEEE EMBS Cairo University Student Branch Chapter members gathered together along the Nile",
     imagePosition: "50% 38%",
+    logoSrc: "/ieee-embs-logo.png",
+    logoAlt: "IEEE EMBS Cairo University",
+    logoInvert: true,
     ctaHref: "/committees",
     ctaLabel: "Explore our 12 committees",
     scrimDirection: "bottom",

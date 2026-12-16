@@ -7,15 +7,13 @@ export function SiteFooter() {
     <footer className="relative z-[2] border-t border-white/12 bg-[rgba(0,40,85,0.92)] px-7 pt-16 pb-[calc(4rem+env(safe-area-inset-bottom))] text-[rgba(235,243,248,0.86)]">
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-10 desktop:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="mb-4 inline-block rounded-[10px] bg-white px-4 py-2.5">
-            <Image
-              src="/ieee-embs-logo.png"
-              alt="IEEE Cairo University EMBS"
-              width={92}
-              height={36}
-              className="block h-9 w-auto"
-            />
-          </div>
+          <Image
+            src="/ieee-embs-logo.png"
+            alt="IEEE Cairo University EMBS"
+            width={102}
+            height={40}
+            className="mb-5 block h-10 w-auto brightness-0 invert"
+          />
           <p className="max-w-[38ch] text-[0.92rem] leading-[1.65]">
             IEEE Engineering in Medicine and Biology Society, Cairo University
             Student Branch Chapter. Faculty of Engineering, Giza, Egypt.
