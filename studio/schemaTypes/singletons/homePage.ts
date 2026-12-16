@@ -57,6 +57,26 @@ export const homePage = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "helixNodeClickBehavior",
+      title: "Hero DNA node click behavior",
+      type: "string",
+      group: "hero",
+      description:
+        "Choose what happens when a visitor clicks an expanded DNA helix photo node.",
+      options: {
+        list: [
+          {
+            title: "Open full-screen photo viewer (Lightbox)",
+            value: "lightbox",
+          },
+          { title: "Navigate to moment route (Link)", value: "navigate" },
+          { title: "Hover preview only (Not clickable)", value: "none" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "lightbox",
+    }),
+    defineField({
       name: "helixMoments",
       title: "Interactive DNA helix moments",
       type: "array",
@@ -80,8 +100,10 @@ export const homePage = defineType({
             }),
             defineField({
               name: "route",
-              title: "Optional reference path (not navigated — opens photo viewer)",
+              title: "Target path (used when click behavior is Navigate)",
               type: "string",
+              description:
+                'Optional unless Hero DNA node click behavior is set to "Navigate". e.g. /events/cubes',
             }),
             defineField({
               name: "image",

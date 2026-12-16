@@ -13,6 +13,7 @@ const DEFAULT_HOME_DATA: HomePageData = {
     headlinePrefix: "You make us",
     headlineEmphasis: "who we are",
     scrollAriaLabel: "Scroll to next section",
+    nodeClickBehavior: "lightbox",
     moments: [
       {
         img: "/images/polaroid-events.jpg",

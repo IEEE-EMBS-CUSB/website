@@ -1633,6 +1633,7 @@ async function buildDocuments(uploader: AssetUploader) {
     ],
     heroHeadlinePrefix: "You make us",
     heroHeadlineEmphasis: "who we are",
+    helixNodeClickBehavior: "lightbox",
     helixMoments: [
       {
         _type: "helixMoment",

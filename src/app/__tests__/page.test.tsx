@@ -125,6 +125,39 @@ describe("Home page", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("supports navigate and non-clickable hero node click modes from Sanity config", async () => {
+    const home = await getHomePageData();
+
+    const { unmount } = render(
+      <HeroSection
+        data={{
+          ...home.hero,
+          nodeClickBehavior: "navigate",
+        }}
+      />
+    );
+    const navLinks = screen.getAllByRole("link", {
+      name: /CUBES Summit \(Events\)/i,
+    });
+    expect(navLinks[0]).toHaveAttribute("href", "/events/cubes");
+    unmount();
+
+    render(
+      <HeroSection
+        data={{
+          ...home.hero,
+          nodeClickBehavior: "none",
+        }}
+      />
+    );
+    expect(
+      screen.queryByRole("button", { name: /View photo:/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /CUBES Summit \(Events\)/i })
+    ).not.toBeInTheDocument();
+  });
+
   it("marks the scroll runways so the page helix can pause on them", async () => {
     render(await Home());
     expect(document.querySelectorAll("[data-scroll-runway]")).toHaveLength(2);

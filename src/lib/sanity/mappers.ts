@@ -24,6 +24,7 @@ import type {
   EventSpeaker,
   EventSponsor,
   EventStatus,
+  HeroNodeClickBehavior,
   HomePageData,
   PageBannerConfig,
   PartnerLogo,
@@ -133,6 +134,7 @@ export interface RawHomePage {
   heroTaglineLines?: string[] | null;
   heroHeadlinePrefix?: string | null;
   heroHeadlineEmphasis?: string | null;
+  helixNodeClickBehavior?: string | null;
   helixMoments?: Array<{
     _key?: string | null;
     title?: string | null;
@@ -678,6 +680,13 @@ export function mapHomePage(
     })
     .filter((a): a is BlackboardAction => a !== null);
 
+  const nodeClickBehavior: HeroNodeClickBehavior =
+    raw.helixNodeClickBehavior === "navigate" ||
+    raw.helixNodeClickBehavior === "none" ||
+    raw.helixNodeClickBehavior === "lightbox"
+      ? raw.helixNodeClickBehavior
+      : (fallback.hero.nodeClickBehavior ?? "lightbox");
+
   return {
     hero: {
       taglineLines:
@@ -691,6 +700,7 @@ export function mapHomePage(
         fallback.hero.headlineEmphasis
       ),
       scrollAriaLabel: fallback.hero.scrollAriaLabel,
+      nodeClickBehavior,
       moments: moments.length > 0 ? moments : fallback.hero.moments,
       cornerPromo: mapPromoBanner(raw.heroCornerPromo, fallback.hero.cornerPromo),
     },

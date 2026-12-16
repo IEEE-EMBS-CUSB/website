@@ -262,6 +262,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     heroTaglineLines,
     heroHeadlinePrefix,
     heroHeadlineEmphasis,
+    helixNodeClickBehavior,
     helixMoments[] {
       _key,
       title,

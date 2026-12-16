@@ -160,12 +160,15 @@ export interface BlackboardAction extends CtaLink {
   primary?: boolean;
 }
 
+export type HeroNodeClickBehavior = "lightbox" | "navigate" | "none";
+
 export interface HomePageData {
   hero: {
     taglineLines: readonly string[];
     headlinePrefix: string;
     headlineEmphasis: string;
     scrollAriaLabel: string;
+    nodeClickBehavior?: HeroNodeClickBehavior;
     moments: readonly ChapterMoment[];
     cornerPromo: PromoBannerConfig | null;
   };

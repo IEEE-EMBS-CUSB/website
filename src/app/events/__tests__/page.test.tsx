@@ -1,10 +1,23 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import EventsPage from "@/app/events/page";
 import EventDetailPage from "@/app/events/[slug]/page";
 import { EventsListView } from "@/components/events/events-list-view";
 import { getEventsPageData } from "@/lib/events";
+import { MOCK_PORTAL_EVENT_AVAILABILITY } from "@/lib/events-availability-api";
+
+vi.mock("@/lib/events-availability-api", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/lib/events-availability-api")>();
+  return {
+    ...actual,
+    fetchPortalEventAvailability: async (slug: string | null) =>
+      slug ? (actual.MOCK_PORTAL_EVENT_AVAILABILITY[slug] ?? null) : null,
+  };
+});
+
+void MOCK_PORTAL_EVENT_AVAILABILITY;
 
 afterEach(cleanup);
 

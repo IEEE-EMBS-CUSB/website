@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import {
@@ -16,14 +17,18 @@ import {
   type HelixNodeSpec,
   type StageMetrics,
 } from "@/lib/helix";
-import type { HomePageData, PromoBannerConfig } from "@/lib/cms/types";
+import type {
+  HeroNodeClickBehavior,
+  HomePageData,
+  PromoBannerConfig,
+} from "@/lib/cms/types";
 import { MOMENTS } from "@/lib/moments";
 import { cn } from "@/lib/utils";
 
 interface LiveNodeRecord {
   spec: HelixNodeSpec;
   anchor: HTMLDivElement;
-  el: HTMLButtonElement;
+  el: HTMLElement;
   x: number;
   y: number;
   exDx: number;
@@ -53,10 +58,11 @@ export function HeroSection({
   promo,
   scrollTargetHref = "#trusted-by",
 }: HeroSectionProps) {
+  const router = useRouter();
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const anchorRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const nodeButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const nodeElRefs = useRef<Array<HTMLElement | null>>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lightboxOpenRef = useRef(false);
 
@@ -66,6 +72,8 @@ export function HeroSection({
   const headlinePrefix = data?.headlinePrefix ?? "You make us";
   const headlineEmphasis = data?.headlineEmphasis ?? "who we are";
   const scrollAriaLabel = data?.scrollAriaLabel ?? "Scroll to next section";
+  const nodeClickBehavior: HeroNodeClickBehavior =
+    data?.nodeClickBehavior ?? "lightbox";
 
   const lightboxPhotos = useMemo<readonly LightboxPhoto[]>(
     () =>
@@ -120,7 +128,7 @@ export function HeroSection({
     const records: LiveNodeRecord[] = [];
     for (let i = 0; i < nodeSpecs.length; i++) {
       const anchor = anchorRefs.current[i];
-      const el = nodeButtonRefs.current[i];
+      const el = nodeElRefs.current[i];
       if (!anchor || !el) continue;
       records.push({
         spec: nodeSpecs[i],
@@ -397,14 +405,20 @@ export function HeroSection({
     const nodeCleanups: Array<() => void> = [];
     for (const rec of records) {
       const handleClick = (e: MouseEvent) => {
+        if (nodeClickBehavior === "none") {
+          e.preventDefault();
+          return;
+        }
         if (performance.now() - lastTouchActivatedAt < 400) {
           e.preventDefault();
           e.stopPropagation();
           return;
         }
-        e.stopPropagation();
-        scheduleHidePhotoNode(0);
-        openMomentLightbox(rec.spec.momentIndex);
+        if (nodeClickBehavior === "lightbox") {
+          e.stopPropagation();
+          scheduleHidePhotoNode(0);
+          openMomentLightbox(rec.spec.momentIndex);
+        }
       };
       const handleFocus = () => {
         isHelixHoverPaused = true;
@@ -518,7 +532,7 @@ export function HeroSection({
         clearTimeout(resumeSpinTimer);
         isHelixHoverPaused = true;
         motionFactor = 0;
-        stage.style.cursor = "pointer";
+        stage.style.cursor = nodeClickBehavior === "none" ? "" : "pointer";
         activatePhotoNode(hit);
         updateNodeMagnet(hit, lx, ly);
       } else if (onBand) {
@@ -598,8 +612,15 @@ export function HeroSection({
       const rect = stage.getBoundingClientRect();
       const hit = hitTestHelixDot(e.clientX - rect.left, e.clientY - rect.top);
       if (hit) {
-        scheduleHidePhotoNode(0);
-        openMomentLightbox(hit.spec.momentIndex);
+        if (nodeClickBehavior === "lightbox") {
+          scheduleHidePhotoNode(0);
+          openMomentLightbox(hit.spec.momentIndex);
+        } else if (
+          nodeClickBehavior === "navigate" &&
+          hit.spec.moment.route
+        ) {
+          router.push(hit.spec.moment.route);
+        }
       } else {
         scheduleHidePhotoNode(0);
         clearTimeout(resumeSpinTimer);
@@ -626,7 +647,7 @@ export function HeroSection({
       stage.removeEventListener("click", handleStageClick);
       for (const cleanup of nodeCleanups) cleanup();
     };
-  }, [openMomentLightbox, nodeSpecs]);
+  }, [nodeClickBehavior, openMomentLightbox, router, nodeSpecs]);
 
   return (
     <section
@@ -647,29 +668,9 @@ export function HeroSection({
           aria-label="Featured chapter moments"
           className="pointer-events-none absolute inset-0 z-[35] overflow-visible"
         >
-          {nodeSpecs.map((spec) => (
-            <div
-              key={spec.idx}
-              ref={(el) => {
-                anchorRefs.current[spec.idx] = el;
-              }}
-              className="dna-node-anchor"
-            >
-              <button
-                type="button"
-                ref={(el) => {
-                  nodeButtonRefs.current[spec.idx] = el;
-                }}
-                tabIndex={spec.kbFocusable ? 0 : -1}
-                aria-label={`View photo: ${spec.moment.title} (${spec.moment.tag})`}
-                style={
-                  { "--node-color": spec.color } as React.CSSProperties
-                }
-                className={cn(
-                  "dna-photo-node p-0 text-left",
-                  spec.kbFocusable && "is-kb-focusable"
-                )}
-              >
+          {nodeSpecs.map((spec) => {
+            const nodeContent = (
+              <>
                 <Image
                   src={spec.moment.img}
                   alt={spec.moment.alt}
@@ -685,9 +686,69 @@ export function HeroSection({
                     {spec.moment.tag}
                   </span>
                 </span>
-              </button>
-            </div>
-          ))}
+              </>
+            );
+            const nodeStyle = {
+              "--node-color": spec.color,
+            } as React.CSSProperties;
+
+            return (
+              <div
+                key={spec.idx}
+                ref={(el) => {
+                  anchorRefs.current[spec.idx] = el;
+                }}
+                className="dna-node-anchor"
+              >
+                {nodeClickBehavior === "navigate" && spec.moment.route ? (
+                  <Link
+                    ref={(el) => {
+                      nodeElRefs.current[spec.idx] = el;
+                    }}
+                    href={spec.moment.route}
+                    tabIndex={spec.kbFocusable ? 0 : -1}
+                    aria-label={`${spec.moment.title} (${spec.moment.tag})`}
+                    style={nodeStyle}
+                    className={cn(
+                      "dna-photo-node",
+                      spec.kbFocusable && "is-kb-focusable"
+                    )}
+                  >
+                    {nodeContent}
+                  </Link>
+                ) : nodeClickBehavior === "none" ? (
+                  <div
+                    ref={(el) => {
+                      nodeElRefs.current[spec.idx] = el;
+                    }}
+                    style={nodeStyle}
+                    className={cn(
+                      "dna-photo-node cursor-default",
+                      spec.kbFocusable && "is-kb-focusable"
+                    )}
+                  >
+                    {nodeContent}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    ref={(el) => {
+                      nodeElRefs.current[spec.idx] = el;
+                    }}
+                    tabIndex={spec.kbFocusable ? 0 : -1}
+                    aria-label={`View photo: ${spec.moment.title} (${spec.moment.tag})`}
+                    style={nodeStyle}
+                    className={cn(
+                      "dna-photo-node p-0 text-left",
+                      spec.kbFocusable && "is-kb-focusable"
+                    )}
+                  >
+                    {nodeContent}
+                  </button>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -799,11 +860,13 @@ export function HeroSection({
         <ChevronDown className="size-[18px]" aria-hidden="true" />
       </a>
 
-      <ImageLightbox
-        photos={lightboxPhotos}
-        activeIndex={lightboxIndex}
-        onChangeIndex={setLightboxIndex}
-      />
+      {nodeClickBehavior === "lightbox" && (
+        <ImageLightbox
+          photos={lightboxPhotos}
+          activeIndex={lightboxIndex}
+          onChangeIndex={setLightboxIndex}
+        />
+      )}
     </section>
   );
 }
