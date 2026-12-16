@@ -7,7 +7,7 @@ const CONTENT_SECURITY_POLICY = [
   "img-src 'self' data: blob: https://cdn.sanity.io",
   "font-src 'self' data:",
   "connect-src 'self'",
-  "frame-ancestors 'self' https://embs-cusb.sanity.studio http://localhost:3333",
+  "frame-ancestors 'self' https://embs-cusb.sanity.studio https://www.sanity.io https://*.sanity.io http://localhost:3333",
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
