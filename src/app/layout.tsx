@@ -64,12 +64,21 @@ export const metadata: Metadata = {
     title: "IEEE EMBS Cairo University",
     description:
       "IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter: building biomedical systems and research.",
+    images: [
+      {
+        url: "/ieee-embs-logo.png",
+        width: 3961,
+        height: 1551,
+        alt: "IEEE EMBS Cairo University Student Branch Chapter",
+      },
+    ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "IEEE EMBS Cairo University",
     description:
       "IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter: building biomedical systems and research.",
+    images: ["/ieee-embs-logo.png"],
   },
 };
 
