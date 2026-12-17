@@ -128,10 +128,11 @@ export interface SiteSettings {
 
 export interface ChapterMoment {
   img: string;
-  title: string;
-  tag: string;
+  title?: string;
+  tag?: string;
   alt: string;
-  route: string;
+  route?: string;
+  objectPosition?: string;
 }
 
 export interface AccordionPillar {

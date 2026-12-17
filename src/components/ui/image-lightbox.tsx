@@ -81,44 +81,46 @@ export function ImageLightbox({
           />
         </div>
 
-        <div className="flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            {activePhoto.eyebrow && (
-              <span className="mb-0.5 block font-mono text-xs font-semibold tracking-[0.08em] text-embs-lilac uppercase">
-                {activePhoto.eyebrow}
-              </span>
-            )}
-            <p className="text-base text-white/90">
-              {activePhoto.caption ?? activePhoto.alt}
-            </p>
-          </div>
-          {photos.length > 1 && (
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                aria-label="Previous photo"
-                onClick={() =>
-                  onChangeIndex(
-                    (activeIndex - 1 + photos.length) % photos.length
-                  )
-                }
-                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/18 bg-white/8 text-white transition-colors duration-200 hover:bg-white/18 motion-reduce:transition-none"
-              >
-                <ChevronLeft className="size-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next photo"
-                onClick={() =>
-                  onChangeIndex((activeIndex + 1) % photos.length)
-                }
-                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/18 bg-white/8 text-white transition-colors duration-200 hover:bg-white/18 motion-reduce:transition-none"
-              >
-                <ChevronRight className="size-5" aria-hidden="true" />
-              </button>
+        {(activePhoto.eyebrow || activePhoto.caption || photos.length > 1) && (
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              {activePhoto.eyebrow && (
+                <span className="mb-0.5 block font-mono text-xs font-semibold tracking-[0.08em] text-embs-lilac uppercase">
+                  {activePhoto.eyebrow}
+                </span>
+              )}
+              {activePhoto.caption && (
+                <p className="text-base text-white/90">{activePhoto.caption}</p>
+              )}
             </div>
-          )}
-        </div>
+            {photos.length > 1 && (
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous photo"
+                  onClick={() =>
+                    onChangeIndex(
+                      (activeIndex - 1 + photos.length) % photos.length
+                    )
+                  }
+                  className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/18 bg-white/8 text-white transition-colors duration-200 hover:bg-white/18 motion-reduce:transition-none"
+                >
+                  <ChevronLeft className="size-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next photo"
+                  onClick={() =>
+                    onChangeIndex((activeIndex + 1) % photos.length)
+                  }
+                  className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-white/18 bg-white/8 text-white transition-colors duration-200 hover:bg-white/18 motion-reduce:transition-none"
+                >
+                  <ChevronRight className="size-5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

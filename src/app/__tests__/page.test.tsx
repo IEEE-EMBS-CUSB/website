@@ -162,4 +162,38 @@ describe("Home page", () => {
     render(await Home());
     expect(document.querySelectorAll("[data-scroll-runway]")).toHaveLength(2);
   });
+
+  it("renders photo-only DNA helix moments cleanly without empty caption overlays", async () => {
+    const user = userEvent.setup();
+    const home = await getHomePageData();
+
+    render(
+      <HeroSection
+        data={{
+          ...home.hero,
+          moments: [
+            {
+              img: "/images/polaroid-events.jpg",
+              alt: "IEEE EMBS Cairo University moment 1",
+            },
+          ],
+        }}
+      />
+    );
+
+    expect(document.querySelector(".node-expand-caption")).toBeNull();
+
+    const firstNode = screen.getAllByRole("button", {
+      name: "View photo: IEEE EMBS Cairo University moment 1",
+    })[0];
+    await user.click(firstNode);
+
+    const dialog = screen.getByRole("dialog", {
+      name: "IEEE EMBS Cairo University moment 1",
+    });
+    expect(dialog).toBeInTheDocument();
+    expect(
+      within(dialog).queryByText("IEEE EMBS Cairo University moment 1")
+    ).not.toBeInTheDocument();
+  });
 });

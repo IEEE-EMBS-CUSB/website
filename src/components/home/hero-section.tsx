@@ -669,6 +669,12 @@ export function HeroSection({
           className="pointer-events-none absolute inset-0 z-[35] overflow-visible"
         >
           {nodeSpecs.map((spec) => {
+            const hasCaption = Boolean(spec.moment.title || spec.moment.tag);
+            const nodeLabel = spec.moment.title
+              ? spec.moment.tag
+                ? `${spec.moment.title} (${spec.moment.tag})`
+                : spec.moment.title
+              : spec.moment.alt;
             const nodeContent = (
               <>
                 <Image
@@ -676,16 +682,27 @@ export function HeroSection({
                   alt={spec.moment.alt}
                   fill
                   sizes="208px"
+                  style={
+                    spec.moment.objectPosition
+                      ? { objectPosition: spec.moment.objectPosition }
+                      : undefined
+                  }
                   className="object-cover"
                 />
-                <span className="node-expand-caption" aria-hidden="true">
-                  <span className="font-heading text-[0.78rem] leading-[1.15] font-bold tracking-[-0.01em] text-white desktop:text-[0.9rem]">
-                    {spec.moment.title}
+                {hasCaption && (
+                  <span className="node-expand-caption" aria-hidden="true">
+                    {spec.moment.title && (
+                      <span className="font-heading text-[0.78rem] leading-[1.15] font-bold tracking-[-0.01em] text-white desktop:text-[0.9rem]">
+                        {spec.moment.title}
+                      </span>
+                    )}
+                    {spec.moment.tag && (
+                      <span className="mt-0.5 font-mono text-[0.62rem] font-semibold tracking-[0.06em] text-embs-lilac desktop:text-[0.68rem]">
+                        {spec.moment.tag}
+                      </span>
+                    )}
                   </span>
-                  <span className="mt-0.5 font-mono text-[0.62rem] font-semibold tracking-[0.06em] text-embs-lilac desktop:text-[0.68rem]">
-                    {spec.moment.tag}
-                  </span>
-                </span>
+                )}
               </>
             );
             const nodeStyle = {
@@ -707,7 +724,7 @@ export function HeroSection({
                     }}
                     href={spec.moment.route}
                     tabIndex={spec.kbFocusable ? 0 : -1}
-                    aria-label={`${spec.moment.title} (${spec.moment.tag})`}
+                    aria-label={nodeLabel}
                     style={nodeStyle}
                     className={cn(
                       "dna-photo-node",
@@ -736,7 +753,7 @@ export function HeroSection({
                       nodeElRefs.current[spec.idx] = el;
                     }}
                     tabIndex={spec.kbFocusable ? 0 : -1}
-                    aria-label={`View photo: ${spec.moment.title} (${spec.moment.tag})`}
+                    aria-label={`View photo: ${nodeLabel}`}
                     style={nodeStyle}
                     className={cn(
                       "dna-photo-node p-0 text-left",

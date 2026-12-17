@@ -611,15 +611,21 @@ export function mapHomePage(
     .filter(Boolean);
 
   const moments = (raw.helixMoments ?? [])
-    .map((m): ChapterMoment | null => {
+    .map((m, idx): ChapterMoment | null => {
       const img = urlForImage(m.image, { width: 1400, quality: 82 });
-      if (!img || !m.title?.trim()) return null;
+      if (!img) return null;
+      const title = m.title?.trim() || undefined;
+      const tag = m.tag?.trim() || undefined;
       return {
         img,
-        title: m.title.trim(),
-        tag: m.tag?.trim() || "Chapter",
-        alt: m.image?.alt?.trim() || m.title.trim(),
-        route: m.route?.trim() || "",
+        title,
+        tag,
+        alt:
+          m.image?.alt?.trim() ||
+          title ||
+          `IEEE EMBS Cairo University moment ${idx + 1}`,
+        route: m.route?.trim() || undefined,
+        objectPosition: hotspotToObjectPosition(m.image?.hotspot),
       };
     })
     .filter((m): m is ChapterMoment => m !== null);

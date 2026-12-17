@@ -4,6 +4,7 @@ import {
   buildPageBannerScrim,
   DEFAULT_BANNER_GRADIENT_HEX,
 } from "@/lib/banner-scrim";
+import { getHomePageData } from "@/lib/cms/home";
 import { getSiteSettingsSync } from "@/lib/cms/site-settings";
 import { hotspotToObjectPosition } from "@/lib/sanity/image";
 import {
@@ -11,6 +12,7 @@ import {
   mapContactPage,
   mapEventDocument,
   mapEventsPage,
+  mapHomePage,
   mapSiteSettings,
 } from "@/lib/sanity/mappers";
 import { getRevalidationTagsForDocument, SANITY_TAGS } from "@/lib/sanity/queries";
@@ -270,5 +272,46 @@ describe("Sanity helpers & mappers", () => {
     );
     expect(contactMapped.socials).toHaveLength(1);
     expect(contactMapped.socials[0].platform).toBe("GitHub");
+  });
+
+  it("maps photo-only DNA helix moments without title, tag, route, or alt text", async () => {
+    const fallback = await getHomePageData();
+    const mapped = mapHomePage(
+      {
+        helixMoments: [
+          {
+            _key: "bulk-1",
+            image: {
+              asset: SANITY_IMAGE_STUB.asset,
+              hotspot: SANITY_IMAGE_STUB.hotspot,
+            },
+          },
+          {
+            _key: "labeled-2",
+            title: "CUBES Keynote",
+            tag: "Summit",
+            route: "/events/cubes",
+            image: SANITY_IMAGE_STUB,
+          },
+        ],
+      },
+      fallback
+    );
+
+    expect(mapped.hero.moments).toHaveLength(2);
+    expect(mapped.hero.moments[0]).toMatchObject({
+      title: undefined,
+      tag: undefined,
+      route: undefined,
+      objectPosition: "68% 45%",
+    });
+    expect(mapped.hero.moments[0].img).toBeTruthy();
+    expect(mapped.hero.moments[0].alt).toBeTruthy();
+    expect(mapped.hero.moments[1]).toMatchObject({
+      title: "CUBES Keynote",
+      tag: "Summit",
+      route: "/events/cubes",
+      alt: "Keynote speaker on stage",
+    });
   });
 });

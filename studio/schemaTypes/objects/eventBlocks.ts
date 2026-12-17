@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { BulkGalleryImageArrayInput } from "../../components/BulkImageArrayInput";
 
 export const overviewBlock = defineType({
   name: "overviewBlock",
@@ -92,7 +93,15 @@ export const galleryBlock = defineType({
     defineField({
       name: "photos",
       title: "Photographs",
+      description:
+        "Drop or upload multiple event photos at once. Captions and alt text are optional.",
       type: "array",
+      options: {
+        layout: "grid",
+      },
+      components: {
+        input: BulkGalleryImageArrayInput,
+      },
       of: [defineArrayMember({ type: "imageAsset" })],
       validation: (rule) => rule.required().min(1),
     }),

@@ -10,17 +10,18 @@ export const imageAsset = defineType({
   fields: [
     defineField({
       name: "alt",
-      title: "Alternative text",
+      title: "Alternative text (optional)",
       type: "string",
       description:
-        "Describe what is visible in the photograph for accessibility and SEO.",
-      validation: (rule) => rule.required().min(3).max(240),
+        "Optional accessibility description. Leave blank for bulk uploads — the site falls back cleanly.",
+      validation: (rule) => rule.max(240),
     }),
     defineField({
       name: "caption",
-      title: "Caption",
+      title: "Caption (optional)",
       type: "string",
-      description: "Optional short caption (used in galleries).",
+      description: "Optional short caption (used in event galleries).",
+      hidden: ({ path }) => path.includes("helixMoments"),
     }),
   ],
 });

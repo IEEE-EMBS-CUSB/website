@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { BulkHelixImageArrayInput } from "../../components/BulkImageArrayInput";
 
 export const homePage = defineType({
   name: "homePage",
@@ -78,42 +79,67 @@ export const homePage = defineType({
     }),
     defineField({
       name: "helixMoments",
-      title: "Interactive DNA helix moments",
+      title: "Interactive DNA helix photos",
+      description:
+        "Drop or upload multiple photos at once. Hover titles, tags, and routes are all optional.",
       type: "array",
       group: "hero",
+      options: {
+        layout: "grid",
+      },
+      components: {
+        input: BulkHelixImageArrayInput,
+      },
       of: [
         defineArrayMember({
           type: "object",
           name: "helixMoment",
+          title: "Helix photo",
           fields: [
-            defineField({
-              name: "title",
-              title: "Title",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "tag",
-              title: "Short tag",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "route",
-              title: "Target path (used when click behavior is Navigate)",
-              type: "string",
-              description:
-                'Optional unless Hero DNA node click behavior is set to "Navigate". e.g. /events/cubes',
-            }),
             defineField({
               name: "image",
               title: "Photo",
               type: "imageAsset",
               validation: (rule) => rule.required(),
             }),
+            defineField({
+              name: "title",
+              title: "Hover title (optional)",
+              type: "string",
+              description:
+                "Optional label shown at the bottom of the expanded circle and lightbox.",
+            }),
+            defineField({
+              name: "tag",
+              title: "Short tag (optional)",
+              type: "string",
+              description:
+                "Optional small badge below the title (e.g. Events, Lab, Summit).",
+            }),
+            defineField({
+              name: "route",
+              title: "Target path (optional)",
+              type: "string",
+              description:
+                'Used only when Hero DNA node click behavior is set to "Navigate". e.g. /events/cubes',
+              hidden: ({ document }) =>
+                document?.helixNodeClickBehavior !== "navigate",
+            }),
           ],
           preview: {
-            select: { title: "title", subtitle: "route", media: "image" },
+            select: {
+              title: "title",
+              tag: "tag",
+              filename: "image.asset.originalFilename",
+              media: "image",
+            },
+            prepare({ title, tag, filename, media }) {
+              return {
+                title: title || filename || "Helix photo",
+                subtitle: tag || (title ? undefined : "Photo only"),
+                media,
+              };
+            },
           },
         }),
       ],
