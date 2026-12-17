@@ -77,6 +77,7 @@ export function ImageLightbox({
             alt={activePhoto.alt}
             fill
             sizes="90vw"
+            quality={90}
             className="object-contain"
           />
         </div>

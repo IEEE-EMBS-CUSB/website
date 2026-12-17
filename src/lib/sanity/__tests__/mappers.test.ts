@@ -306,6 +306,7 @@ describe("Sanity helpers & mappers", () => {
       objectPosition: "68% 45%",
     });
     expect(mapped.hero.moments[0].img).toBeTruthy();
+    expect(mapped.hero.moments[0].previewImg).toBeTruthy();
     expect(mapped.hero.moments[0].alt).toBeTruthy();
     expect(mapped.hero.moments[1]).toMatchObject({
       title: "CUBES Keynote",

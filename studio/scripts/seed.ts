@@ -1665,7 +1665,8 @@ async function buildDocuments(uploader: AssetUploader) {
           "Turning biomedical theory into hardware, embedded prosthetics, medical AI models, and full-stack software built by Cairo University engineers.",
         image: await img({
           src: "/images/embs-e-engineering.jpg",
-          alt: "Biomedical prosthetic robotic arm on engineering workbench",
+          alt: "Articulated bionic prosthetic hand under cobalt and teal studio light",
+          objectPosition: "50% 32%",
         }),
       },
       {
@@ -1677,7 +1678,8 @@ async function buildDocuments(uploader: AssetUploader) {
           "Grounding every technical project in real clinical workflows, diagnostic imaging systems, hospital equipment planning, and patient impact.",
         image: await img({
           src: "/images/embs-m-medicine.jpg",
-          alt: "Clinical MRI and diagnostic imaging suite",
+          alt: "Surgeon working beneath an LED operating room lamp in purple and teal scrubs",
+          objectPosition: "50% 38%",
         }),
       },
       {
@@ -1689,7 +1691,8 @@ async function buildDocuments(uploader: AssetUploader) {
           "Studying neural signals, cellular mechanics, and human physiology through research reading circles and graduation-level prototypes.",
         image: await img({
           src: "/images/embs-b-biology.jpg",
-          alt: "Optical fluorescence microscope in biomedical lab",
+          alt: "Biomedical researcher pipetting purple and blue biological samples into microcentrifuge tubes",
+          objectPosition: "50% 52%",
         }),
       },
       {

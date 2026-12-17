@@ -128,6 +128,7 @@ export interface SiteSettings {
 
 export interface ChapterMoment {
   img: string;
+  previewImg?: string;
   title?: string;
   tag?: string;
   alt: string;
@@ -142,6 +143,7 @@ export interface AccordionPillar {
   description: string;
   img: string;
   alt: string;
+  objectPosition?: string;
 }
 
 export interface WireCardItem {

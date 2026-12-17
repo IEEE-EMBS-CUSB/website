@@ -293,7 +293,10 @@ export function HeroSection({
     }
 
     function applyAnchorTransform(rec: LiveNodeRecord) {
-      rec.anchor.style.transform = `translate3d(${(rec.x + rec.curOx).toFixed(2)}px, ${(rec.y + rec.curOy).toFixed(2)}px, 0)`;
+      const dpr = stageMetrics.dpr || 1;
+      const tx = Math.round((rec.x + rec.curOx) * dpr) / dpr;
+      const ty = Math.round((rec.y + rec.curOy) * dpr) / dpr;
+      rec.anchor.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
     }
 
     function syncSingleNodeElement(rec: LiveNodeRecord) {
@@ -678,12 +681,13 @@ export function HeroSection({
             const nodeContent = (
               <>
                 <Image
-                  src={spec.moment.img}
+                  src={spec.moment.previewImg ?? spec.moment.img}
                   alt={spec.moment.alt}
                   fill
-                  sizes="208px"
+                  sizes="440px"
+                  quality={90}
                   style={
-                    spec.moment.objectPosition
+                    !spec.moment.previewImg && spec.moment.objectPosition
                       ? { objectPosition: spec.moment.objectPosition }
                       : undefined
                   }

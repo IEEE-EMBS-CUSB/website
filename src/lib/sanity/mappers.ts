@@ -612,12 +612,20 @@ export function mapHomePage(
 
   const moments = (raw.helixMoments ?? [])
     .map((m, idx): ChapterMoment | null => {
-      const img = urlForImage(m.image, { width: 1400, quality: 82 });
+      const img = urlForImage(m.image, { width: 1600, quality: 90 });
       if (!img) return null;
+      const previewImg =
+        urlForImage(m.image, {
+          width: 640,
+          height: 640,
+          fit: "crop",
+          quality: 92,
+        }) ?? img;
       const title = m.title?.trim() || undefined;
       const tag = m.tag?.trim() || undefined;
       return {
         img,
+        previewImg,
         title,
         tag,
         alt:
@@ -645,6 +653,7 @@ export function mapHomePage(
         description: p.description?.trim() || "",
         img,
         alt: p.image?.alt?.trim() || `${p.letter}${p.rest}`,
+        objectPosition: hotspotToObjectPosition(p.image?.hotspot),
       };
     })
     .filter((p): p is AccordionPillar => p !== null);
