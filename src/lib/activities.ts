@@ -14,19 +14,19 @@ export type { ActivitiesPageData, ActivityShowcaseItem };
 const ACTIVITIES_DATA: ActivitiesPageData = {
   title: "Activities",
   subtitle:
-    "How IEEE EMBS Cairo University members learn, build, and collaborate across workshops, talks, hackathons, and lab projects.",
+    "How IEEE EMBS Cairo University members learn, compete, build, and grow together across workshops, competitions, hackathons, projects, hospital visits, and chapter meetings.",
   seoDescription:
-    "Committee workshops, speaker sessions, hackathons, projects, reading circles, and hospital visits at IEEE EMBS Cairo University.",
+    "Workshops, competitions like Youth Scope, hackathons, projects, hospital visits including 57357, and internal member meetings at IEEE EMBS Cairo University.",
   banner: null,
   activities: [
     {
-      id: "committee-workshops",
-      title: "Committee Workshops",
+      id: "workshops",
+      title: "Workshops",
       summary:
-        "Guided weekly sessions led by committee heads and senior mentors covering biomedical AI, embedded hardware, web development, clinical equipment planning, graphic design, and media production.",
+        "Guided learning tracks and student-led workshops across AI, web development, robotics, medical equipment, R&D, game development, design, and media. Members build strong foundations during the internal learning phase, then prepare and deliver hands-on workshops to students outside the chapter.",
       highlights: [
-        "Structured tracks designed to welcome first-year and upper-year students alike",
-        "Practical bench exercises, live code reviews, and guided weekly assignments",
+        "Structured learning phases guided by committee heads with practical exercises and feedback",
+        "Student-delivered public workshops opening biomedical and technical skills to the wider campus",
       ],
       image: {
         src: "/images/activities-electronics-bench.jpg",
@@ -35,17 +35,17 @@ const ACTIVITIES_DATA: ActivitiesPageData = {
       },
     },
     {
-      id: "speaker-sessions",
-      title: "Speaker Sessions",
+      id: "competitions",
+      title: "Competitions",
       summary:
-        "Technical talks and open Q&A sessions bringing practicing clinicians, hospital biomedical engineers, faculty researchers, and medtech alumni directly onto campus.",
+        "Representing Cairo University in national and regional student innovation challenges. At Youth Scope (Feb 13, 2026 at The Greek Campus), our chapter team won 1st place and a 15,000 EGP prize with TAAZOR | Learn by Teaching—a peer-to-peer skill-exchange learning platform.",
       highlights: [
-        "Real clinical deployment stories spanning diagnostic imaging, ICU devices, and health tech",
-        "Candid career guidance covering graduate research, hospital engineering, and industry roles",
+        "1st place (15,000 EGP) at Youth Scope with TAAZOR | Learn by Teaching",
+        "Interdisciplinary teams turning student ideas into pitched, judge-tested solutions",
       ],
       image: {
         src: "/images/polaroid-events.jpg",
-        alt: "Engineering students seated in an auditorium listening to a biomedical engineering speaker",
+        alt: "Cairo University students presenting and competing in front of judges and peers",
         objectPosition: "50% 45%",
       },
     },
@@ -53,14 +53,14 @@ const ACTIVITIES_DATA: ActivitiesPageData = {
       id: "hackathons",
       title: "Hackathons",
       summary:
-        "Focused multi-day build sprints challenging interdisciplinary student squads to take a clinical prompt from problem scoping to a working hardware or software demonstration.",
+        "High-energy build sprints and innovation challenges where interdisciplinary teams turn real healthcare and industrial briefs into working prototypes under mentorship and tight deadlines—including organizing SMARTX with ITIDA and EME Labs.",
       highlights: [
-        "Fast prototyping under mentor critique from SBME faculty and alumni engineers",
-        "Live pitch demos judged on clinical relevance, engineering rigor, and usability",
+        "Rapid hardware and software prototyping backed by technical and business mentors",
+        "Live pitch showcases and working demos judged by industry engineers",
       ],
       image: {
         src: "/images/polaroid-activities.jpg",
-        alt: "Cairo University engineering students wiring a robotics prototype together during a timed build sprint",
+        alt: "Cairo University engineering students wiring a prototype together during a timed hackathon sprint",
         objectPosition: "50% 48%",
       },
     },
@@ -68,10 +68,10 @@ const ACTIVITIES_DATA: ActivitiesPageData = {
       id: "projects",
       title: "Projects",
       summary:
-        "Full-cycle biomedical engineering prototypes spanning EMG-driven prosthetic hands, ECG arrhythmia classifiers, Unity rehabilitation exercises, and campus web tools.",
+        "Hands-on engineering builds developed across our technical committees, turning classroom theory into tangible biomedical prototypes, software applications, hardware rigs, and interactive simulations.",
       highlights: [
-        "Small cross-functional teams shipping tested hardware, firmware, and software repositories",
-        "Public demonstrations at chapter exhibitions and regional IEEE student competitions",
+        "Small collaborative squads building, testing, and troubleshooting real systems from scratch",
+        "Showcased at campus exhibitions, technical reviews, and chapter flagship events",
       ],
       image: {
         src: "/images/embs-e-engineering.jpg",
@@ -80,33 +80,33 @@ const ACTIVITIES_DATA: ActivitiesPageData = {
       },
     },
     {
-      id: "reading-circles",
-      title: "Reading Circles",
+      id: "hospital-visits",
+      title: "Hospital Visits",
       summary:
-        "Peer-led seminar discussions dissecting recent publications from IEEE Transactions on Biomedical Engineering and reproducing baseline results on open clinical datasets.",
+        "Organized field visits to leading clinical institutions such as Children's Cancer Hospital 57357, giving biomedical engineering students firsthand exposure to hospital environments, medical imaging systems, and clinical engineering workflows.",
       highlights: [
-        "Hands-on notebooks replicating signal processing and medical imaging methods",
-        "Preparation for undergraduate conference posters and graduation project proposals",
-      ],
-      image: {
-        src: "/images/polaroid-committees.jpg",
-        alt: "Students reviewing ECG waveforms and research notebooks together around laptops",
-        objectPosition: "50% 42%",
-      },
-    },
-    {
-      id: "hospital-lab-visits",
-      title: "Hospital & Lab Visits",
-      summary:
-        "On-site clinical walkthroughs inside partner Cairo hospitals and research labs where students inspect real imaging suites, calibration tools, and patient monitoring systems.",
-      highlights: [
-        "Direct exposure to MRI room shielding, ICU setups, and preventive maintenance workflows",
-        "Conversations with field service and clinical engineers on hospital safety standards",
+        "On-site clinical walkthroughs at partner institutions including Children's Cancer Hospital 57357",
+        "Direct conversations with practicing hospital biomedical engineers on device safety and maintenance",
       ],
       image: {
         src: "/images/embs-m-medicine.jpg",
-        alt: "Hospital MRI scanner suite with patient waveform monitoring screen",
+        alt: "Hospital medical imaging suite and clinical patient monitoring console",
         objectPosition: "50% 45%",
+      },
+    },
+    {
+      id: "internal-member-meetings",
+      title: "Internal Member Meetings",
+      summary:
+        "Chapter-wide gatherings that kick off, align, and celebrate every season—from our Opening Ceremony welcoming new members with icebreakers and the season roadmap, to the General Meeting recognizing standout committee members with certificates.",
+      highlights: [
+        "Opening Ceremony (Cozy Hive Workspace) uniting new recruits and committees around the season vision",
+        "General Meeting (El Ray Club, Zamalek) celebrating mid-season progress and honoring top-performing members",
+      ],
+      image: {
+        src: "/images/embs-s-society.webp",
+        alt: "IEEE EMBS Cairo University members gathered together during a chapter meeting",
+        objectPosition: "50% 42%",
       },
     },
   ],

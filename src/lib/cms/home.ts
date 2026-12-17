@@ -20,7 +20,7 @@ const DEFAULT_HOME_DATA: HomePageData = {
         title: "CUBES Summit",
         tag: "Events",
         alt: "Students seated in a Cairo University summit auditorium",
-        route: "/events/cubes",
+        route: "/events/cubes-2026",
       },
       {
         img: "/images/polaroid-activities.jpg",
@@ -85,7 +85,7 @@ const DEFAULT_HOME_DATA: HomePageData = {
     description:
       "Reserve your seat for Cairo University's flagship biomedical engineering summit featuring clinical keynotes, student hardware booths, and CV clinics.",
     ctaLabel: "Register now",
-    ctaHref: "/events/cubes",
+    ctaHref: "/events/cubes-2027",
     image: {
       src: "/images/events-cubes-keynote.jpg",
       alt: "Keynote speaker presenting biomedical waveforms on stage inside Cairo University auditorium",

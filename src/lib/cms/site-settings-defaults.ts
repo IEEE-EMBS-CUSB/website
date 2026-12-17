@@ -86,7 +86,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     scope: "home-only",
     title: "CUBES Summit 2027 registration is open",
     ctaLabel: "Register now",
-    ctaHref: "/events/cubes",
+    ctaHref: "/events/cubes-2027",
   },
   footerDescription:
     "IEEE Engineering in Medicine and Biology Society, Cairo University Student Branch Chapter. Faculty of Engineering, Giza, Egypt.",

@@ -22,31 +22,48 @@ void MOCK_PORTAL_EVENT_AVAILABILITY;
 afterEach(cleanup);
 
 describe("Events page", () => {
-  it("reserves the top banner for an ongoing event and renders event list links to /events/[slug]", async () => {
+  it("shows a normal header without banner when no ongoing event exists and lists all 5 chapter events", async () => {
     render(await EventsPage());
-
-    expect(
-      screen.getByRole("heading", { level: 1, name: /CUBES Summit 2027/i })
-    ).toBeInTheDocument();
-
-    const eventLinks = screen.getAllByRole("link", { name: /View event/i });
-    expect(eventLinks.length).toBeGreaterThanOrEqual(4);
-    expect(eventLinks[0]).toHaveAttribute("href", "/events/cubes");
-  });
-
-  it("shows a normal header without banner when no ongoing event exists", async () => {
-    const data = await getEventsPageData();
-    const nonOngoing = data.events.map((event) => ({
-      ...event,
-      status: event.status === "ongoing" ? ("upcoming" as const) : event.status,
-    }));
-
-    render(<EventsListView events={nonOngoing} ongoingBanner={null} />);
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Events" })
     ).toBeInTheDocument();
     expect(document.querySelector('[data-slot="page-banner"]')).toBeNull();
+
+    const eventLinks = screen.getAllByRole("link", { name: /View event/i });
+    expect(eventLinks).toHaveLength(5);
+    expect(eventLinks.map((link) => link.getAttribute("href"))).toEqual([
+      "/events/cubes-2027",
+      "/events/smartx",
+      "/events/cubes-2026",
+      "/events/bioconnect",
+      "/events/ramadan-iftar",
+    ]);
+  });
+
+  it("reserves the top banner for an ongoing event when one is active", async () => {
+    const data = await getEventsPageData();
+    const ongoing = data.events[0]!;
+
+    render(
+      <EventsListView
+        events={data.events}
+        ongoingBanner={{
+          title: ongoing.title,
+          subtitle: ongoing.tagline,
+          imageSrc: ongoing.coverImage.src,
+          imageAlt: ongoing.coverImage.alt,
+          ctaHref: `/events/${ongoing.slug}`,
+          ctaLabel: "View ongoing event",
+          scrimDirection: "left",
+        }}
+      />
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: /CUBES 2027/i })
+    ).toBeInTheDocument();
+    expect(document.querySelector('[data-slot="page-banner"]')).not.toBeNull();
   });
 
   it("filters events in the list view by status", async () => {
@@ -56,21 +73,22 @@ describe("Events page", () => {
     const pastTab = screen.getByRole("tab", { name: /Past/i });
     await user.click(pastTab);
     expect(pastTab).toHaveAttribute("aria-selected", "true");
-    expect(
-      screen.getByText(/Season 26\/27 Opening Ceremony/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText("CUBES 2026")).toBeInTheDocument();
+    expect(screen.getByText("SMARTX")).toBeInTheDocument();
+    expect(screen.getByText("BioConnect 2026")).toBeInTheDocument();
+    expect(screen.getByText("Ramadan Iftar")).toBeInTheDocument();
+    expect(screen.queryByText("CUBES 2027")).not.toBeInTheDocument();
   });
 });
 
 describe("Event detail template (/events/[slug])", () => {
-  it("renders Back to events in the hero, a single Register CTA, borderless logo in the details column, and overview above the edge-to-edge gallery", async () => {
-    const user = userEvent.setup();
+  it("renders Back to events in the hero, a single Register CTA, and borderless logo in the details column on upcoming CUBES 2027", async () => {
     render(
-      await EventDetailPage({ params: Promise.resolve({ slug: "cubes" }) })
+      await EventDetailPage({ params: Promise.resolve({ slug: "cubes-2027" }) })
     );
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /CUBES Summit 2027/i })
+      screen.getByRole("heading", { level: 1, name: /CUBES 2027/i })
     ).toBeInTheDocument();
 
     // Full-width banner holds Back to events and has NO white logo box inside it
@@ -85,7 +103,7 @@ describe("Event detail template (/events/[slug])", () => {
       '[data-slot="event-details-rail"]'
     );
     expect(detailsRail).toBeInTheDocument();
-    const logoImg = screen.getByAltText(/CUBES Summit 2027 logo/i);
+    const logoImg = screen.getByAltText(/CUBES 2027 logo/i);
     expect(detailsRail).toContainElement(logoImg);
 
     // Single crisp Register CTA (no duplicate button wall)
@@ -97,38 +115,15 @@ describe("Event detail template (/events/[slug])", () => {
     );
     expect(registerLinks[0]).toHaveAttribute("target", "_blank");
 
-    // Overview appears above the contained event gallery
-    const overviewHeading = screen.getByRole("heading", {
-      level: 2,
-      name: /About this event/i,
-    });
-    const galleryEl = document.querySelector('[data-slot="event-gallery"]');
-    expect(galleryEl).toBeInTheDocument();
     expect(
-      galleryEl?.querySelector('[data-slot="event-gallery-grid"]')
+      screen.getByRole("heading", { level: 2, name: /About this event/i })
     ).toBeInTheDocument();
     expect(
-      Boolean(
-        overviewHeading.compareDocumentPosition(galleryEl as Node) &
-          Node.DOCUMENT_POSITION_FOLLOWING
-      )
-    ).toBe(true);
-
-    // Rich structured agenda with track tabs
-    expect(
-      screen.getByRole("heading", { level: 2, name: /Agenda/i })
-    ).toBeInTheDocument();
-    const labTrackTab = screen.getByRole("tab", { name: /Lab Floor/i });
-    await user.click(labTrackTab);
-    expect(labTrackTab).toHaveAttribute("aria-selected", "true");
-
-    // Sponsors section
-    expect(
-      screen.getByRole("heading", { level: 2, name: /Sponsors & Partners/i })
+      screen.getByRole("heading", { level: 2, name: /Academic Partners/i })
     ).toBeInTheDocument();
   });
 
-  it("places Event recap above the full-width edge-to-edge photo gallery when registration is toggled off", async () => {
+  it("places Event recap above the photo gallery and renders full CUBES 2026 program with track tabs and speakers", async () => {
     const user = userEvent.setup();
     render(
       await EventDetailPage({
@@ -137,7 +132,7 @@ describe("Event detail template (/events/[slug])", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 1, name: /CUBES Summit 2026 Archive/i })
+      screen.getByRole("heading", { level: 1, name: /^CUBES 2026$/i })
     ).toBeInTheDocument();
 
     // Registration toggled off in Sanity
@@ -162,8 +157,10 @@ describe("Event detail template (/events/[slug])", () => {
     ).toBe(true);
 
     // Contained event gallery renders and opens a lightbox on click
+    const galleryEl = document.querySelector('[data-slot="event-gallery"]');
+    expect(galleryEl).toBeInTheDocument();
     expect(
-      document.querySelector('[data-slot="event-gallery"]')
+      galleryEl?.querySelector('[data-slot="event-gallery-grid"]')
     ).toBeInTheDocument();
 
     const photoButtons = screen.getAllByRole("button", {
@@ -177,22 +174,34 @@ describe("Event detail template (/events/[slug])", () => {
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
-    // Sponsors & preserved agenda still present
+    // Rich structured program with track tabs
     expect(
-      screen.getByRole("heading", { level: 2, name: /Sponsors & Partners/i })
+      screen.getByRole("heading", { level: 2, name: /Full program/i })
     ).toBeInTheDocument();
+    const workshopsTab = screen.getByRole("tab", { name: /Workshops/i });
+    await user.click(workshopsTab);
+    expect(workshopsTab).toHaveAttribute("aria-selected", "true");
+
+    // Featured speakers and sponsors
     expect(
-      screen.getByRole("heading", { level: 2, name: /Agenda/i })
+      screen.getByRole("heading", { level: 2, name: /Featured speakers/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Dr\. Ahmed M\. Ehab Mahmoud/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: /Partners & Sponsors/i })
     ).toBeInTheDocument();
   });
 
   it("omits sections toggled off in Sanity", async () => {
     render(
       await EventDetailPage({
-        params: Promise.resolve({ slug: "prototype-demo-day" }),
+        params: Promise.resolve({ slug: "ramadan-iftar" }),
       })
     );
 
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Ramadan Iftar/i })
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { level: 2, name: /Event gallery/i })
     ).not.toBeInTheDocument();

@@ -26,7 +26,7 @@ export function PageHero({
     return (
       <header
         className={cn(
-          "mx-auto max-w-[1200px] px-5 pt-28 pb-9 desktop:px-8 desktop:pt-36 desktop:pb-12",
+          "mx-auto max-w-[1200px] px-5 pt-[calc(7rem+var(--header-promo-offset,0px))] pb-9 desktop:px-8 desktop:pt-[calc(9rem+var(--header-promo-offset,0px))] desktop:pb-12",
           className
         )}
       >

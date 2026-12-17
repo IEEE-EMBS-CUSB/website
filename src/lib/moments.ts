@@ -8,7 +8,7 @@ export const MOMENTS: readonly ChapterMoment[] = [
     title: "CUBES Summit",
     tag: "Events",
     alt: "Students seated in a Cairo University summit auditorium",
-    route: "/events/cubes",
+    route: "/events/cubes-2026",
   },
   {
     img: "/images/polaroid-activities.jpg",

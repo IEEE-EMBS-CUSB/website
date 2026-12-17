@@ -52,8 +52,15 @@ export function TrackJumpNav({ tracks }: TrackJumpNavProps) {
       }
 
       let current = elements[0].id;
+      const promoOffset =
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--header-promo-offset"
+          )
+        ) || 0;
+      const activationY = ACTIVATION_OFFSET_PX + promoOffset;
       for (const entry of elements) {
-        if (entry.el.getBoundingClientRect().top <= ACTIVATION_OFFSET_PX) {
+        if (entry.el.getBoundingClientRect().top <= activationY) {
           current = entry.id;
         }
       }
@@ -79,7 +86,10 @@ export function TrackJumpNav({ tracks }: TrackJumpNavProps) {
   }, [tracks]);
 
   return (
-    <div className="pointer-events-none sticky top-[74px] z-40 px-4 pb-8 desktop:top-[88px] desktop:px-8 desktop:pb-10">
+    <div
+      data-slot="track-jump-nav"
+      className="pointer-events-none sticky top-[calc(74px+var(--header-promo-offset,0px))] z-40 px-4 pb-8 transition-[top] duration-200 motion-reduce:transition-none desktop:top-[calc(88px+var(--header-promo-offset,0px))] desktop:px-8 desktop:pb-10"
+    >
       <div className="mx-auto flex max-w-[1200px] justify-center">
         <nav
           aria-label="Committee tracks"

@@ -119,6 +119,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      style={
+        sitewidePromo
+          ? ({ "--header-promo-offset": "52px" } as React.CSSProperties)
+          : undefined
+      }
       className={`${openSans.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable} ${caveat.variable} h-full scroll-smooth antialiased motion-reduce:scroll-auto`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">

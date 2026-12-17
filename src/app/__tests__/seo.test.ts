@@ -24,6 +24,10 @@ describe("SEO metadata routes", () => {
     expect(urls).toContain("https://embs.ieeecusb.org/activities");
     expect(urls).toContain("https://embs.ieeecusb.org/contact");
     expect(urls).toContain("https://embs.ieeecusb.org/join");
-    expect(urls).toContain("https://embs.ieeecusb.org/events/cubes");
+    expect(urls).toContain("https://embs.ieeecusb.org/events/cubes-2026");
+    expect(urls).toContain("https://embs.ieeecusb.org/events/cubes-2027");
+    expect(urls).toContain("https://embs.ieeecusb.org/events/smartx");
+    expect(urls).toContain("https://embs.ieeecusb.org/events/bioconnect");
+    expect(urls).toContain("https://embs.ieeecusb.org/events/ramadan-iftar");
   });
 });

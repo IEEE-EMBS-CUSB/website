@@ -341,13 +341,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "AI and Machine Learning",
       slug: slugField("ai-and-machine-learning"),
-      lead: "Training models on real clinical datasets and biomedical signals.",
+      lead: "Building machine learning foundations through practice and student-led workshops.",
       description:
-        "Members work through Python, PyTorch, and classical signal processing before moving onto ECG arrhythmia classifiers, medical imaging segmentation, and small diagnostic pipelines. Weekly sessions pair short lectures with live notebook reviews so newcomers ship working code early in the season.",
+        "The AI Committee is for members who already know some basics of programming and are interested in working with data and machine learning. During the learning phase, your head will help you build on that foundation through sessions and practice. Afterward, you and your teammates will prepare and deliver AI workshops for students outside the chapter. You don't need advanced AI experience, but you should be willing to practice, understand what you're doing, and learn how to explain it clearly.",
       image: await img({
-        src: "/images/polaroid-committees.jpg",
-        alt: "Students reviewing ECG waveforms and machine learning notebooks on laptops",
-        objectPosition: "50% 42%",
+        src: "/images/committees/ai-and-machine-learning.jpg",
+        alt: "Laptop displaying data profiling charts and analytics on a wooden desk",
+        objectPosition: "50% 50%",
       }),
     },
     {
@@ -355,13 +355,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Web Development",
       slug: slugField("web-development"),
-      lead: "Building the software tools and public web apps that run the chapter.",
+      lead: "Building both user-facing interfaces and the APIs and databases behind modern web applications.",
       description:
-        "This committee builds the public chapter website, internal dashboards, and event registration portals using TypeScript, React, Next.js, and backend APIs. Members review pull requests, debug real releases, and maintain tools used by hundreds of students across Cairo University.",
+        "Combining Frontend and Backend under one committee, Web Development covers both the screens and interfaces people use in websites and applications and the server-side systems behind them, including APIs, databases, and handling data. Basic programming familiarity—such as HTML, CSS, or foundational coding—is enough to start; you don't need to have built a complete application before. During the learning phase, you'll practice building interfaces and backend services through guided sessions and practical work, then prepare and deliver frontend and backend workshops for students outside IEEE EMBS CUSB.",
       image: await img({
-        src: "/images/polaroid-activities.jpg",
-        alt: "Engineering students debugging code and hardware prototypes at a lab table",
-        objectPosition: "50% 52%",
+        src: "/images/committees/web-development.jpg",
+        alt: "Laptop open to a code editor and web interface preview on a workspace desk",
+        objectPosition: "50% 50%",
       }),
     },
     {
@@ -369,13 +369,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Robotics and Automation",
       slug: slugField("robotics-and-automation"),
-      lead: "Turning microcontrollers, sensors, and actuators into moving biomedical prototypes.",
+      lead: "Exploring how programming, electronics, and hardware work together in a system.",
       description:
-        "Sessions cover embedded C, PCB wiring, motor control, and ROS fundamentals on real lab benches. By mid-season, small teams wire up EMG-driven grippers, autonomous lab rovers, and closed-loop sensor rigs built to survive live demos at chapter exhibitions.",
+        "The Robotics Committee explores how programming and hardware work together in a system. You should have a basic interest or starting knowledge in programming, electronics, or robotics, and be ready to learn the parts you haven't tried yet. During the learning phase, you'll build and test ideas with your team and learn to troubleshoot them. Afterward, members will turn what they have learned into robotics workshops that they prepare and deliver to other students.",
       image: await img({
-        src: "/images/embs-e-engineering.jpg",
-        alt: "Robotic prosthetic hand mounted on an engineering lab bench",
-        objectPosition: "50% 24%",
+        src: "/images/committees/robotics-and-automation.jpg",
+        alt: "Arduino microcontroller wired to a breadboard and electronics components on a workbench",
+        objectPosition: "50% 50%",
       }),
     },
     {
@@ -383,13 +383,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Medical Equipment and Planning",
       slug: slugField("medical-equipment-and-planning"),
-      lead: "Connecting engineering fundamentals to hospital rooms, clinical safety, and device lifecycles.",
+      lead: "Exploring healthcare devices, their clinical uses, and the engineering principles behind them.",
       description:
-        "Members study how MRI suites, patient monitors, ventilators, and ICU layouts are specified, calibrated, and maintained in real hospitals. Through site visits, preventive maintenance case studies, and clinical standards workshops, students learn what happens after a medical device leaves the factory.",
+        "The Medical Equipment Committee explores healthcare devices, their uses, and the engineering principles behind how they work. You should have a basic interest and some starting knowledge of biomedical engineering concepts; experience working with medical devices is not required. During the learning phase, you'll develop your understanding through sessions, discussion, and practical activities where possible. Afterward, members will prepare and deliver workshops to share that knowledge with students outside IEEE EMBS CUSB.",
       image: await img({
-        src: "/images/embs-m-medicine.jpg",
-        alt: "Hospital MRI scanner suite with patient waveform monitoring console",
-        objectPosition: "50% 45%",
+        src: "/images/committees/medical-equipment-and-planning.jpg",
+        alt: "Clinical stethoscope placed beside a laptop on a workspace desk",
+        objectPosition: "50% 50%",
       }),
     },
     {
@@ -397,13 +397,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "R&D",
       slug: slugField("r-and-d"),
-      lead: "Reading current biomedical literature and testing early-stage research ideas in the lab.",
+      lead: "Investigating biomedical engineering questions using reliable sources and clear reasoning.",
       description:
-        "The R&D committee bridges coursework and academic publishing. Members dissect IEEE Transactions papers, replicate experimental baselines, and draft technical proposals with faculty mentors so undergraduate teams can submit credible posters and papers to regional and international conferences.",
+        "The R&D Committee starts with biomedical engineering questions and investigates them using reliable sources and clear reasoning. Basic familiarity with reading about scientific or engineering topics is a good starting point; you don't need previous research experience or a publication. During the learning phase, you'll practice finding sources, discussing findings, and developing ideas with your team. Members will then prepare and deliver workshops that help other students understand and apply what the committee has learned.",
       image: await img({
-        src: "/images/embs-b-biology.jpg",
-        alt: "Optical fluorescence microscope illuminated over a laboratory specimen slide",
-        objectPosition: "50% 52%",
+        src: "/images/committees/r-and-d.jpg",
+        alt: "Close-up of a precision laboratory pipette poised over a multi-well plate",
+        objectPosition: "50% 50%",
       }),
     },
     {
@@ -411,13 +411,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Game Development",
       slug: slugField("game-development"),
-      lead: "Using real-time 3D engines for rehabilitation tools, medical training, and interactive simulations.",
+      lead: "Learning gameplay, interaction, development, and testing to build playable experiences.",
       description:
-        "Members learn Unity, C#, shader basics, and interaction design by building playable prototypes rather than slide decks. Projects include gamified physical-therapy exercises and interactive anatomy walkthroughs that make clinical topics easier to explore.",
+        "Game Dev is a new committee for members interested in creating games. Basic programming knowledge will help you get started, but you don't need to have made a game before. During the learning phase, you'll learn about gameplay, interaction, development, and testing while building on what you already know. Afterward, members will prepare and deliver introductory Game Dev workshops for students outside the chapter.",
       image: await img({
-        src: "/images/polaroid-committees.jpg",
-        alt: "Students collaborating around laptops and sketches during a technical workshop",
-        objectPosition: "50% 62%",
+        src: "/images/committees/game-development.jpg",
+        alt: "Hands holding a game controller in front of an interactive 3D game monitor",
+        objectPosition: "50% 50%",
       }),
     },
     {
@@ -425,13 +425,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Marketing and Content Creation",
       slug: slugField("marketing-and-content-creation"),
-      lead: "Shaping how the chapter speaks to students, speakers, and the wider engineering community.",
+      lead: "Planning campaigns and crafting clear messages that connect our activities with students.",
       description:
-        "This team plans campaign calendars, writes announcements and technical explainers, and runs social channels across recruitment and flagship summits. Members learn audience positioning, copywriting, and campaign analytics on live chapter launches.",
+        "This committee plans how IEEE EMBS CUSB reaches students and communicates its activities. As a member, you'll help identify the audience for a campaign, suggest ideas, write content, and plan what should be published and when. You'll think about how to make information clear and interesting, then look at the response to see what could improve. You'll work closely with Graphic Design and Media so each campaign has a consistent message across its posts, reels, and other content.",
       image: await img({
-        src: "/images/polaroid-events.jpg",
-        alt: "Packed Cairo University auditorium during an IEEE EMBS engineering summit",
-        objectPosition: "50% 45%",
+        src: "/images/committees/marketing-and-content-creation.jpg",
+        alt: "Team members mapping out a campaign plan and audience journey on a whiteboard",
+        objectPosition: "50% 42%",
       }),
     },
     {
@@ -439,13 +439,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Graphic Design",
       slug: slugField("graphic-design"),
-      lead: "Building visual systems for summits, workshops, print collateral, and digital campaigns.",
+      lead: "Creating clear visuals that fit IEEE EMBS CUSB's identity across campaigns and events.",
       description:
-        "Designers translate technical topics into clear posters, stage banners, event booklets, and social templates that stay consistent with IEEE EMBS brand guidelines. Workshops focus on typography, layout grids, color contrast, and fast Figma handoffs.",
+        "The Graphic Design Committee creates the visuals used in the chapter's campaigns, announcements, and events. You'll learn how to work from a brief, arrange information clearly, and make designs that fit IEEE EMBS CUSB's visual identity. You'll receive feedback on your work and have the chance to try different types of materials as your skills develop. You'll also coordinate with Marketing & Content Creation and Media so your designs support the message and suit where they will be published.",
       image: await img({
-        src: "/images/polaroid-committees.jpg",
-        alt: "Chapter members reviewing visual layouts and technical notes together",
-        objectPosition: "50% 34%",
+        src: "/images/committees/graphic-design.jpg",
+        alt: "Overhead view of a designer working with a pen tablet, color swatches, and layout sketches",
+        objectPosition: "50% 50%",
       }),
     },
     {
@@ -453,13 +453,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Multimedia",
       slug: slugField("multimedia"),
-      lead: "Capturing every lab sprint, summit keynote, and chapter milestone on camera and in motion.",
+      lead: "Telling the story of the chapter through event photography, filming, and video editing.",
       description:
-        "Multimedia handles event photography, lighting setups, promo reels, and motion graphics throughout the season. Members practice shooting in live auditoriums, color grading, audio cleanup, and short-form video editing under real event deadlines.",
+        "The Media Committee tells the story of the chapter through photography and video. You may help plan what to capture before an event, take photos or film on the day or other videos, and organize the material for later use. You'll work with the other creative committees to make sure the coverage supports their campaigns and shows the people behind our activities. Professional equipment is not required; we care about your interest in learning and improving your work.",
       image: await img({
-        src: "/images/polaroid-activities.jpg",
-        alt: "Hands-on student workshop captured inside the faculty engineering lab",
-        objectPosition: "50% 38%",
+        src: "/images/committees/multimedia.jpg",
+        alt: "Close-up of a video editing timeline sequencing live event stage footage",
+        objectPosition: "50% 50%",
       }),
     },
     {
@@ -467,13 +467,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Human Resources",
       slug: slugField("human-resources"),
-      lead: "Supporting members from recruitment interviews through monthly feedback and season wrap-up.",
+      lead: "Supporting members throughout the season with fair evaluation, feedback, and follow-up.",
       description:
-        "HR keeps every committee healthy by running recruitment cycles, tracking attendance and member growth, and mediating team blockers before they stall a project. Members build practical skills in interviewing, performance coaching, and people operations across a 150-plus student chapter.",
+        "HR helps make sure members are followed up with and supported throughout the season. As a member, you'll help keep attendance and task records organized, gather feedback, and check in when someone is having difficulty participating. You'll work with committee heads to understand how their teams are doing and help make the chapter's evaluation process clear and fair. This role needs someone who can pay attention to details while also listening to people without jumping to conclusions.",
       image: await img({
-        src: "/images/embs-s-society.webp",
-        alt: "IEEE EMBS Cairo University student chapter members gathered by the Nile",
-        objectPosition: "50% 46%",
+        src: "/images/committees/human-resources.jpg",
+        alt: "Team members holding a collaborative check-in meeting around a table",
+        objectPosition: "50% 45%",
       }),
     },
     {
@@ -481,13 +481,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Public Relations and Fund Raising",
       slug: slugField("public-relations-and-fund-raising"),
-      lead: "Securing industry speakers, hospital partnerships, and sponsorships that keep events free for students.",
+      lead: "Building relationships with companies, speakers, sponsors, and partners outside the chapter.",
       description:
-        "This committee represents IEEE EMBS Cairo University to medtech companies, clinics, alumni, and institutional sponsors. Members draft sponsorship packages, negotiate partner deliverables, and coordinate guest speakers for flagship summits and technical seminars.",
+        "PR & Fundraising builds relationships between IEEE EMBS CUSB and people or organizations outside the chapter. You'll help research companies, speakers, sponsors, and other potential partners; prepare messages or proposals; and follow up on conversations. The team supports events by finding resources and also works on opportunities for members, such as internships and field visits. You don't need existing contacts to join, but you should be ready to communicate professionally and keep track of commitments.",
       image: await img({
-        src: "/images/polaroid-events.jpg",
-        alt: "Attendees listening to industry speakers at a biomedical engineering summit",
-        objectPosition: "50% 32%",
+        src: "/images/committees/public-relations-and-fund-raising.jpg",
+        alt: "Partners reviewing proposals and collaboration documents across a meeting table",
+        objectPosition: "50% 50%",
       }),
     },
     {
@@ -495,13 +495,13 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "committee",
       name: "Organizing and Logistics",
       slug: slugField("organizing-and-logistics"),
-      lead: "Running the rooms, schedules, equipment, and on-ground flow behind every chapter event.",
+      lead: "Handling the preparation, venue setup, and on-site coordination that make events run smoothly.",
       description:
-        "When hundreds of attendees arrive at Cairo University Faculty of Engineering for a summit or lab day, Logistics handles venue booking, check-in desks, AV checks, supplies, and minute-by-minute run sheets. Members learn how to plan under tight campus constraints and solve venue surprises on the fly.",
+        "Logistics & OC handles the practical work that allows chapter events to happen. As a member, you'll help prepare the venue, materials, registration process, schedule, and on-site team assignments. During events, you'll work with others to guide attendees, keep activities moving, and respond when something changes. You'll learn how much preparation goes into an event before its doors open, and how important clear communication and dependable teamwork are on the day.",
       image: await img({
-        src: "/images/embs-s-society.webp",
-        alt: "Chapter organizers and members together after a Cairo University EMBS event",
-        objectPosition: "50% 34%",
+        src: "/images/committees/organizing-and-logistics.jpg",
+        alt: "Packed conference auditorium with speakers on stage and attendees seated across the hall",
+        objectPosition: "50% 48%",
       }),
     },
   ];
@@ -558,14 +558,14 @@ async function buildDocuments(uploader: AssetUploader) {
   // 5. Activities Showcase (6 documents)
   const activities = [
     {
-      _id: "activity-committee-workshops",
+      _id: "activity-workshops",
       _type: "activity",
-      title: "Committee Workshops",
+      title: "Workshops",
       summary:
-        "Guided weekly sessions led by committee heads and senior mentors covering biomedical AI, embedded hardware, web development, clinical equipment planning, graphic design, and media production.",
+        "Guided learning tracks and student-led workshops across AI, web development, robotics, medical equipment, R&D, game development, design, and media. Members build strong foundations during the internal learning phase, then prepare and deliver hands-on workshops to students outside the chapter.",
       highlights: [
-        "Structured tracks designed to welcome first-year and upper-year students alike",
-        "Practical bench exercises, live code reviews, and guided weekly assignments",
+        "Structured learning phases guided by committee heads with practical exercises and feedback",
+        "Student-delivered public workshops opening biomedical and technical skills to the wider campus",
       ],
       image: await img({
         src: "/images/activities-electronics-bench.jpg",
@@ -574,18 +574,18 @@ async function buildDocuments(uploader: AssetUploader) {
       }),
     },
     {
-      _id: "activity-speaker-sessions",
+      _id: "activity-competitions",
       _type: "activity",
-      title: "Speaker Sessions",
+      title: "Competitions",
       summary:
-        "Technical talks and open Q&A sessions bringing practicing clinicians, hospital biomedical engineers, faculty researchers, and medtech alumni directly onto campus.",
+        "Representing Cairo University in national and regional student innovation challenges. At Youth Scope (Feb 13, 2026 at The Greek Campus), our chapter team won 1st place and a 15,000 EGP prize with TAAZOR | Learn by Teaching—a peer-to-peer skill-exchange learning platform.",
       highlights: [
-        "Real clinical deployment stories spanning diagnostic imaging, ICU devices, and health tech",
-        "Candid career guidance covering graduate research, hospital engineering, and industry roles",
+        "1st place (15,000 EGP) at Youth Scope with TAAZOR | Learn by Teaching",
+        "Interdisciplinary teams turning student ideas into pitched, judge-tested solutions",
       ],
       image: await img({
         src: "/images/polaroid-events.jpg",
-        alt: "Engineering students seated in an auditorium listening to a biomedical engineering speaker",
+        alt: "Cairo University students presenting and competing in front of judges and peers",
         objectPosition: "50% 45%",
       }),
     },
@@ -594,14 +594,14 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "activity",
       title: "Hackathons",
       summary:
-        "Focused multi-day build sprints challenging interdisciplinary student squads to take a clinical prompt from problem scoping to a working hardware or software demonstration.",
+        "High-energy build sprints and innovation challenges where interdisciplinary teams turn real healthcare and industrial briefs into working prototypes under mentorship and tight deadlines—including organizing SMARTX with ITIDA and EME Labs.",
       highlights: [
-        "Fast prototyping under mentor critique from SBME faculty and alumni engineers",
-        "Live pitch demos judged on clinical relevance, engineering rigor, and usability",
+        "Rapid hardware and software prototyping backed by technical and business mentors",
+        "Live pitch showcases and working demos judged by industry engineers",
       ],
       image: await img({
         src: "/images/polaroid-activities.jpg",
-        alt: "Cairo University engineering students wiring a robotics prototype together during a timed build sprint",
+        alt: "Cairo University engineering students wiring a prototype together during a timed hackathon sprint",
         objectPosition: "50% 48%",
       }),
     },
@@ -610,10 +610,10 @@ async function buildDocuments(uploader: AssetUploader) {
       _type: "activity",
       title: "Projects",
       summary:
-        "Full-cycle biomedical engineering prototypes spanning EMG-driven prosthetic hands, ECG arrhythmia classifiers, Unity rehabilitation exercises, and campus web tools.",
+        "Hands-on engineering builds developed across our technical committees, turning classroom theory into tangible biomedical prototypes, software applications, hardware rigs, and interactive simulations.",
       highlights: [
-        "Small cross-functional teams shipping tested hardware, firmware, and software repositories",
-        "Public demonstrations at chapter exhibitions and regional IEEE student competitions",
+        "Small collaborative squads building, testing, and troubleshooting real systems from scratch",
+        "Showcased at campus exhibitions, technical reviews, and chapter flagship events",
       ],
       image: await img({
         src: "/images/embs-e-engineering.jpg",
@@ -622,133 +622,84 @@ async function buildDocuments(uploader: AssetUploader) {
       }),
     },
     {
-      _id: "activity-reading-circles",
+      _id: "activity-hospital-visits",
       _type: "activity",
-      title: "Reading Circles",
+      title: "Hospital Visits",
       summary:
-        "Peer-led seminar discussions dissecting recent publications from IEEE Transactions on Biomedical Engineering and reproducing baseline results on open clinical datasets.",
+        "Organized field visits to leading clinical institutions such as Children's Cancer Hospital 57357, giving biomedical engineering students firsthand exposure to hospital environments, medical imaging systems, and clinical engineering workflows.",
       highlights: [
-        "Hands-on notebooks replicating signal processing and medical imaging methods",
-        "Preparation for undergraduate conference posters and graduation project proposals",
-      ],
-      image: await img({
-        src: "/images/polaroid-committees.jpg",
-        alt: "Students reviewing ECG waveforms and research notebooks together around laptops",
-        objectPosition: "50% 42%",
-      }),
-    },
-    {
-      _id: "activity-hospital-lab-visits",
-      _type: "activity",
-      title: "Hospital & Lab Visits",
-      summary:
-        "On-site clinical walkthroughs inside partner Cairo hospitals and research labs where students inspect real imaging suites, calibration tools, and patient monitoring systems.",
-      highlights: [
-        "Direct exposure to MRI room shielding, ICU setups, and preventive maintenance workflows",
-        "Conversations with field service and clinical engineers on hospital safety standards",
+        "On-site clinical walkthroughs at partner institutions including Children's Cancer Hospital 57357",
+        "Direct conversations with practicing hospital biomedical engineers on device safety and maintenance",
       ],
       image: await img({
         src: "/images/embs-m-medicine.jpg",
-        alt: "Hospital MRI scanner suite with patient waveform monitoring screen",
+        alt: "Hospital medical imaging suite and clinical patient monitoring console",
         objectPosition: "50% 45%",
+      }),
+    },
+    {
+      _id: "activity-internal-member-meetings",
+      _type: "activity",
+      title: "Internal Member Meetings",
+      summary:
+        "Chapter-wide gatherings that kick off, align, and celebrate every season—from our Opening Ceremony welcoming new members with icebreakers and the season roadmap, to the General Meeting recognizing standout committee members with certificates.",
+      highlights: [
+        "Opening Ceremony (Cozy Hive Workspace) uniting new recruits and committees around the season vision",
+        "General Meeting (El Ray Club, Zamalek) celebrating mid-season progress and honoring top-performing members",
+      ],
+      image: await img({
+        src: "/images/embs-s-society.webp",
+        alt: "IEEE EMBS Cairo University members gathered together during a chapter meeting",
+        objectPosition: "50% 42%",
       }),
     },
   ];
 
-  // Shared event gallery photos
-  const gallery5 = [
+  // Shared event gallery photos for CUBES 2026
+  const cubes2026Gallery = [
     {
-      _key: "g-auditorium",
+      _key: "c26-auditorium",
       ...(await img({
         src: "/images/polaroid-events.jpg",
-        alt: "Students seated across a packed Cairo University auditorium during a keynote",
-        caption: "Opening keynote inside Cairo University Grand Hall",
+        alt: "Students seated across a packed Cairo University auditorium during CUBES 2026",
+        caption: "Main stage sessions inside Cairo University Faculty of Engineering",
         objectPosition: "50% 45%",
       })),
     },
     {
-      _key: "g-stage",
+      _key: "c26-stage",
       ...(await img({
         src: "/images/events-cubes-keynote.jpg",
-        alt: "Speaker presenting biomedical waveforms on stage during the summit",
-        caption: "Clinical biosignals and radiology keynote session",
+        alt: "Speaker presenting biomedical engineering insights on stage during CUBES",
+        caption: "Industry keynotes and biomedical engineering panels",
         objectPosition: "65% 45%",
       })),
     },
     {
-      _key: "g-prosthetics",
+      _key: "c26-prosthetics",
       ...(await img({
         src: "/images/embs-e-engineering.jpg",
         alt: "Undergraduate prosthetic hand prototype displayed on a lab bench",
-        caption: "Student prosthetic hand prototype on the exhibition floor",
+        caption: "Biomedical engineering prototypes and partner booths",
         objectPosition: "50% 24%",
       })),
     },
     {
-      _key: "g-robotics",
+      _key: "c26-robotics",
       ...(await img({
         src: "/images/polaroid-activities.jpg",
-        alt: "Student team testing a wired robotics platform on a wooden bench",
-        caption: "Live robotics and embedded hardware booth demos",
+        alt: "Student team testing a wired robotics platform on a workbench",
+        caption: "Hands-on technical booths and student demonstrations",
         objectPosition: "50% 48%",
       })),
     },
     {
-      _key: "g-family",
+      _key: "c26-family",
       ...(await img({
         src: "/images/embs-s-society.webp",
-        alt: "IEEE EMBS Cairo University organizers and members gathered together after the event",
-        caption: "Organizing committees and volunteers after closing remarks",
+        alt: "IEEE EMBS Cairo University organizers and members gathered together",
+        caption: "IEEE EMBS CUSB organizing team closing out the summit",
         objectPosition: "50% 42%",
-      })),
-    },
-  ];
-
-  const gallery10 = [
-    ...gallery5,
-    {
-      _key: "g-campus",
-      ...(await img({
-        src: "/images/about-campus-engineering.jpg",
-        alt: "Cairo University engineering students discussing notebooks and hardware outside the faculty hall",
-        caption: "Pre-session networking outside the Faculty of Engineering",
-        objectPosition: "50% 42%",
-      })),
-    },
-    {
-      _key: "g-bench",
-      ...(await img({
-        src: "/images/activities-electronics-bench.jpg",
-        alt: "Biomedical engineering bench with oscilloscope displaying an ECG trace beside a PCB",
-        caption: "ECG acquisition and signal-filtering demo station",
-        objectPosition: "50% 50%",
-      })),
-    },
-    {
-      _key: "g-committees",
-      ...(await img({
-        src: "/images/polaroid-committees.jpg",
-        alt: "Undergraduate members reviewing code and sensor diagrams together during a technical session",
-        caption: "Committee mentors walking attendees through live sensor code",
-        objectPosition: "50% 42%",
-      })),
-    },
-    {
-      _key: "g-imaging",
-      ...(await img({
-        src: "/images/embs-m-medicine.jpg",
-        alt: "Clinical MRI scanner room and diagnostic imaging console",
-        caption: "Clinical imaging systems showcase with partner hospital engineers",
-        objectPosition: "50% 45%",
-      })),
-    },
-    {
-      _key: "g-bioscience",
-      ...(await img({
-        src: "/images/embs-b-biology.jpg",
-        alt: "Biomedical engineering laboratory setup with microscopy and biological analysis tools",
-        caption: "Bio-instrumentation and laboratory diagnostics spotlight",
-        objectPosition: "50% 45%",
       })),
     },
   ];
@@ -785,29 +736,29 @@ async function buildDocuments(uploader: AssetUploader) {
     {
       _id: "event-cubes-2027",
       _type: "event",
-      title: "CUBES Summit 2027",
-      slug: slugField("cubes"),
-      status: "ongoing",
-      startDate: "2027-03-14",
+      title: "CUBES 2027",
+      slug: slugField("cubes-2027"),
+      status: "upcoming",
+      startDate: "2027-09-19",
       format: "Flagship Summit",
       tagline:
-        "Cairo University's flagship student biomedical engineering summit bringing clinicians, medtech engineers, and undergraduate builders onto one stage.",
+        "The next edition of the Cairo University Biomedical Engineering Summit, uniting students, SBME faculty, clinicians, and medtech leaders.",
       summary:
-        "Full-day biomedical engineering summit pairing clinical keynotes, a student hardware expo, CV review clinics, and direct career tables with Egyptian and regional medtech teams.",
-      dateLabel: "Mar 14, 2027",
-      timeLabel: "10:00 AM - 6:30 PM (Cairo Time)",
-      venue: "Cairo University Faculty of Engineering Auditorium, Giza",
+        "Our annual flagship summit co-hosted with the Systems & Biomedical Engineering (SBME) Department, featuring industry keynotes, panel discussions, hands-on workshops, 1-on-1 CV reviews, and partner booths.",
+      dateLabel: "Fall 2027",
+      timeLabel: "Full-Day Summit (Cairo Time)",
+      venue: "Faculty of Engineering, Cairo University, Giza",
       locationUrl:
         "https://maps.google.com/?q=Faculty+of+Engineering+Cairo+University",
       platformEventSlug: "cubes-2027",
       coverImage: await img({
         src: "/images/events-cubes-keynote.jpg",
-        alt: "Keynote speaker presenting biomedical waveforms on stage inside a deep navy university auditorium",
+        alt: "Keynote speaker presenting biomedical waveforms on stage inside a university auditorium",
         objectPosition: "68% 45%",
       }),
       headerImage: await img({
         src: "/images/events-cubes-keynote.jpg",
-        alt: "Keynote speaker presenting biomedical waveforms inside a Cairo University summit auditorium",
+        alt: "Keynote speaker presenting biomedical waveforms on stage inside a Cairo University auditorium",
         objectPosition: "68% 45%",
       }),
       logo: await img({
@@ -822,217 +773,102 @@ async function buildDocuments(uploader: AssetUploader) {
       sections: [
         {
           _type: "overviewBlock",
-          _key: "cubes-overview",
+          _key: "cubes27-overview",
           heading: "About this event",
           paragraphs: [
-            "The Cairo University Biomedical Engineering Summit (CUBES) is IEEE EMBS CUSB's flagship annual gathering. Every spring, students from Cairo University and visiting Egyptian engineering faculties step into the grand auditorium to hear how medical devices, clinical software, and hospital infrastructure operate beyond textbooks.",
-            "Alongside main stage keynotes, chapter committees open live demonstration booths featuring working EMG prosthetic arms, ECG arrhythmia classifiers, Unity rehabilitation games, and hospital planning models. Attendees can also reserve 1-on-1 CV review clinics and lab walkthroughs through the registration portal.",
+            "The Cairo University Biomedical Engineering Summit (CUBES) is the annual flagship gathering co-organized by the Department of Systems and Biomedical Engineering (SBME) and IEEE EMBS Cairo University Student Branch.",
+            "Building on the momentum of CUBES 2026, CUBES 2027 will bring students, researchers, hospital specialists, and medical technology leaders back to Cairo University for a full day of technical talks, honest career panels, practical workshops, 1-on-1 CV clinics, and company booths.",
           ],
           showHighlights: true,
-          highlightsHeading: "Highlights",
+          highlightsHeading: "What to expect",
           highlights: [
             {
               _type: "eventHighlight",
-              _key: "keynotes",
-              title: "Clinical and industry keynotes",
+              _key: "keynotes-panels",
+              title: "Industry keynotes & panels",
               description:
-                "Practicing physicians, hospital biomedical engineers, and R&D leads unpack real deployment bottlenecks rather than marketing slides.",
+                "Candid conversations with medical imaging executives, R&D leads, startup founders, and SBME faculty.",
             },
             {
               _type: "eventHighlight",
-              _key: "expo",
-              title: "Student hardware and software expo",
+              _key: "workshops-clinics",
+              title: "Hands-on workshops & CV clinics",
               description:
-                "Committees demo live prototypes on the exhibition floor so attendees can test sensors, inspect PCBs, and ask builders how each system works.",
+                "Practical technical sessions paired with 1-on-1 CV and portfolio reviews led by industry engineers.",
             },
             {
               _type: "eventHighlight",
-              _key: "careers",
-              title: "Medtech career and CV clinics",
+              _key: "partner-booths",
+              title: "Medtech booths & networking",
               description:
-                "Partner companies and alumni host bookable CV reviews, internship briefings, and candid career Q&A sessions throughout the afternoon.",
-            },
-          ],
-        },
-        {
-          _type: "galleryBlock",
-          _key: "cubes-gallery",
-          heading: "Event gallery",
-          subtitle:
-            "Highlights from recent CUBES editions and student exhibition booths across Cairo University.",
-          photos: gallery5,
-        },
-        {
-          _type: "agendaBlock",
-          _key: "cubes-agenda",
-          heading: "Agenda",
-          subtitle: "Session times are listed in Cairo local time.",
-          items: [
-            {
-              _type: "agendaItem",
-              _key: "ag-checkin",
-              time: "10:00 AM",
-              duration: "60 min",
-              title: "Registration check-in & student prototype expo doors open",
-              track: "Main Stage",
-              location: "Grand Auditorium Foyer",
-              description:
-                "Badge pickup, QR check-in, and early access to committee hardware and software booths.",
-            },
-            {
-              _type: "agendaItem",
-              _key: "ag-keynote",
-              time: "11:00 AM",
-              duration: "50 min",
-              title:
-                "AI-assisted radiology workflows inside Egyptian university hospitals",
-              track: "Main Stage",
-              speaker: "SBME Faculty Keynote",
-              location: "Grand Auditorium",
-              description:
-                "How diagnostic models move from clean benchmark datasets into real clinical PACS infrastructure.",
-            },
-            {
-              _type: "agendaItem",
-              _key: "ag-cv",
-              time: "12:30 PM",
-              duration: "90 min",
-              title: "1-on-1 Biomedical CV & Portfolio Clinic",
-              track: "Career Track",
-              speaker: "Partner Industry Mentors",
-              location: "Seminar Wing, Room 204",
-              description:
-                "Bookable 15-minute review slots covering internships, research CVs, and clinical engineering portfolios.",
-            },
-            {
-              _type: "agendaItem",
-              _key: "ag-emg",
-              time: "1:00 PM",
-              duration: "60 min",
-              title: "Prosthetic EMG Hardware Bench Walkthrough",
-              track: "Lab Floor",
-              speaker: "Robotics & Automation Squad",
-              location: "Exhibition Bay B",
-              description:
-                "Live inspection of forearm electrode placement, analog front-ends, real-time filtering, and tendon actuation.",
-            },
-            {
-              _type: "agendaItem",
-              _key: "ag-panel",
-              time: "2:45 PM",
-              duration: "60 min",
-              title: "Clinical engineering vs. biomedical R&D career panel",
-              track: "Main Stage",
-              speaker: "Industry & Alumni Panelists",
-              location: "Grand Auditorium",
-              description:
-                "Honest comparison of hospital field engineering, medical device R&D, and postgraduate tracks.",
-            },
-            {
-              _type: "agendaItem",
-              _key: "ag-closing",
-              time: "4:30 PM",
-              duration: "45 min",
-              title: "Student prototype awards & closing remarks",
-              track: "Main Stage",
-              location: "Grand Auditorium",
-              description:
-                "Faculty recognition of standout undergraduate prototypes and group chapter photo.",
+                "Direct access to Egyptian and regional healthcare technology companies, startups, and alumni mentors.",
             },
           ],
         },
         {
           _type: "sessionsBlock",
-          _key: "cubes-sessions",
+          _key: "cubes27-sessions",
           heading: "Sessions & Workshops",
           openSubtitle:
-            "Reserve individual workshop or clinic seats after completing event registration.",
-          closedSubtitle: "Session booking is currently closed.",
-        },
-        {
-          _type: "speakersBlock",
-          _key: "cubes-speakers",
-          heading: "Featured speakers",
-          speakers: [
-            {
-              _type: "eventSpeaker",
-              _key: "speaker-1",
-              name: "SBME Faculty Speaker",
-              title: "Professor of Biomedical Engineering",
-              organization: "SBME Department, Cairo University",
-            },
-            {
-              _type: "eventSpeaker",
-              _key: "speaker-2",
-              name: "Clinical Imaging Specialist",
-              title: "Senior Clinical Imaging Engineer",
-              organization: "Regional Medical Technology Partner",
-            },
-            {
-              _type: "eventSpeaker",
-              _key: "speaker-3",
-              name: "Biomedical Robotics Lead",
-              title: "Lead Embedded Systems Engineer",
-              organization: "Biomedical Robotics Alumni Network",
-            },
-          ],
+            "Reserve individual workshop or CV clinic seats after completing event registration.",
+          closedSubtitle:
+            "Session booking opens once CUBES 2027 registration goes live.",
         },
         {
           _type: "sponsorsBlock",
-          _key: "cubes-sponsors",
-          heading: "Sponsors & Partners",
+          _key: "cubes27-sponsors",
+          heading: "Academic Partners",
           subtitle:
-            "Academic institutions and industry partners supporting this event.",
-          sponsors: defaultSponsors,
+            "Hosted inside Cairo University Faculty of Engineering with the SBME Department.",
+          sponsors: defaultSponsors.slice(0, 2),
         },
         {
           _type: "faqBlock",
-          _key: "cubes-faq",
+          _key: "cubes27-faq",
           heading: "Frequently asked questions",
           items: [
             {
               _type: "faqItem",
-              _key: "faq-open",
-              question: "Who can attend CUBES Summit?",
+              _key: "faq-27-who",
+              question: "Who can attend CUBES 2027?",
               answer:
-                "Registration is open to Cairo University undergraduates as well as biomedical, electrical, and computer engineering students from other Egyptian universities.",
+                "CUBES welcomes Cairo University students as well as biomedical, electrical, computer engineering, and healthcare students and graduates across Egypt.",
             },
             {
               _type: "faqItem",
-              _key: "faq-sessions",
-              question: "How do I book CV clinics or lab walkthroughs?",
+              _key: "faq-27-updates",
+              question: "When will the speaker lineup and registration open?",
               answer:
-                "Complete main event registration on the Member Portal first. Once your ticket is confirmed, you can reserve individual session slots directly from your ticket page.",
+                "Speaker announcements, workshop tracks, and registration dates will be published here and across our official social channels ahead of the summit.",
             },
           ],
         },
       ],
     },
     {
-      _id: "event-clinical-imaging-seminar",
+      _id: "event-smartx",
       _type: "event",
-      title: "Clinical Imaging & Hospital Safety Seminar",
-      slug: slugField("clinical-imaging-seminar"),
-      status: "upcoming",
-      startDate: "2027-02-20",
-      format: "Clinical Talk",
+      title: "SMARTX",
+      slug: slugField("smartx"),
+      status: "past",
+      startDate: "2026-09-29",
+      format: "Innovation Challenge",
       tagline:
-        "Inside real MRI suites, preventive maintenance schedules, and clinical fault diagnostics across Cairo hospitals.",
+        "A hands-on industry and healthcare innovation challenge hosted with ITIDA and EME Labs around one simple goal: build what matters.",
       summary:
-        "Visiting hospital field engineers walk through MRI room shielding, calibration workflows, and patient-monitor electrical safety audits.",
-      dateLabel: "Feb 20, 2027",
-      timeLabel: "11:00 AM - 3:00 PM (Cairo Time)",
-      venue: "SBME Seminar Hall, Cairo University",
-      platformEventSlug: "clinical-imaging-seminar",
+        "Brought 20 selected teams across Industrial Solutions and Healthcare Solutions through technical and business mentorship to live Showcase Day pitches for 60,000 EGP in prizes.",
+      dateLabel: "Sep 29, 2026",
+      timeLabel: "Showcase Day (Cairo Time)",
+      venue: "EME Innovation Labs, Creativa Giza",
       coverImage: await img({
-        src: "/images/embs-m-medicine.jpg",
-        alt: "Clinical MRI scanner room and diagnostic patient monitor console",
-        objectPosition: "50% 45%",
+        src: "/images/activities-electronics-bench.jpg",
+        alt: "Biomedical and electronics prototyping bench with oscilloscope and circuit board",
+        objectPosition: "50% 50%",
       }),
       headerImage: await img({
-        src: "/images/embs-m-medicine.jpg",
-        alt: "Hospital MRI scanner room and diagnostic patient monitor",
-        objectPosition: "50% 45%",
+        src: "/images/activities-electronics-bench.jpg",
+        alt: "Electronics engineering workbench with oscilloscope and hardware prototype",
+        objectPosition: "50% 50%",
       }),
       logo: await img({
         src: "/ieee-embs-logo.png",
@@ -1041,386 +877,105 @@ async function buildDocuments(uploader: AssetUploader) {
       accentColor: "#009ca6",
       showBackLink: true,
       showLogo: true,
-      showRegistration: true,
-      showLogistics: true,
-      sections: [
-        {
-          _type: "overviewBlock",
-          _key: "imaging-overview",
-          heading: "About this event",
-          paragraphs: [
-            "Hosted in collaboration with the Medical Equipment and Planning committee, this seminar gives undergraduates a realistic view of clinical engineering inside busy Egyptian hospitals.",
-            "Speakers walk through real site-planning drawings, RF shielding checklists, and preventive calibration case studies before opening the floor for student Q&A.",
-          ],
-          showHighlights: true,
-          highlightsHeading: "Highlights",
-          highlights: [
-            {
-              _type: "eventHighlight",
-              _key: "site-planning",
-              title: "MRI suite site planning",
-              description:
-                "How structural, cryogenic, and RF shielding requirements shape real hospital floor plans for 1.5T and 3T scanners.",
-            },
-            {
-              _type: "eventHighlight",
-              _key: "safety-audits",
-              title: "Electrical safety & calibration",
-              description:
-                "Practical walkthrough of IEC leakage-current limits, patient monitor alarm testing, and maintenance logs.",
-            },
-          ],
-        },
-        {
-          _type: "galleryBlock",
-          _key: "imaging-gallery",
-          heading: "Event gallery",
-          subtitle:
-            "Preview snapshots from hospital imaging walkthroughs and calibration bench demos.",
-          photos: [
-            {
-              _key: "img-gal-1",
-              ...(await img({
-                src: "/images/embs-m-medicine.jpg",
-                alt: "Hospital MRI scanner suite inspected during clinical engineering walkthroughs",
-                caption: "1.5T and 3T MRI suite shielding and layout walkthrough",
-                objectPosition: "50% 45%",
-              })),
-            },
-            {
-              _key: "img-gal-2",
-              ...(await img({
-                src: "/images/activities-electronics-bench.jpg",
-                alt: "Oscilloscope and calibration bench used for patient-monitor electrical safety testing",
-                caption: "Electrical safety and signal calibration bench setup",
-                objectPosition: "50% 50%",
-              })),
-            },
-          ],
-        },
-        {
-          _type: "agendaBlock",
-          _key: "imaging-agenda",
-          heading: "Agenda",
-          subtitle: "Session times are listed in Cairo local time.",
-          items: [
-            {
-              _type: "agendaItem",
-              _key: "img-1",
-              time: "11:00 AM",
-              duration: "60 min",
-              title: "MRI room shielding and hospital installation constraints",
-              speaker: "Visiting Field Service Engineer",
-              location: "SBME Seminar Hall",
-              description:
-                "Reviewing architectural drawings, quench pipe routing, and fringe-field safety zones.",
-            },
-            {
-              _type: "agendaItem",
-              _key: "img-2",
-              time: "12:30 PM",
-              duration: "60 min",
-              title:
-                "Live walkthrough of patient monitor calibration and safety checks",
-              location: "SBME Seminar Hall",
-              description:
-                "Hands-on demonstration of alarm verification and electrical leakage testing.",
-            },
-            {
-              _type: "agendaItem",
-              _key: "img-3",
-              time: "2:00 PM",
-              duration: "45 min",
-              title: "Open Q&A with visiting hospital biomedical engineers",
-              location: "SBME Seminar Hall",
-            },
-          ],
-        },
-        {
-          _type: "speakersBlock",
-          _key: "imaging-speakers",
-          heading: "Featured speakers",
-          speakers: [
-            {
-              _type: "eventSpeaker",
-              _key: "imaging-speaker-1",
-              name: "Field Service Engineering Guest",
-              title: "Senior Field Service Engineer",
-              organization: "Cairo Diagnostic Imaging Center",
-            },
-          ],
-        },
-        {
-          _type: "sponsorsBlock",
-          _key: "imaging-sponsors",
-          heading: "Sponsors & Partners",
-          subtitle:
-            "Academic institutions and industry partners supporting this event.",
-          sponsors: defaultSponsors.slice(0, 2),
-        },
-      ],
-    },
-    {
-      _id: "event-prototype-demo-day",
-      _type: "event",
-      title: "Mid-Season Prototype Demo Day",
-      slug: slugField("prototype-demo-day"),
-      status: "upcoming",
-      startDate: "2027-01-28",
-      format: "Exhibition",
-      tagline:
-        "Open faculty bench testing where technical committees put early hardware and software builds under peer review.",
-      summary:
-        "Technical committees set up working benches for open faculty and peer testing ahead of spring exhibitions and regional student competitions.",
-      dateLabel: "Jan 28, 2027",
-      timeLabel: "12:00 PM - 5:00 PM (Cairo Time)",
-      venue: "Engineering Faculty Courtyard & Lab Wing",
-      platformEventSlug: "prototype-demo-day",
-      coverImage: await img({
-        src: "/images/activities-electronics-bench.jpg",
-        alt: "Biomedical engineering bench with oscilloscope displaying an ECG waveform next to a PCB and breadboard",
-        objectPosition: "50% 50%",
-      }),
-      headerImage: await img({
-        src: "/images/activities-electronics-bench.jpg",
-        alt: "Biomedical engineering bench with oscilloscope and PCB",
-        objectPosition: "50% 50%",
-      }),
-      logo: await img({
-        src: "/ieee-embs-logo.png",
-        alt: "IEEE EMBS Cairo University logo",
-      }),
-      accentColor: "#00629b",
-      showBackLink: true,
-      showLogo: true,
-      showRegistration: true,
-      showLogistics: true,
-      sections: [
-        {
-          _type: "overviewBlock",
-          _key: "demo-overview",
-          heading: "About this event",
-          paragraphs: [
-            "Mid-Season Prototype Demo Day pushes every technical team to move code and circuits off personal laptops and onto a public bench.",
-            "Visiting SBME faculty and senior alumni inspect wiring, test real-time latency, and give structured feedback while there is still time to iterate before spring.",
-          ],
-          showHighlights: true,
-          highlightsHeading: "Highlights",
-          highlights: [
-            {
-              _type: "eventHighlight",
-              _key: "hardware-benches",
-              title: "Live hardware stress tests",
-              description:
-                "Robotics and Automation squads run real sensor-to-actuator trials under unfamiliar test subjects.",
-            },
-            {
-              _type: "eventHighlight",
-              _key: "ml-critique",
-              title: "Model & interface reviews",
-              description:
-                "AI, Web, and Game Development teams present live demos and receive architecture feedback from alumni engineers.",
-            },
-          ],
-        },
-        {
-          _type: "agendaBlock",
-          _key: "demo-agenda",
-          heading: "Agenda",
-          subtitle: "Session times are listed in Cairo local time.",
-          items: [
-            {
-              _type: "agendaItem",
-              _key: "demo-1",
-              time: "12:00 PM",
-              duration: "90 min",
-              title: "Bench setup and oscilloscope verification checks",
-              location: "Lab Wing",
-            },
-            {
-              _type: "agendaItem",
-              _key: "demo-2",
-              time: "1:30 PM",
-              duration: "120 min",
-              title: "Open walkthrough for students and faculty advisors",
-              location: "Faculty Courtyard",
-            },
-            {
-              _type: "agendaItem",
-              _key: "demo-3",
-              time: "3:30 PM",
-              duration: "90 min",
-              title: "Structured critique rounds with R&D and alumni mentors",
-              location: "Lab Wing",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      _id: "event-season-26-opening",
-      _type: "event",
-      title: "Season 26/27 Opening Ceremony",
-      slug: slugField("season-26-opening"),
-      status: "past",
-      startDate: "2026-10-18",
-      format: "Chapter Launch",
-      tagline:
-        "Launching the academic year with chapter committees, live project booths, and incoming member orientation.",
-      summary:
-        "Kicked off the academic year with track introductions from committee heads, alumni spotlights, and live Q&A booths for prospective members.",
-      dateLabel: "Oct 18, 2026",
-      timeLabel: "1:00 PM - 5:00 PM (Cairo Time)",
-      venue: "Cairo University Faculty of Engineering",
-      coverImage: await img({
-        src: "/images/about-campus-engineering.jpg",
-        alt: "Cairo University engineering students discussing notebooks and breadboards outside a sandstone faculty hall",
-        objectPosition: "50% 42%",
-      }),
-      headerImage: await img({
-        src: "/images/about-campus-engineering.jpg",
-        alt: "Engineering students collaborating on Cairo University steps",
-        objectPosition: "50% 42%",
-      }),
-      logo: await img({
-        src: "/ieee-embs-logo.png",
-        alt: "IEEE EMBS Cairo University logo",
-      }),
-      accentColor: "#772583",
-      showBackLink: true,
-      showLogo: true,
       showRegistration: false,
       showLogistics: true,
       sections: [
         {
           _type: "overviewBlock",
-          _key: "opening-overview",
+          _key: "smartx-overview",
           heading: "Event recap",
           paragraphs: [
-            "The Season 26/27 Opening Ceremony welcomed incoming undergraduates into the chapter with live demonstrations from every Technical, Creative, and Operations committee.",
-            "Students toured prototype tables, spoke directly with committee directors, and learned how weekly workshops connect to graduation-level biomedical projects.",
+            "SMARTX was hosted by IEEE EMBS Cairo University in collaboration with ITIDA and Egypt Makes Electronics (EME) Labs at Creativa Giza. Built around the idea of turning real engineering problems into tangible prototypes, the challenge ran across two tracks: Industrial Solutions and Healthcare Solutions.",
+            "Twenty selected teams—including university students, developers, graduation project teams, and early-stage startups—worked through intensive technical and business mentorship before stepping onto the Showcase Day stage on September 29 to pitch and demo live prototypes in front of industry judges.",
+            "Six winning teams took home a share of 60,000 EGP in prizes, with support from ITIDA, EME Labs, Creativa, and Origin Integrated Systems.",
           ],
           showHighlights: true,
-          highlightsHeading: "Highlights",
+          highlightsHeading: "By the numbers",
           highlights: [
             {
               _type: "eventHighlight",
-              _key: "roadmap",
-              title: "Committee showcase",
+              _key: "smartx-tracks",
+              title: "Two applied tracks",
               description:
-                "Interactive booths where prospective members tried out hardware kits, design collateral, and web tools built in prior seasons.",
-            },
-          ],
-        },
-        {
-          _type: "galleryBlock",
-          _key: "opening-gallery",
-          heading: "Event gallery",
-          photos: [
-            {
-              _key: "op-1",
-              ...(await img({
-                src: "/images/about-campus-engineering.jpg",
-                alt: "Students reviewing laptops and circuit notebooks outside the engineering faculty hall",
-                caption: "Committee booths outside the engineering building",
-                objectPosition: "50% 42%",
-              })),
+                "Teams tackled practical engineering briefs across Industrial Solutions and Healthcare Solutions.",
             },
             {
-              _key: "op-2",
-              ...(await img({
-                src: "/images/polaroid-committees.jpg",
-                alt: "Incoming members reviewing ECG diagrams and code with committee mentors",
-                caption: "Technical track Q&A table with incoming freshmen",
-                objectPosition: "50% 42%",
-              })),
+              _type: "eventHighlight",
+              _key: "smartx-teams",
+              title: "20 mentored teams",
+              description:
+                "Selected student teams, graduation projects, and early-stage builders received both technical and business guidance.",
             },
             {
-              _key: "op-3",
-              ...(await img({
-                src: "/images/activities-electronics-bench.jpg",
-                alt: "Oscilloscope and microcontroller kit displayed for prospective members",
-                caption: "Live electronics bench demo prepared by hardware committees",
-                objectPosition: "50% 50%",
-              })),
-            },
-            {
-              _key: "op-4",
-              ...(await img({
-                src: "/images/embs-s-society.webp",
-                alt: "IEEE EMBS Cairo University chapter members gathered together",
-                caption: "Chapter group photo closing out opening day",
-                objectPosition: "50% 42%",
-              })),
+              _type: "eventHighlight",
+              _key: "smartx-prizes",
+              title: "60,000 EGP across 6 winners",
+              description:
+                "Finalists demonstrated working prototypes live on Showcase Day in front of industry judges at EME Innovation Labs.",
             },
           ],
         },
         {
           _type: "agendaBlock",
-          _key: "opening-agenda",
-          heading: "Agenda",
-          subtitle: "Session times are listed in Cairo local time.",
+          _key: "smartx-agenda",
+          heading: "Program journey",
           items: [
             {
               _type: "agendaItem",
-              _key: "open-1",
-              time: "1:00 PM",
-              duration: "60 min",
-              title: "Welcome address and chapter roadmap",
-              location: "Main Lecture Hall",
+              _key: "sx-1",
+              time: "Phase 1",
+              title: "Team selection across Industrial & Healthcare tracks",
+              location: "20 Selected Teams",
+              description:
+                "Applications screened for engineering feasibility and real-world impact across both challenge tracks.",
             },
             {
               _type: "agendaItem",
-              _key: "open-2",
-              time: "2:30 PM",
-              duration: "90 min",
-              title:
-                "Committee booth tour across Technical, Creative, and Operations tracks",
-              location: "Faculty Courtyard",
+              _key: "sx-2",
+              time: "Phase 2",
+              title: "Technical & business mentorship sprints",
+              location: "EME Innovation Labs",
+              description:
+                "Teams refined hardware/software architectures, validated clinical or industrial use cases, and prepared live demos.",
             },
             {
               _type: "agendaItem",
-              _key: "open-3",
-              time: "4:00 PM",
-              duration: "60 min",
-              title: "Recruitment Q&A and onboarding sign-ups",
-              location: "Faculty Courtyard",
+              _key: "sx-3",
+              time: "Sep 29",
+              title: "Showcase Day pitches, live demos & awards",
+              location: "Creativa Giza",
+              description:
+                "Finalists pitched and demonstrated working prototypes to industry judges, awarding 60,000 EGP across 6 winning teams.",
             },
           ],
-        },
-        {
-          _type: "sponsorsBlock",
-          _key: "opening-sponsors",
-          heading: "Sponsors & Partners",
-          subtitle:
-            "Academic institutions and industry partners supporting this event.",
-          sponsors: defaultSponsors.slice(0, 2),
         },
       ],
     },
     {
       _id: "event-cubes-2026",
       _type: "event",
-      title: "CUBES Summit 2026 Archive",
+      title: "CUBES 2026",
       slug: slugField("cubes-2026"),
       status: "past",
-      startDate: "2026-03-22",
+      startDate: "2026-09-19",
       format: "Flagship Summit",
       tagline:
-        "Preserved highlights, photo gallery, and program archive from our 2026 flagship biomedical engineering summit.",
+        "Cairo University Biomedical Engineering Summit—a full day of keynotes, panels, LLMs/Agents workshop, 1-on-1 CV reviews, and industry booths.",
       summary:
-        "Brought together over 600 biomedical engineering students, hospital specialists, and medtech sponsors across two keynote tracks and a student exhibition floor.",
-      dateLabel: "Mar 22, 2026",
-      timeLabel: "Full-Day Archive",
-      venue: "Cairo University Grand Hall",
+        "Co-organized by the SBME Department and IEEE EMBS CUSB, featuring 4 main-stage panels, career and startup talks, an LLMs/Agents workshop, 1-on-1 CV review clinics, and medtech partner booths.",
+      dateLabel: "Sep 19, 2026",
+      timeLabel: "9:00 AM - 4:40 PM (Cairo Time)",
+      venue: "Faculty of Engineering, Cairo University, Giza",
+      locationUrl:
+        "https://maps.google.com/?q=Faculty+of+Engineering+Cairo+University",
       coverImage: await img({
         src: "/images/polaroid-events.jpg",
-        alt: "Students seated across a packed Cairo University summit auditorium during CUBES",
+        alt: "Students seated across a packed Cairo University auditorium during CUBES 2026",
         objectPosition: "50% 45%",
       }),
       headerImage: await img({
         src: "/images/polaroid-events.jpg",
-        alt: "Packed Cairo University auditorium during CUBES 2026",
+        alt: "Packed Cairo University auditorium during CUBES 2026 biomedical engineering summit",
         objectPosition: "50% 45%",
       }),
       logo: await img({
@@ -1438,25 +993,33 @@ async function buildDocuments(uploader: AssetUploader) {
           _key: "c26-overview",
           heading: "Event recap",
           paragraphs: [
-            "CUBES Summit 2026 filled Cairo University Grand Hall for a full day of talks spanning clinical biosignals, prosthetics, hospital IT, and medical device startups.",
-            "Twenty undergraduate prototype teams exhibited live demos judged by SBME faculty alongside sponsor networking tables for summer internships.",
+            "Held on September 19, 2026 at the Faculty of Engineering, Cairo University, CUBES 2026 was co-organized by the Department of Systems and Biomedical Engineering (SBME) and IEEE EMBS Cairo University Student Branch.",
+            "Across a packed full-day schedule, attendees heard from medical imaging leaders, R&D directors, startup founders, mental health counselors, and SBME faculty across four main-stage panels—covering Inside the R&D Lab, How to Ensure AI Doesn't Go Wrong, Reading Between the Pixels: Medical Imaging, and Biomedical Engineering: From Innovation to Sustainable Impact.",
+            "Alongside the main stage, students joined the two-hour hands-on LLMs/Agents in Practice workshop, booked 1-on-1 CV review clinics, and met industry booths from EZZ Medical, Medical Jobs, BM-Egypt, DigiTAAM, Nebras, and Silver Sponsor GESCA, with refreshments supported by Frozy Fruit, Fox, and Frita.",
           ],
           showHighlights: true,
-          highlightsHeading: "Highlights",
+          highlightsHeading: "Summit highlights",
           highlights: [
             {
               _type: "eventHighlight",
-              _key: "archive-expo",
-              title: "Twenty student prototypes on display",
+              _key: "c26-panels",
+              title: "Four main-stage industry panels",
               description:
-                "Undergraduate teams presented functional biomedical hardware and diagnostic software developed across the season.",
+                "Deep dives on R&D labs, trustworthy medical AI, diagnostic imaging systems, and scaling biomedical innovation.",
             },
             {
               _type: "eventHighlight",
-              _key: "archive-talks",
-              title: "Six clinical and industry keynotes",
+              _key: "c26-workshop",
+              title: "LLMs/Agents workshop & CV clinics",
               description:
-                "Hospital engineers, researchers, and alumni speakers addressed over 600 attendees across two auditorium tracks.",
+                "A two-hour practical AI agents workshop led by Eng. Mohamed Ibrahim alongside 1-on-1 CV review clinics.",
+            },
+            {
+              _type: "eventHighlight",
+              _key: "c26-sponsors",
+              title: "Medtech sponsor & career booths",
+              description:
+                "Sponsored by EZZ Medical, Medical Jobs, BM-Egypt, DigiTAAM, Nebras, and GESCA, with catering from Frozy Fruit, Fox, and Frita.",
             },
           ],
         },
@@ -1464,51 +1027,376 @@ async function buildDocuments(uploader: AssetUploader) {
           _type: "galleryBlock",
           _key: "c26-gallery",
           heading: "Event gallery",
-          photos: gallery10,
+          subtitle:
+            "Highlights from CUBES 2026 at Cairo University Faculty of Engineering.",
+          photos: cubes2026Gallery,
         },
         {
           _type: "agendaBlock",
           _key: "c26-agenda",
-          heading: "Agenda",
-          subtitle: "Session times are listed in Cairo local time.",
+          heading: "Full program",
+          subtitle: "Official CUBES 2026 schedule (Cairo local time).",
           items: [
             {
               _type: "agendaItem",
-              _key: "c26-1",
-              time: "10:30 AM",
+              _key: "c26-reg",
+              time: "09:00 AM",
+              duration: "60 min",
+              title: "CUBES Registration",
+              track: "Main Stage",
+              location: "Faculty of Engineering Foyer",
+            },
+            {
+              _type: "agendaItem",
+              _key: "c26-open",
+              time: "10:00 AM",
+              duration: "20 min",
+              title: "CUBES Opening",
+              track: "Main Stage",
+              speaker: "Dr. Ahmed M. Ehab Mahmoud & Dr. Eman Ayman",
+              location: "Main Hall",
+              description:
+                "Opening remarks from SBME Department Chair and IEEE EMBS CUSB Faculty Advisor.",
+            },
+            {
+              _type: "agendaItem",
+              _key: "c26-colors",
+              time: "10:25 AM",
+              duration: "25 min",
+              title:
+                "True Colors of Personalities and Their Impact on Biomedical Engineers' Career",
+              track: "Main Stage",
+              speaker: "Dr. Sherif Rashed",
+              location: "Main Hall",
+            },
+            {
+              _type: "agendaItem",
+              _key: "c26-startup",
+              time: "10:55 AM",
+              duration: "25 min",
+              title: "When and How to Build a Startup",
+              track: "Main Stage",
+              speaker: "Eng. Ramzy Mohamed",
+              location: "Main Hall",
+            },
+            {
+              _type: "agendaItem",
+              _key: "c26-rd",
+              time: "11:40 AM",
+              duration: "45 min",
+              title: "Panel — Inside the R&D Lab",
+              track: "Main Stage",
+              speaker:
+                "Dr. Ahmed M. Ehab Mahmoud, Dr. Aliaa Rehan, Dr. Gina El-Feky & Dr. Thanaa Mohannad",
+              location: "Main Hall",
+            },
+            {
+              _type: "agendaItem",
+              _key: "c26-stress",
+              time: "12:30 PM",
+              duration: "30 min",
+              title: "We've Got This: Confidence & Stress",
+              track: "Main Stage",
+              speaker: "Ms. Salma Akl",
+              location: "Main Hall",
+            },
+            {
+              _type: "agendaItem",
+              _key: "c26-balance",
+              time: "01:00 PM",
+              duration: "30 min",
+              title: "Your Journey: Finding Your Balance",
+              track: "Main Stage",
+              speaker: "Dr. Samah El-Shafei Tantawy",
+              location: "Main Hall",
+            },
+            {
+              _type: "agendaItem",
+              _key: "c26-llm",
+              time: "02:00 PM",
               duration: "120 min",
               title:
-                "Clinical and industry keynotes across two parallel tracks",
+                "Workshop — LLMs/Agents in Practice & 1-on-1 CV Review Clinics",
+              track: "Workshops",
+              speaker: "Eng. Mohamed Ibrahim & Industry Reviewers",
+              location: "Workshop Rooms",
+              description:
+                "Hands-on technical workshop on practical LLM agent workflows running alongside bookable 1-on-1 CV review clinics.",
+            },
+            {
+              _type: "agendaItem",
+              _key: "c26-ai",
+              time: "02:10 PM",
+              duration: "45 min",
+              title: "Panel — How to Ensure AI Doesn't Go Wrong",
               track: "Main Stage",
-              location: "Grand Hall",
+              speaker:
+                "Dr. Inas A. Yassine, Dr. Muhammad Rushdi, Dr. Mustafa Elattar & Dr. Sherif Rashed",
+              location: "Main Hall",
             },
             {
               _type: "agendaItem",
-              _key: "c26-2",
-              time: "1:30 PM",
-              duration: "120 min",
-              title: "Student hardware and software exhibition floor",
-              track: "Expo Floor",
-              location: "Exhibition Hall",
+              _key: "c26-imaging",
+              time: "02:55 PM",
+              duration: "45 min",
+              title: "Panel — Reading Between the Pixels: Medical Imaging",
+              track: "Main Stage",
+              speaker:
+                "Dr. AbdEl Monem El-Sharkawy, Eng. Amr El Ghorab, Dr. Mohamed Haroun & Dr. Tamer Basha",
+              location: "Main Hall",
             },
             {
               _type: "agendaItem",
-              _key: "c26-3",
-              time: "3:30 PM",
-              duration: "90 min",
-              title: "Medtech sponsor internship briefings and networking",
-              track: "Career Lounge",
-              location: "Partner Lounge",
+              _key: "c26-impact",
+              time: "03:40 PM",
+              duration: "45 min",
+              title:
+                "Panel — Biomedical Engineering: From Innovation to Sustainable Impact",
+              track: "Main Stage",
+              speaker:
+                "Eng. Ahmed Al-Argawy, Eng. Ahmed Kotb, Dr. Ahmed Torki, Eng. Mohamed Elnoby Awad & Dr. Sherif Hamdy Ahmed ElGohary",
+              location: "Main Hall",
+            },
+            {
+              _type: "agendaItem",
+              _key: "c26-close",
+              time: "04:25 PM",
+              duration: "15 min",
+              title: "Closing Remarks",
+              track: "Main Stage",
+              location: "Main Hall",
+            },
+          ],
+        },
+        {
+          _type: "speakersBlock",
+          _key: "c26-speakers",
+          heading: "Featured speakers",
+          speakers: [
+            {
+              _type: "eventSpeaker",
+              _key: "sp-ahmed-ehab",
+              name: "Dr. Ahmed M. Ehab Mahmoud",
+              title: "Professor & Chair, SBME Department",
+              organization: "Cairo University",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-eman-ayman",
+              name: "Dr. Eman Ayman",
+              title: "Assistant Professor & IEEE EMBS CUSB Advisor",
+              organization: "SBME, Cairo University",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-sherif-rashed",
+              name: "Dr. Sherif Rashed",
+              title: "C-Suite MedTech Leader",
+              organization: "Medical Imaging & Image-Guided Therapy",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-mohamed-haroun",
+              name: "Dr. Mohamed Haroun",
+              title: "General Manager, Africa",
+              organization: "GE HealthCare",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-amr-elghorab",
+              name: "Eng. Amr El Ghorab",
+              title: "Head of Service",
+              organization: "Siemens Healthineers",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-ramzy-mohamed",
+              name: "Eng. Ramzy Mohamed",
+              title: "Co-Founder & VP of Operations",
+              organization: "i'SUPPLY",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-mustafa-elattar",
+              name: "Dr. Mustafa Elattar",
+              title: "Faculty & CTO",
+              organization: "Nile University / RAMYRO Inc.",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-gina-elfeky",
+              name: "Dr. Gina El-Feky",
+              title: "Former President",
+              organization:
+                "Academy of Scientific Research & Technology (ASRT)",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-thanaa-mohannad",
+              name: "Dr. Thanaa Mohannad",
+              title: "Co-Founder & CEO",
+              organization: "DigiTAAM",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-ahmed-kotb",
+              name: "Eng. Ahmed Kotb",
+              title: "IGT EMEA Leader",
+              organization: "Philips",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-ahmed-torki",
+              name: "Dr. Ahmed Torki",
+              title: "Vice Chairman & Co-Founder",
+              organization: "EBMES",
+            },
+            {
+              _type: "eventSpeaker",
+              _key: "sp-mohamed-ibrahim",
+              name: "Eng. Mohamed Ibrahim",
+              title: "Graduate Research Assistant & Workshop Lead",
+              organization: "The American University in Cairo (AUC)",
             },
           ],
         },
         {
           _type: "sponsorsBlock",
           _key: "c26-sponsors",
-          heading: "Sponsors & Partners",
+          heading: "Partners & Sponsors",
           subtitle:
-            "Academic institutions and industry partners supporting this event.",
+            "Supported by Cairo University, SBME Department, Silver Sponsor GESCA, EZZ Medical, Medical Jobs, BM-Egypt, DigiTAAM, and Nebras.",
           sponsors: defaultSponsors,
+        },
+      ],
+    },
+    {
+      _id: "event-bioconnect",
+      _type: "event",
+      title: "BioConnect 2026",
+      slug: slugField("bioconnect"),
+      status: "past",
+      startDate: "2026-04-24",
+      format: "Inter-Chapter Meetup",
+      tagline:
+        "A cross-chapter meetup uniting IEEE EMBS officers and biomedical engineering student groups across Egypt.",
+      summary:
+        "Hosted by IEEE EMBS CUSB to bring together officers from IEEE EMBS chapters and biomedical engineering & bioinformatics student groups to share activities, swap lessons learned, and plan joint collaborations.",
+      dateLabel: "Apr 24, 2026",
+      timeLabel: "Officer Meetup (Cairo Time)",
+      venue: "Cozy Hive Workspace, Cairo",
+      coverImage: await img({
+        src: "/images/about-campus-engineering.jpg",
+        alt: "Biomedical engineering student leaders sharing chapter notes and plans",
+        objectPosition: "50% 42%",
+      }),
+      headerImage: await img({
+        src: "/images/about-campus-engineering.jpg",
+        alt: "Biomedical engineering student officers collaborating and sharing notes",
+        objectPosition: "50% 42%",
+      }),
+      logo: await img({
+        src: "/ieee-embs-logo.png",
+        alt: "IEEE EMBS Cairo University logo",
+      }),
+      accentColor: "#772583",
+      showBackLink: true,
+      showLogo: true,
+      showRegistration: false,
+      showLogistics: true,
+      sections: [
+        {
+          _type: "overviewBlock",
+          _key: "bioconnect-overview",
+          heading: "Event recap",
+          paragraphs: [
+            "On April 24, 2026, IEEE EMBS Cairo University hosted BioConnect 2026 at Cozy Hive Workspace—a dedicated meetup bringing together officers from IEEE EMBS student chapters alongside other IEEE groups active in biomedical engineering and bioinformatics.",
+            "Chapter leaders shared what they built across the season, walked through standout workshops and events, spoke honestly about operational challenges and lessons learned, and mapped out ideas for cross-chapter collaborations across the community.",
+          ],
+          showHighlights: true,
+          highlightsHeading: "Highlights",
+          highlights: [
+            {
+              _type: "eventHighlight",
+              _key: "bc-exchange",
+              title: "Chapter experience exchange",
+              description:
+                "Officers compared workshop structures, recruitment strategies, and event formats across universities.",
+            },
+            {
+              _type: "eventHighlight",
+              _key: "bc-collab",
+              title: "Cross-chapter collaboration",
+              description:
+                "Opened direct lines between biomedical engineering and bioinformatics student groups for shared speakers and joint initiatives.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      _id: "event-ramadan-iftar",
+      _type: "event",
+      title: "Ramadan Iftar",
+      slug: slugField("ramadan-iftar"),
+      status: "past",
+      startDate: "2026-03-10",
+      format: "Community Gathering",
+      tagline:
+        "Iftar tastes better with your department—bringing SBME students, professors, and teaching assistants around one table.",
+      summary:
+        "Gathered students, professors, and teaching assistants from the Systems and Biomedical Engineering Department for Ramadan Iftar at the Faculty of Engineering, complete with group games and live Arabic calligraphy keepsakes.",
+      dateLabel: "Mar 10, 2026",
+      timeLabel: "Maghrib Gathering (Cairo Time)",
+      venue: "Faculty of Engineering, Cairo University, Giza",
+      locationUrl:
+        "https://maps.google.com/?q=Faculty+of+Engineering+Cairo+University",
+      coverImage: await img({
+        src: "/images/embs-s-society.webp",
+        alt: "IEEE EMBS Cairo University students and department members gathered together",
+        objectPosition: "50% 42%",
+      }),
+      headerImage: await img({
+        src: "/images/embs-s-society.webp",
+        alt: "IEEE EMBS Cairo University students and chapter family gathered together",
+        objectPosition: "50% 42%",
+      }),
+      logo: await img({
+        src: "/ieee-embs-logo.png",
+        alt: "IEEE EMBS Cairo University logo",
+      }),
+      accentColor: "#00629b",
+      showBackLink: true,
+      showLogo: true,
+      showRegistration: false,
+      showLogistics: true,
+      sections: [
+        {
+          _type: "overviewBlock",
+          _key: "iftar-overview",
+          heading: "Event recap",
+          paragraphs: [
+            "Hosted on March 10, 2026 inside the Faculty of Engineering at Cairo University, our annual Ramadan Iftar brought together students, professors, and teaching assistants from across the Systems and Biomedical Engineering (SBME) Department.",
+            "Guests arrived to prepared date bags so everyone could break fast on time together, followed by lively group games and a live Arabic calligrapher writing attendees' names as personalized keepsakes. The evening was supported by sponsors V7 and Friday Ice Cream.",
+          ],
+          showHighlights: true,
+          highlightsHeading: "Evening highlights",
+          highlights: [
+            {
+              _type: "eventHighlight",
+              _key: "iftar-dept",
+              title: "Department-wide table",
+              description:
+                "Students across years broke fast side by side with SBME professors and teaching assistants.",
+            },
+            {
+              _type: "eventHighlight",
+              _key: "iftar-activities",
+              title: "Games & Arabic calligraphy",
+              description:
+                "Group games and a live Arabic calligrapher writing personalized name keepsakes, supported by V7 and Friday Ice Cream.",
+            },
+          ],
         },
       ],
     },
@@ -1640,7 +1528,7 @@ async function buildDocuments(uploader: AssetUploader) {
         _key: "moment-cubes",
         title: "CUBES Summit",
         tag: "Events",
-        route: "/events/cubes",
+        route: "/events/cubes-2026",
         image: await img({
           src: "/images/polaroid-events.jpg",
           alt: "Students seated in a Cairo University summit auditorium",
@@ -1719,7 +1607,7 @@ async function buildDocuments(uploader: AssetUploader) {
       scope: "home-only",
       title: "CUBES Summit 2027 registration is open",
       ctaLabel: "Register now",
-      ctaHref: "/events/cubes",
+      ctaHref: "/events/cubes-2027",
       external: false,
     },
     heroCornerPromo: {
@@ -1746,7 +1634,7 @@ async function buildDocuments(uploader: AssetUploader) {
       description:
         "Reserve your seat for Cairo University's flagship biomedical engineering summit featuring clinical keynotes, student hardware booths, and CV clinics.",
       ctaLabel: "Register now",
-      ctaHref: "/events/cubes",
+      ctaHref: "/events/cubes-2027",
       external: false,
       image: await img({
         src: "/images/events-cubes-keynote.jpg",
@@ -2019,13 +1907,13 @@ async function buildDocuments(uploader: AssetUploader) {
     _type: "eventsPage",
     title: "Events",
     subtitle:
-      "Flagship summits, clinical talks, and campus prototype exhibitions hosted by IEEE EMBS Cairo University.",
+      "Flagship summits, innovation challenges, inter-chapter meetups, and community gatherings hosted by IEEE EMBS Cairo University.",
     seoTitle: "Events",
     seoDescription:
-      "Flagship biomedical engineering summits, clinical seminars, and prototype exhibitions hosted by IEEE EMBS Cairo University.",
+      "Explore CUBES 2026, CUBES 2027, SMARTX, BioConnect 2026, and Ramadan Iftar hosted by IEEE EMBS Cairo University.",
     listHeading: "Chapter events",
     listSubtitle:
-      "Open any event for the full agenda, speaker lineup, gallery, and registration details.",
+      "Open any event for the full program, speaker lineup, gallery, and recap details.",
     showStatusFilters: true,
     bottomCta: {
       _type: "ctaBanner",
@@ -2047,9 +1935,9 @@ async function buildDocuments(uploader: AssetUploader) {
     _type: "activitiesPage",
     title: "Activities",
     subtitle:
-      "How IEEE EMBS Cairo University members learn, build, and collaborate across workshops, talks, hackathons, and lab projects.",
+      "How IEEE EMBS Cairo University members learn, compete, build, and grow together across workshops, competitions, hackathons, projects, hospital visits, and chapter meetings.",
     seoDescription:
-      "Committee workshops, speaker sessions, hackathons, projects, reading circles, and hospital visits at IEEE EMBS Cairo University.",
+      "Workshops, competitions like Youth Scope, hackathons, projects, hospital visits including 57357, and internal member meetings at IEEE EMBS Cairo University.",
     banner: {
       _type: "pageBanner",
       enabled: false,
@@ -2158,16 +2046,31 @@ async function main() {
   const uploader = new AssetUploader(client);
   const groups = await buildDocuments(uploader);
 
+  const onlyArg = process.argv.find((arg) => arg.startsWith("--only="));
+  const onlySet = onlyArg
+    ? new Set(
+        onlyArg
+          .slice("--only=".length)
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      )
+    : null;
+
+  const includeGroup = (name: string) => !onlySet || onlySet.has(name);
+
   // Order matters only visually in logs; createOrReplace accepts forward refs
   // within transactions, but seeding leaf collections first is cleanest.
   const allDocs: IdentifiedSanityDocumentStub[] = [
-    ...groups.partners,
-    ...groups.boardMembers,
-    ...groups.committees,
-    ...groups.committeeTracks,
-    ...groups.activities,
-    ...groups.events,
-    ...groups.singletons,
+    ...(includeGroup("partners") ? groups.partners : []),
+    ...(includeGroup("boardMembers") ? groups.boardMembers : []),
+    ...(includeGroup("committees") ? groups.committees : []),
+    ...(includeGroup("committeeTracks") ? groups.committeeTracks : []),
+    ...(includeGroup("activities") ? groups.activities : []),
+    ...(includeGroup("events") ? groups.events : []),
+    ...groups.singletons.filter(
+      (doc) => includeGroup("singletons") || includeGroup(doc._id)
+    ),
   ];
 
   if (IS_DRY_RUN) {

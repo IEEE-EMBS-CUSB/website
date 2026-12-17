@@ -13,10 +13,12 @@ describe("Activities page", () => {
     ).toBeInTheDocument();
 
     for (const title of [
-      "Committee Workshops",
-      "Speaker Sessions",
+      "Workshops",
+      "Competitions",
       "Hackathons",
       "Projects",
+      "Hospital Visits",
+      "Internal Member Meetings",
     ]) {
       expect(
         screen.getByRole("heading", { level: 3, name: title })

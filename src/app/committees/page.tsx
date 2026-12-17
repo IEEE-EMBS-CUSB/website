@@ -73,7 +73,7 @@ export default async function CommitteesPage() {
             id={track.slug}
             aria-labelledby={`track-heading-${track.slug}`}
             className={cn(
-              "scroll-mt-[132px] border-t border-border/80 desktop:scroll-mt-[148px]",
+              "scroll-mt-[calc(132px+var(--header-promo-offset,0px))] border-t border-border/80 desktop:scroll-mt-[calc(148px+var(--header-promo-offset,0px))]",
               styles.sectionBg
             )}
           >

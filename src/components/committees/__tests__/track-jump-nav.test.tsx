@@ -2,10 +2,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TrackJumpNav } from "@/components/committees/track-jump-nav";
+import { HeaderPromoBar } from "@/components/home/header-promo-bar";
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  document.documentElement.style.removeProperty("--header-promo-offset");
 });
 
 const TRACKS = [
@@ -82,5 +84,43 @@ describe("TrackJumpNav", () => {
     expect(
       screen.getByRole("link", { name: /Operations/ })
     ).toHaveAttribute("aria-current", "location");
+  });
+
+  it("offsets sticky positioning using --header-promo-offset and clears cleanly when the announcement banner is dismissed", async () => {
+    const user = userEvent.setup();
+    render(
+      <div>
+        <HeaderPromoBar
+          promo={{
+            enabled: true,
+            scope: "sitewide",
+            title: "Member recruitment is open",
+            ctaLabel: "Apply now",
+            ctaHref: "/join",
+          }}
+        />
+        <TrackJumpNav tracks={TRACKS} />
+      </div>
+    );
+
+    const stickyContainer = screen
+      .getByRole("navigation", { name: "Committee tracks" })
+      .closest("div.sticky");
+    expect(stickyContainer?.className).toContain(
+      "top-[calc(74px+var(--header-promo-offset,0px))]"
+    );
+    expect(stickyContainer?.className).toContain(
+      "desktop:top-[calc(88px+var(--header-promo-offset,0px))]"
+    );
+
+    // Dismissing the header promo resets the CSS custom property to 0px
+    const dismissButton = screen.getByRole("button", {
+      name: /Dismiss announcement/i,
+    });
+    await user.click(dismissButton);
+
+    expect(
+      document.documentElement.style.getPropertyValue("--header-promo-offset")
+    ).toBe("0px");
   });
 });

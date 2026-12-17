@@ -139,7 +139,7 @@ describe("Home page", () => {
     const navLinks = screen.getAllByRole("link", {
       name: /CUBES Summit \(Events\)/i,
     });
-    expect(navLinks[0]).toHaveAttribute("href", "/events/cubes");
+    expect(navLinks[0]).toHaveAttribute("href", "/events/cubes-2026");
     unmount();
 
     render(
