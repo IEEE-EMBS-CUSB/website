@@ -651,13 +651,19 @@ export function mapHomePage(
 
   const cards = (raw.whatWeDoCards ?? [])
     .map((c): WireCardItem | null => {
-      const img = urlForImage(c.image, { width: 720, quality: 80 });
+      const img = urlForImage(c.image, {
+        width: 1200,
+        height: 1200,
+        fit: "crop",
+        quality: 92,
+      });
       if (!img || !c.caption?.trim() || !c.route?.trim()) return null;
       return {
         caption: c.caption.trim(),
         route: c.route.trim(),
         img,
         alt: c.image?.alt?.trim() || c.caption.trim(),
+        objectPosition: hotspotToObjectPosition(c.image?.hotspot),
       };
     })
     .filter((c): c is WireCardItem => c !== null);

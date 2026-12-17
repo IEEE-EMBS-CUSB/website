@@ -196,4 +196,26 @@ describe("Home page", () => {
       within(dialog).queryByText("IEEE EMBS Cairo University moment 1")
     ).not.toBeInTheDocument();
   });
+
+  it("provides working Previous and Next navigation buttons in What we do", async () => {
+    const user = userEvent.setup();
+    render(await Home());
+
+    const whatWeDo = document.getElementById("what-we-do")!;
+    const prevButton = within(whatWeDo).getByRole("button", {
+      name: "Previous card",
+    });
+    const nextButton = within(whatWeDo).getByRole("button", {
+      name: "Next card",
+    });
+
+    expect(prevButton).toBeDisabled();
+    expect(nextButton).toBeEnabled();
+
+    await user.click(nextButton);
+    expect(prevButton).toBeEnabled();
+
+    await user.click(prevButton);
+    expect(prevButton).toBeDisabled();
+  });
 });

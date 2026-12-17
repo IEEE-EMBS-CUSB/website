@@ -60,4 +60,11 @@ describe("SiteHeader", () => {
     await user.click(drawer.querySelector('a[href="/events"]')!);
     expect(drawer.hidden).toBe(true);
   });
+
+  it("centers the mobile navigation bar symmetrically inside the viewport", () => {
+    render(<SiteHeader />);
+    const primary = screen.getByRole("navigation", { name: "Primary" });
+    expect(primary.className).toContain("w-full");
+    expect(primary.className).toContain("px-3");
+  });
 });

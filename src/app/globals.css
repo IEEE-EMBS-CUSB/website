@@ -160,7 +160,7 @@
   }
 
   html {
-    @apply font-sans;
+    @apply font-sans overflow-x-clip;
     text-rendering: optimizeLegibility;
   }
 
@@ -757,6 +757,7 @@
   top: 78px;
   height: calc(100svh - 78px);
   min-height: 580px;
+  overflow: clip;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -858,7 +859,7 @@
     top: auto;
     height: auto;
     min-height: 0;
-    padding: 8px 0 56px;
+    padding: 8px 0 74px;
   }
 
   .wire-stage {
@@ -956,7 +957,7 @@
   }
 
   .wire-svg,
-  .wire-progress-bar,
+  .wire-progress-track,
   .board-progress-bar,
   .eraser-arm {
     display: none;

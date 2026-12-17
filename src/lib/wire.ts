@@ -48,3 +48,45 @@ export function wireCardLayout({
 
   return { x, y, scale, rotate, opacity };
 }
+
+export interface MobileSnapInput {
+  startIndex: number;
+  dragPx: number;
+  velocityPxPerMs: number;
+  spacingPx: number;
+  count: number;
+}
+
+export function resolveMobileSnapIndex({
+  startIndex,
+  dragPx,
+  velocityPxPerMs,
+  spacingPx,
+  count,
+}: MobileSnapInput): number {
+  if (count <= 1) return 0;
+  const maxIndex = count - 1;
+  const safeSpacing = Math.max(1, spacingPx);
+  const movedCards = -dragPx / safeSpacing;
+  const absMoved = Math.abs(movedCards);
+
+  let targetIndex = Math.round(startIndex + movedCards);
+
+  if (targetIndex === startIndex) {
+    if (
+      velocityPxPerMs < -0.22 ||
+      (movedCards > 0.18 && velocityPxPerMs <= 0.05)
+    ) {
+      targetIndex = startIndex + 1;
+    } else if (
+      velocityPxPerMs > 0.22 ||
+      (movedCards < -0.18 && velocityPxPerMs >= -0.05)
+    ) {
+      targetIndex = startIndex - 1;
+    }
+  } else if (absMoved < 0.08 && Math.abs(velocityPxPerMs) < 0.15) {
+    targetIndex = startIndex;
+  }
+
+  return Math.max(0, Math.min(maxIndex, targetIndex));
+}

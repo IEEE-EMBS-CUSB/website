@@ -314,4 +314,38 @@ describe("Sanity helpers & mappers", () => {
       alt: "Keynote speaker on stage",
     });
   });
+
+  it("maps What we do polaroid cards at high resolution with square crop and hotspot", async () => {
+    const prevProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = "1w7c1fvd";
+    try {
+      const fallback = await getHomePageData();
+      const mapped = mapHomePage(
+        {
+          whatWeDoCards: [
+            {
+              _key: "card-events",
+              caption: "Events",
+              route: "/events",
+              image: SANITY_IMAGE_STUB,
+            },
+          ],
+        },
+        fallback
+      );
+
+      expect(mapped.whatWeDo.cards).toHaveLength(1);
+      expect(mapped.whatWeDo.cards[0].img).toContain("w=1200");
+      expect(mapped.whatWeDo.cards[0].img).toContain("h=1200");
+      expect(mapped.whatWeDo.cards[0].img).toContain("fit=crop");
+      expect(mapped.whatWeDo.cards[0].img).toContain("q=92");
+      expect(mapped.whatWeDo.cards[0].objectPosition).toBe("68% 45%");
+    } finally {
+      if (prevProjectId === undefined) {
+        delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+      } else {
+        process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = prevProjectId;
+      }
+    }
+  });
 });

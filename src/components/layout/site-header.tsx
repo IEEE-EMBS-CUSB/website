@@ -33,18 +33,18 @@ export function SiteHeader({ settings = getSiteSettingsSync() }: SiteHeaderProps
   }, [open]);
 
   const headerCtaClassName =
-    "inline-flex h-9 items-center gap-2 rounded-lg bg-embs-purple px-3 text-[0.8rem] font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-px hover:bg-embs-purple-deep hover:shadow-[0_8px_18px_rgba(0,0,0,0.16)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 desktop:h-10 desktop:px-[18px] desktop:text-[0.88rem]";
+    "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-embs-purple px-3 text-[0.8rem] font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-px hover:bg-embs-purple-deep hover:shadow-[0_8px_18px_rgba(0,0,0,0.16)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 desktop:h-10 desktop:gap-2 desktop:px-[18px] desktop:text-[0.88rem]";
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-[10px] z-[60] px-3 desktop:top-[14px] desktop:px-[22px]">
+    <header className="pointer-events-none fixed inset-x-0 top-[10px] z-[60] w-full max-w-full px-3 desktop:top-[14px] desktop:px-[22px]">
       <nav
         aria-label="Primary"
-        className="pointer-events-auto mx-auto flex h-[54px] max-w-[1360px] items-center justify-between gap-6 rounded-[12px] border border-[rgba(15,28,46,0.08)] bg-white/80 pr-[10px] pl-4 shadow-[0_8px_28px_rgba(0,0,0,0.06)] backdrop-blur-lg desktop:h-16 desktop:rounded-[14px] desktop:pr-4 desktop:pl-6"
+        className="pointer-events-auto mx-auto flex h-[54px] w-full max-w-[1360px] items-center justify-between gap-3 rounded-[12px] border border-[rgba(15,28,46,0.08)] bg-white/80 px-3 shadow-[0_8px_28px_rgba(0,0,0,0.06)] backdrop-blur-lg desktop:h-16 desktop:gap-6 desktop:rounded-[14px] desktop:pr-4 desktop:pl-6"
       >
         <Link
           href="/"
           aria-label={`${settings.siteTitle} Home`}
-          className="inline-flex shrink-0 items-center"
+          className="inline-flex min-w-0 shrink-0 items-center"
         >
           <Image
             src={settings.brandLogo.src}
@@ -52,7 +52,7 @@ export function SiteHeader({ settings = getSiteSettingsSync() }: SiteHeaderProps
             width={settings.brandLogo.width ?? 102}
             height={settings.brandLogo.height ?? 40}
             preload
-            className="block h-[30px] w-auto desktop:h-10"
+            className="block h-[28px] w-auto desktop:h-10"
           />
         </Link>
 
@@ -80,7 +80,7 @@ export function SiteHeader({ settings = getSiteSettingsSync() }: SiteHeaderProps
           })}
         </ul>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2 desktop:gap-2.5">
           {settings.headerCta.external ? (
             <a
               href={settings.headerCta.href}
@@ -105,7 +105,7 @@ export function SiteHeader({ settings = getSiteSettingsSync() }: SiteHeaderProps
             aria-controls="mobile-nav-drawer"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((prev) => !prev)}
-            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg border border-border bg-white text-ieee-navy transition-colors duration-200 hover:border-embs-purple hover:text-embs-purple motion-reduce:transition-none desktop:hidden"
+            className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-white text-ieee-navy transition-colors duration-200 hover:border-embs-purple hover:text-embs-purple motion-reduce:transition-none desktop:hidden"
           >
             {open ? (
               <X className="size-5" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function SiteHeader({ settings = getSiteSettingsSync() }: SiteHeaderProps
         id="mobile-nav-drawer"
         hidden={!open}
         className={cn(
-          "pointer-events-auto mx-auto mt-2 max-w-[1360px] rounded-[12px] border border-[rgba(15,28,46,0.08)] bg-white/96 p-2.5 shadow-[0_16px_36px_rgba(0,0,0,0.12)] backdrop-blur-lg desktop:hidden",
+          "pointer-events-auto mx-auto mt-2 w-full max-w-[1360px] rounded-[12px] border border-[rgba(15,28,46,0.08)] bg-white/96 p-2.5 shadow-[0_16px_36px_rgba(0,0,0,0.12)] backdrop-blur-lg desktop:hidden",
           open ? "block" : "hidden"
         )}
       >

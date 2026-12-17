@@ -149,6 +149,7 @@ export interface WireCardItem {
   route: string;
   img: string;
   alt: string;
+  objectPosition?: string;
 }
 
 export interface StickyNoteItem {

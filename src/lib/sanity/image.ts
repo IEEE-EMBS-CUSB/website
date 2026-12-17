@@ -40,7 +40,12 @@ export function hotspotToObjectPosition(
 
 export function urlForImage(
   image: SanityImageField | null | undefined,
-  options?: { width?: number; height?: number; quality?: number }
+  options?: {
+    width?: number;
+    height?: number;
+    quality?: number;
+    fit?: "max" | "crop";
+  }
 ): string | null {
   if (!image || !isImageWithAsset(image)) {
     return null;
@@ -62,7 +67,7 @@ export function urlForImage(
     })
       .image(image)
       .auto("format")
-      .fit("max");
+      .fit(options?.fit ?? "max");
 
     if (options?.width) {
       builder = builder.width(options.width);
