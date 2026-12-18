@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, Eraser } from "lucide-react";
 import { boardReveal } from "@/lib/board";
 import type { HomePageData, StickyNoteItem } from "@/lib/cms/types";
 import { runwayProgress } from "@/lib/scroll";
@@ -14,6 +14,12 @@ const DEFAULT_NOTES: readonly StickyNoteItem[] = [
   { id: "note-dept", lines: ["CU", "SBME"], tone: "yellow" },
   { id: "note-embs", lines: ["IEEE", "EMBS"], tone: "lilac" },
 ];
+
+const MOBILE_WIPE_DURATION_MS = 1350;
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
 
 interface BlackboardSectionProps {
   data?: HomePageData["blackboard"];
@@ -28,6 +34,12 @@ export function BlackboardSection({ data }: BlackboardSectionProps) {
   const headRef = useRef<HTMLDivElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
+  const mobileProgressRef = useRef(0);
+  const mobileWipeRafRef = useRef<number | null>(null);
+  const applyProgressRef = useRef<(progress: number) => void>(() => {});
+  const [mobileWipeState, setMobileWipeState] = useState<
+    "idle" | "wiping" | "done"
+  >("idle");
   const enabled = data ? data.enabled : true;
 
   useEffect(() => {
@@ -57,9 +69,10 @@ export function BlackboardSection({ data }: BlackboardSectionProps) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    function updateBoard() {
+    const isMobileBoardMode = () => window.innerWidth <= 960;
+
+    function applyProgress(progress: number) {
       if (
-        !runway ||
         !surface ||
         !equations ||
         !reveal ||
@@ -71,12 +84,6 @@ export function BlackboardSection({ data }: BlackboardSectionProps) {
         return;
       }
 
-      const runwayRect = runway.getBoundingClientRect();
-      const progress = runwayProgress(
-        runwayRect.top,
-        runway.offsetHeight,
-        window.innerHeight
-      );
       const surfaceRect = surface.getBoundingClientRect();
       const state = boardReveal(
         progress,
@@ -95,8 +102,27 @@ export function BlackboardSection({ data }: BlackboardSectionProps) {
       fill.style.width = `${state.fillPct}%`;
     }
 
+    applyProgressRef.current = applyProgress;
+
+    function updateBoard() {
+      if (!runway) return;
+      if (isMobileBoardMode()) {
+        applyProgress(prefersReducedMotion ? 1 : mobileProgressRef.current);
+        return;
+      }
+
+      const runwayRect = runway.getBoundingClientRect();
+      const progress = runwayProgress(
+        runwayRect.top,
+        runway.offsetHeight,
+        window.innerHeight
+      );
+      applyProgress(progress);
+    }
+
     let rafId: number | null = null;
     function handleScroll() {
+      if (isMobileBoardMode()) return;
       if (rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         updateBoard();
@@ -113,7 +139,51 @@ export function BlackboardSection({ data }: BlackboardSectionProps) {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", updateBoard);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (mobileWipeRafRef.current !== null) {
+        window.cancelAnimationFrame(mobileWipeRafRef.current);
+        mobileWipeRafRef.current = null;
+      }
     };
+  }, []);
+
+  const handleMobileWipe = useCallback(() => {
+    if (mobileWipeRafRef.current !== null) {
+      window.cancelAnimationFrame(mobileWipeRafRef.current);
+      mobileWipeRafRef.current = null;
+    }
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      mobileProgressRef.current = 1;
+      applyProgressRef.current(1);
+      setMobileWipeState("done");
+      return;
+    }
+
+    setMobileWipeState("wiping");
+    mobileProgressRef.current = 0;
+    applyProgressRef.current(0);
+    const startTs = performance.now();
+
+    function step(now: number) {
+      const elapsed = now - startTs;
+      const raw = Math.min(1, Math.max(0, elapsed / MOBILE_WIPE_DURATION_MS));
+      const eased = easeInOutCubic(raw);
+      mobileProgressRef.current = eased;
+      applyProgressRef.current(eased);
+
+      if (raw < 1) {
+        mobileWipeRafRef.current = window.requestAnimationFrame(step);
+      } else {
+        mobileWipeRafRef.current = null;
+        setMobileWipeState("done");
+      }
+    }
+
+    mobileWipeRafRef.current = window.requestAnimationFrame(step);
   }, []);
 
   if (!enabled) return null;
@@ -129,6 +199,41 @@ export function BlackboardSection({ data }: BlackboardSectionProps) {
     alt: "Hand-chalked Join EMBS! with sketchy underlines, stars, and rocket doodles on a wiped blackboard",
   };
   const actions = data?.actions ?? JOIN_ACTIONS;
+
+  const renderActionButtons = () =>
+    actions.map((action) => {
+      const className = action.primary
+        ? "inline-flex h-11 items-center gap-2.5 rounded-[10px] border-2 border-white/28 bg-embs-purple px-4 font-heading text-[0.86rem] font-bold text-white shadow-[0_12px_28px_rgba(0,0,0,0.42)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-embs-purple-bright motion-reduce:transition-none motion-reduce:hover:translate-y-0 desktop:h-[50px] desktop:px-[26px] desktop:text-[0.96rem]"
+        : "inline-flex h-11 items-center gap-2 rounded-[10px] border-[1.5px] border-white/42 bg-[rgba(15,28,46,0.45)] px-4 font-heading text-[0.86rem] font-semibold text-background transition-colors duration-200 hover:border-white hover:bg-[rgba(15,28,46,0.72)] motion-reduce:transition-none desktop:h-[50px] desktop:px-5 desktop:text-[0.92rem]";
+
+      const content = (
+        <>
+          <span>{action.label}</span>
+          {action.primary &&
+            ("external" in action && action.external ? (
+              <ArrowUpRight className="size-[17px]" aria-hidden="true" />
+            ) : (
+              <ArrowRight className="size-[17px]" aria-hidden="true" />
+            ))}
+        </>
+      );
+
+      return "external" in action && action.external ? (
+        <a
+          key={action.href}
+          href={action.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={className}
+        >
+          {content}
+        </a>
+      ) : (
+        <Link key={action.href} href={action.href} className={className}>
+          {content}
+        </Link>
+      );
+    });
 
   return (
     <section
@@ -186,51 +291,9 @@ export function BlackboardSection({ data }: BlackboardSectionProps) {
 
               <div
                 ref={actionsRef}
-                className="join-board-actions absolute bottom-[10%] left-1/2 z-[5] flex w-[min(520px,86%)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 desktop:bottom-[15%] desktop:gap-3.5"
+                className="join-board-actions absolute bottom-[10%] left-1/2 z-[5] hidden w-[min(520px,86%)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 desktop:bottom-[15%] desktop:flex desktop:gap-3.5"
               >
-                {actions.map((action) => {
-                  const className = action.primary
-                    ? "inline-flex h-11 items-center gap-2.5 rounded-[10px] border-2 border-white/28 bg-embs-purple px-3.5 font-heading text-[0.82rem] font-bold text-white shadow-[0_12px_28px_rgba(0,0,0,0.42)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-embs-purple-bright motion-reduce:transition-none motion-reduce:hover:translate-y-0 desktop:h-[50px] desktop:px-[26px] desktop:text-[0.96rem]"
-                    : "inline-flex h-11 items-center gap-2 rounded-[10px] border-[1.5px] border-white/42 bg-[rgba(15,28,46,0.45)] px-3.5 font-heading text-[0.82rem] font-semibold text-background transition-colors duration-200 hover:border-white hover:bg-[rgba(15,28,46,0.72)] motion-reduce:transition-none desktop:h-[50px] desktop:px-5 desktop:text-[0.92rem]";
-
-                  const content = (
-                    <>
-                      <span>{action.label}</span>
-                      {action.primary &&
-                        ("external" in action && action.external ? (
-                          <ArrowUpRight
-                            className="size-[17px]"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <ArrowRight
-                            className="size-[17px]"
-                            aria-hidden="true"
-                          />
-                        ))}
-                    </>
-                  );
-
-                  return "external" in action && action.external ? (
-                    <a
-                      key={action.href}
-                      href={action.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={className}
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <Link
-                      key={action.href}
-                      href={action.href}
-                      className={className}
-                    >
-                      {content}
-                    </Link>
-                  );
-                })}
+                {renderActionButtons()}
               </div>
             </div>
           </div>
@@ -263,7 +326,24 @@ export function BlackboardSection({ data }: BlackboardSectionProps) {
         </div>
 
         <div
-          className="board-progress-bar mt-[34px] flex items-center justify-center"
+          data-slot="mobile-board-actions"
+          className="mt-9 flex min-h-11 flex-wrap items-center justify-center gap-2.5 desktop:hidden"
+        >
+          {mobileWipeState === "idle" && (
+            <button
+              type="button"
+              onClick={handleMobileWipe}
+              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-embs-purple px-5 font-heading text-sm font-bold text-white shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition-[background-color,transform] duration-200 hover:bg-embs-purple-bright active:scale-95 motion-reduce:transition-none"
+            >
+              <Eraser className="size-4" aria-hidden="true" />
+              <span>Wipe the board</span>
+            </button>
+          )}
+          {mobileWipeState === "done" && renderActionButtons()}
+        </div>
+
+        <div
+          className="board-progress-bar mt-[34px] hidden items-center justify-center desktop:flex"
           aria-hidden="true"
         >
           <div className="h-1 w-[150px] overflow-hidden rounded-full bg-white/18 desktop:w-[200px]">

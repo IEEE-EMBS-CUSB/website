@@ -12,6 +12,18 @@ const DEFAULT_PARTNERS: readonly PartnerLogo[] = [
   CHAPTER_PARTNER_LOGOS.ieeeEmbs,
 ];
 
+function computeLogoBox(partner: PartnerLogo): { width: number; height: number } {
+  const maxW = 165;
+  const maxH = partner.square ? 58 : 52;
+  const rawW = partner.width > 0 ? partner.width : maxW;
+  const rawH = partner.height > 0 ? partner.height : maxH;
+  const scale = Math.min(maxW / rawW, maxH / rawH, 1);
+  return {
+    width: Math.max(48, Math.round(rawW * scale)),
+    height: Math.max(28, Math.round(rawH * scale)),
+  };
+}
+
 function PartnerSlot({
   partner,
   decorative,
@@ -19,17 +31,25 @@ function PartnerSlot({
   partner: PartnerLogo;
   decorative: boolean;
 }) {
+  const box = computeLogoBox(partner);
+
   const image = (
-    <Image
-      src={partner.logoSrc}
-      alt={decorative ? "" : partner.alt}
-      width={partner.width}
-      height={partner.height}
-      className={cn(
-        "block w-auto max-w-[165px] object-contain mix-blend-multiply",
-        partner.square ? "max-h-[58px] rounded-[6px]" : "max-h-[52px]"
-      )}
-    />
+    <span
+      className="relative block shrink-0"
+      style={{ width: box.width, height: box.height }}
+    >
+      <Image
+        src={partner.logoSrc}
+        alt={decorative ? "" : partner.alt}
+        width={partner.width}
+        height={partner.height}
+        loading="eager"
+        className={cn(
+          "block size-full object-contain mix-blend-multiply",
+          partner.square && "rounded-[6px]"
+        )}
+      />
+    </span>
   );
 
   return (
@@ -66,6 +86,11 @@ export function TrustedBySection({ data }: TrustedBySectionProps) {
 
   if (partners.length === 0) return null;
 
+  // Ensure each animated half is wider than ultrawide / zoomed-out viewports
+  // so translate3d(-50%, 0, 0) loops seamlessly without snapping.
+  const repeatsPerHalf = Math.max(2, Math.ceil(12 / partners.length));
+  const repeatIndices = Array.from({ length: repeatsPerHalf }, (_, idx) => idx);
+
   return (
     <section
       id="trusted-by"
@@ -81,40 +106,30 @@ export function TrustedBySection({ data }: TrustedBySectionProps) {
       <div className="marquee-viewport">
         <div className="marquee-track">
           <div className="flex shrink-0 items-center gap-16 pr-16">
-            {partners.map((partner) => (
-              <PartnerSlot
-                key={`g1-a-${partner.id}`}
-                partner={partner}
-                decorative={false}
-              />
-            ))}
-            {partners.map((partner) => (
-              <PartnerSlot
-                key={`g1-b-${partner.id}`}
-                partner={partner}
-                decorative
-              />
-            ))}
+            {repeatIndices.map((rep) =>
+              partners.map((partner) => (
+                <PartnerSlot
+                  key={`g1-${rep}-${partner.id}`}
+                  partner={partner}
+                  decorative={rep > 0}
+                />
+              ))
+            )}
           </div>
 
           <div
             className="flex shrink-0 items-center gap-16 pr-16"
             aria-hidden="true"
           >
-            {partners.map((partner) => (
-              <PartnerSlot
-                key={`g2-a-${partner.id}`}
-                partner={partner}
-                decorative
-              />
-            ))}
-            {partners.map((partner) => (
-              <PartnerSlot
-                key={`g2-b-${partner.id}`}
-                partner={partner}
-                decorative
-              />
-            ))}
+            {repeatIndices.map((rep) =>
+              partners.map((partner) => (
+                <PartnerSlot
+                  key={`g2-${rep}-${partner.id}`}
+                  partner={partner}
+                  decorative
+                />
+              ))
+            )}
           </div>
         </div>
       </div>

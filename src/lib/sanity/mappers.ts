@@ -365,6 +365,8 @@ const VALID_BOARD_ACCENTS = new Set<BoardAccentTone>([
   "teal",
   "lilac",
   "sky",
+  "emerald",
+  "rose",
 ]);
 
 const VALID_EVENT_STATUS = new Set<EventStatus>([
@@ -818,7 +820,7 @@ export function mapAboutPage(
         name: m.name.trim(),
         initials: deriveInitials(m.name),
         role: m.role.trim(),
-        bio: m.bio?.trim() || "",
+        bio: m.bio?.trim() || undefined,
         accent,
         photo,
         socials:

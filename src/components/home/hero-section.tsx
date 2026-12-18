@@ -152,6 +152,10 @@ export function HeroSection({
     let lastTouchActivatedAt = 0;
     let hideNodeTimer: ReturnType<typeof setTimeout> | undefined;
     let resumeSpinTimer: ReturnType<typeof setTimeout> | undefined;
+    let autoPeekTimer: ReturnType<typeof setTimeout> | undefined;
+    let autoPeekCloseTimer: ReturnType<typeof setTimeout> | undefined;
+    let isAutoPeeking = false;
+    let lastAutoPeekIdx = -1;
     let isHelixHoverPaused = false;
     let isHeroVisible = true;
     let spinAngle = 0;
@@ -373,6 +377,58 @@ export function HeroSection({
       animatedNodeAnchors.add(rec);
     }
 
+    function cancelAutoPeek() {
+      clearTimeout(autoPeekCloseTimer);
+      isAutoPeeking = false;
+    }
+
+    function scheduleNextAutoPeek() {
+      if (prefersReducedMotion) return;
+      clearTimeout(autoPeekTimer);
+      const delayMs = 8500 + Math.random() * 3500;
+      autoPeekTimer = setTimeout(() => {
+        if (
+          isHeroVisible &&
+          !document.hidden &&
+          !isHelixHoverPaused &&
+          !activeNodeRec &&
+          !lightboxOpenRef.current
+        ) {
+          const m = stageMetrics;
+          const visible = records.filter(
+            (rec) =>
+              !rec.behindCrossing &&
+              rec.x >= m.minX &&
+              rec.x <= m.maxX &&
+              rec.y >= m.minY &&
+              rec.y <= m.maxY
+          );
+          const front = visible.filter((rec) => rec.isFront);
+          const pool = front.length > 0 ? front : visible;
+          const distinct =
+            pool.length > 1
+              ? pool.filter((rec) => rec.spec.idx !== lastAutoPeekIdx)
+              : pool;
+          const picked =
+            distinct[Math.floor(Math.random() * distinct.length)] ?? null;
+
+          if (picked) {
+            lastAutoPeekIdx = picked.spec.idx;
+            isAutoPeeking = true;
+            activatePhotoNode(picked);
+            clearTimeout(autoPeekCloseTimer);
+            autoPeekCloseTimer = setTimeout(() => {
+              if (isAutoPeeking) {
+                isAutoPeeking = false;
+                scheduleHidePhotoNode(0);
+              }
+            }, 2800);
+          }
+        }
+        scheduleNextAutoPeek();
+      }, delayMs);
+    }
+
     function activatePhotoNode(rec: LiveNodeRecord) {
       clearTimeout(hideNodeTimer);
       clearTimeout(resumeSpinTimer);
@@ -424,6 +480,7 @@ export function HeroSection({
         }
       };
       const handleFocus = () => {
+        cancelAutoPeek();
         isHelixHoverPaused = true;
         motionFactor = 0;
         if (
@@ -472,7 +529,7 @@ export function HeroSection({
       if (isHeroVisible) {
         const paused =
           isHelixHoverPaused ||
-          Boolean(activeNodeRec) ||
+          (Boolean(activeNodeRec) && !isAutoPeeking) ||
           lightboxOpenRef.current;
         const targetFactor = paused || prefersReducedMotion ? 0 : 1;
         const damping = paused ? 20 : 6;
@@ -488,6 +545,22 @@ export function HeroSection({
             (verticalOffset + baseRiseSpeed * motionFactor * dt) %
             HELIX.TOTAL_SPAN_Y;
           drawHelix(spinAngle, verticalOffset);
+
+          if (isAutoPeeking && activeNodeRec) {
+            const m = stageMetrics;
+            if (
+              activeNodeRec.behindCrossing ||
+              activeNodeRec.y < m.minY - 24 ||
+              activeNodeRec.y > m.maxY + 24 ||
+              activeNodeRec.x < m.minX - 24 ||
+              activeNodeRec.x > m.maxX + 24
+            ) {
+              cancelAutoPeek();
+              scheduleHidePhotoNode(0);
+            } else {
+              applyAnchorTransform(activeNodeRec);
+            }
+          }
         }
 
         if (animatedNodeAnchors.size > 0) {
@@ -532,6 +605,7 @@ export function HeroSection({
       const hit = hitTestHelixDot(lx, ly);
 
       if (hit) {
+        cancelAutoPeek();
         clearTimeout(resumeSpinTimer);
         isHelixHoverPaused = true;
         motionFactor = 0;
@@ -539,11 +613,13 @@ export function HeroSection({
         activatePhotoNode(hit);
         updateNodeMagnet(hit, lx, ly);
       } else if (onBand) {
+        cancelAutoPeek();
         clearTimeout(resumeSpinTimer);
         isHelixHoverPaused = true;
         stage.style.cursor = "";
         scheduleHidePhotoNode(25);
       } else {
+        if (isAutoPeeking) return;
         stage.style.cursor = "";
         const hadActive = Boolean(activeNodeRec);
         scheduleHidePhotoNode(0);
@@ -591,6 +667,7 @@ export function HeroSection({
         touch.clientY - rect.top
       );
       if (hit) {
+        cancelAutoPeek();
         isHelixHoverPaused = true;
         motionFactor = 0;
         lastTouchActivatedAt = performance.now();
@@ -637,11 +714,14 @@ export function HeroSection({
     stage.addEventListener("pointerleave", handlePointerLeave);
     stage.addEventListener("touchstart", handleTouchStart, { passive: true });
     stage.addEventListener("click", handleStageClick);
+    scheduleNextAutoPeek();
 
     return () => {
       window.cancelAnimationFrame(rafId);
       clearTimeout(hideNodeTimer);
       clearTimeout(resumeSpinTimer);
+      clearTimeout(autoPeekTimer);
+      clearTimeout(autoPeekCloseTimer);
       observer?.disconnect();
       window.removeEventListener("resize", layoutHeroHelix);
       stage.removeEventListener("pointermove", handlePointerMove);

@@ -1,6 +1,12 @@
 export type BrandAccentTone = "teal" | "purple" | "blue" | "gold";
 
-export type BoardAccentTone = "gold" | "teal" | "lilac" | "sky";
+export type BoardAccentTone =
+  | "gold"
+  | "teal"
+  | "lilac"
+  | "sky"
+  | "emerald"
+  | "rose";
 
 export interface MediaAsset {
   src: string;
@@ -210,7 +216,7 @@ export interface BoardMember {
   name: string;
   initials: string;
   role: string;
-  bio: string;
+  bio?: string;
   accent: BoardAccentTone;
   photo: MediaAsset | null;
   socials?: {

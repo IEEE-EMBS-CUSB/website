@@ -19,10 +19,10 @@ export const boardMember = defineType({
     }),
     defineField({
       name: "bio",
-      title: "Short bio",
+      title: "Short bio (optional)",
       type: "text",
       rows: 3,
-      validation: (rule) => rule.required().max(260),
+      validation: (rule) => rule.max(260),
     }),
     defineField({
       name: "accent",
@@ -34,6 +34,8 @@ export const boardMember = defineType({
           { title: "Teal (Technical Director)", value: "teal" },
           { title: "Lilac (Creative Director)", value: "lilac" },
           { title: "Sky Blue (Operations / Finance)", value: "sky" },
+          { title: "Emerald (Advisor)", value: "emerald" },
+          { title: "Rose (Honorary Board)", value: "rose" },
         ],
         layout: "radio",
       },

@@ -21,6 +21,8 @@ const BOARD_ROLE_COLORS: Record<BoardMember["accent"], string> = {
   teal: "text-[#5eead4]",
   lilac: "text-[#e9b8ff]",
   sky: "text-[#7dd3fc]",
+  emerald: "text-[#6ee7b7]",
+  rose: "text-[#fda4af]",
 };
 
 const PORTRAIT_BACKDROPS: Record<BoardMember["accent"], string> = {
@@ -29,6 +31,9 @@ const PORTRAIT_BACKDROPS: Record<BoardMember["accent"], string> = {
   lilac:
     "bg-[radial-gradient(circle_at_50%_28%,rgba(142,46,156,0.38)_0%,rgba(34,18,46,0.95)_74%)]",
   sky: "bg-[radial-gradient(circle_at_50%_28%,rgba(0,98,155,0.38)_0%,rgba(14,31,56,0.95)_74%)]",
+  emerald:
+    "bg-[radial-gradient(circle_at_50%_28%,rgba(16,185,129,0.34)_0%,rgba(14,38,34,0.95)_74%)]",
+  rose: "bg-[radial-gradient(circle_at_50%_28%,rgba(244,63,94,0.32)_0%,rgba(44,18,32,0.95)_74%)]",
 };
 
 export default async function AboutPage() {
@@ -189,9 +194,11 @@ export default async function AboutPage() {
                   >
                     {member.role}
                   </p>
-                  <p className="mt-2.5 flex-1 text-sm leading-[1.65] text-white/70">
-                    {member.bio}
-                  </p>
+                  {member.bio && (
+                    <p className="mt-2.5 flex-1 text-sm leading-[1.65] text-white/70">
+                      {member.bio}
+                    </p>
+                  )}
 
                   {member.socials && (
                     <div className="mt-auto flex items-center gap-3 pt-4 text-white/55">

@@ -64,7 +64,6 @@ const ABOUT_DATA: AboutPageData = {
         name: "Chapter Chair",
         initials: "CC",
         role: "Chair",
-        bio: "Leads executive direction, IEEE Egypt Section coordination, and faculty advisory partnerships across the academic season.",
         accent: "gold",
         photo: null,
         socials: {
@@ -78,7 +77,6 @@ const ABOUT_DATA: AboutPageData = {
         name: "Vice Chair",
         initials: "VC",
         role: "Vice Chair",
-        bio: "Aligns technical, creative, and operational milestones across all chapter committees and oversees season readiness.",
         accent: "gold",
         photo: null,
         socials: {
@@ -91,7 +89,6 @@ const ABOUT_DATA: AboutPageData = {
         name: "Secretary & Treasurer",
         initials: "ST",
         role: "Operations & Finance",
-        bio: "Maintains chapter reporting with IEEE Region 8, seasonal budgeting, and official campus event documentation.",
         accent: "sky",
         photo: null,
         socials: {
@@ -103,7 +100,6 @@ const ABOUT_DATA: AboutPageData = {
         name: "Ahmed Anan",
         initials: "AA",
         role: "Technical Director",
-        bio: "Guides technical committees across AI and Machine Learning, Web Development, Robotics, Medical Equipment, R&D, and Game Development.",
         accent: "teal",
         photo: null,
         socials: {
@@ -116,7 +112,6 @@ const ABOUT_DATA: AboutPageData = {
         name: "Mazen Mohamed Ali",
         initials: "MM",
         role: "Technical Director",
-        bio: "Oversees technical workshop tracks, hardware lab sprints, and graduation-level biomedical prototype reviews.",
         accent: "teal",
         photo: null,
         socials: {
@@ -129,7 +124,6 @@ const ABOUT_DATA: AboutPageData = {
         name: "Noureldin Islam",
         initials: "NI",
         role: "Creative Director",
-        bio: "Directs Marketing and Content Creation, Graphic Design, and Multimedia production across chapter campaigns and summits.",
         accent: "lilac",
         photo: null,
         socials: {
@@ -142,7 +136,6 @@ const ABOUT_DATA: AboutPageData = {
         name: "Hend Aboelouon",
         initials: "HA",
         role: "Operations Director",
-        bio: "Leads Human Resources, Public Relations and Fund Raising, and Organizing and Logistics for chapter events and member growth.",
         accent: "sky",
         photo: null,
         socials: {
@@ -155,7 +148,6 @@ const ABOUT_DATA: AboutPageData = {
         name: "Mahmoud Zahran",
         initials: "MZ",
         role: "Operations Director",
-        bio: "Coordinates campus logistics, partner sponsorships, and operational execution behind chapter workshops and summits.",
         accent: "sky",
         photo: null,
         socials: {
