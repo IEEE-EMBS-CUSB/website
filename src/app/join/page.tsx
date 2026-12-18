@@ -1,33 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Globe } from "lucide-react";
-import {
-  InstagramIcon,
-  LinkedInIcon,
-  YouTubeIcon,
-} from "@/components/icons/social-icons";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { SocialPlatformIcon } from "@/components/icons/social-icons";
 import { getSiteSettings } from "@/lib/cms/site-settings";
-import type { SocialChannel } from "@/lib/cms/types";
 
 export const metadata: Metadata = {
   title: "Join the Chapter",
   description:
     "Recruitment status and application links for IEEE EMBS Cairo University Student Branch Chapter.",
 };
-
-function SocialGlyph({ platform }: { platform: SocialChannel["platform"] }) {
-  switch (platform) {
-    case "LinkedIn":
-      return <LinkedInIcon className="size-4 text-ieee-blue" />;
-    case "Instagram":
-      return <InstagramIcon className="size-4 text-embs-purple" />;
-    case "YouTube":
-      return <YouTubeIcon className="size-4 text-embs-purple" />;
-    default:
-      return <Globe className="size-4 text-embs-teal-deep" aria-hidden="true" />;
-  }
-}
 
 export default async function JoinPage() {
   const settings = await getSiteSettings();
@@ -96,7 +78,10 @@ export default async function JoinPage() {
                     className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-[var(--paper)]/65 px-4 py-3.5 transition-colors duration-200 hover:border-embs-purple/40 hover:bg-white motion-reduce:transition-none"
                   >
                     <span className="inline-flex items-center gap-2.5 text-sm font-semibold text-ieee-navy group-hover:text-embs-purple">
-                      <SocialGlyph platform={social.platform} />
+                      <SocialPlatformIcon
+                        platform={social.platform}
+                        className="size-4"
+                      />
                       <span>{social.platform}</span>
                     </span>
                     <ArrowUpRight

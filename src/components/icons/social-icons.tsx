@@ -94,6 +94,62 @@ export function GitHubIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function TikTokIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.85}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
+  );
+}
+
+export function XIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.85}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M4 4l16 16" />
+      <path d="M20 4L4 20" />
+    </svg>
+  );
+}
+
+export function LinktreeIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.85}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M12 3v10" />
+      <path d="M12 16v5" />
+      <path d="M6.5 9.5h11" />
+      <path d="m8 5.5 4 4 4-4" />
+      <path d="m8 13.5 4-4 4 4" />
+    </svg>
+  );
+}
+
 export function SocialPlatformIcon({
   platform,
   className = "size-5",
@@ -110,6 +166,12 @@ export function SocialPlatformIcon({
       return <YouTubeIcon className={cn(className, "text-embs-purple")} />;
     case "Facebook":
       return <FacebookIcon className={cn(className, "text-ieee-blue")} />;
+    case "TikTok":
+      return <TikTokIcon className={cn(className, "text-ieee-navy")} />;
+    case "X":
+      return <XIcon className={cn(className, "text-ieee-navy")} />;
+    case "Linktree":
+      return <LinktreeIcon className={cn(className, "text-embs-teal-deep")} />;
     case "GitHub":
       return <GitHubIcon className={cn(className, "text-ieee-navy")} />;
     default:
