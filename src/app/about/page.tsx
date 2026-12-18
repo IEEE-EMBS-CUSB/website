@@ -36,6 +36,113 @@ const PORTRAIT_BACKDROPS: Record<BoardMember["accent"], string> = {
   rose: "bg-[radial-gradient(circle_at_50%_28%,rgba(244,63,94,0.32)_0%,rgba(44,18,32,0.95)_74%)]",
 };
 
+function BoardMemberCard({
+  member,
+  horizontal = false,
+}: {
+  member: BoardMember;
+  horizontal?: boolean;
+}) {
+  return (
+    <li
+      className={cn(
+        "flex",
+        horizontal
+          ? "flex-col gap-5 sm:flex-row sm:items-center sm:gap-7"
+          : "flex-col"
+      )}
+    >
+      <div
+        data-slot="board-portrait"
+        className={cn(
+          "relative aspect-square shrink-0 overflow-hidden rounded-xl ring-1 ring-white/10",
+          horizontal ? "w-full sm:w-[210px]" : "w-full",
+          !member.photo && PORTRAIT_BACKDROPS[member.accent]
+        )}
+      >
+        {member.photo ? (
+          <Image
+            src={member.photo.src}
+            alt={member.photo.alt}
+            fill
+            sizes={
+              horizontal
+                ? "(max-width: 640px) 100vw, 210px"
+                : "(max-width: 640px) 100vw, (max-width: 960px) 48vw, 24vw"
+            }
+            style={
+              member.photo.objectPosition
+                ? { objectPosition: member.photo.objectPosition }
+                : undefined
+            }
+            className="object-cover"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 text-white/70">
+            <UserRound
+              className="size-16 text-white/45"
+              strokeWidth={1.35}
+              aria-hidden="true"
+            />
+            <span className="font-heading text-sm font-semibold tracking-wider text-white/55">
+              {member.initials}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className={cn("flex flex-1 flex-col", !horizontal && "mt-4")}>
+        <h3
+          className={cn(
+            "font-heading font-bold text-white",
+            horizontal ? "text-xl" : "text-base"
+          )}
+        >
+          {member.name}
+        </h3>
+        <p
+          className={cn(
+            "mt-0.5 text-sm font-semibold",
+            BOARD_ROLE_COLORS[member.accent]
+          )}
+        >
+          {member.role}
+        </p>
+        {member.bio && (
+          <p className="mt-2.5 flex-1 text-sm leading-[1.65] text-white/70">
+            {member.bio}
+          </p>
+        )}
+
+        {member.socials && (
+          <div className="mt-auto flex items-center gap-3 pt-4 text-white/55">
+            {member.socials.linkedin && (
+              <a
+                href={member.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${member.name} on LinkedIn`}
+                className="transition-colors duration-200 hover:text-white motion-reduce:transition-none"
+              >
+                <LinkedInIcon className="size-4" />
+              </a>
+            )}
+            {member.socials.email && (
+              <a
+                href={`mailto:${member.socials.email}`}
+                aria-label={`Email ${member.name}`}
+                className="transition-colors duration-200 hover:text-white motion-reduce:transition-none"
+              >
+                <Mail className="size-4" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </li>
+  );
+}
+
 export default async function AboutPage() {
   const data = await getAboutPageData();
   const followChannels = data.followSection.socials;
@@ -146,87 +253,54 @@ export default async function AboutPage() {
               )}
             </div>
 
+            {data.boardSection.advisors &&
+              data.boardSection.advisors.length > 0 && (
+                <div
+                  data-slot="board-advisors"
+                  className="mb-12 border-b border-white/10 pb-12"
+                >
+                  <h3 className="mb-6 font-mono text-xs font-semibold tracking-[0.14em] text-[#6ee7b7] uppercase">
+                    {data.boardSection.advisorHeading ?? "Chapter Advisor"}
+                  </h3>
+                  {data.boardSection.advisors.length === 1 ? (
+                    <ul className="max-w-[580px]">
+                      <BoardMemberCard
+                        member={data.boardSection.advisors[0]}
+                        horizontal
+                      />
+                    </ul>
+                  ) : (
+                    <ul className="grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 desktop:grid-cols-4">
+                      {data.boardSection.advisors.map((advisor) => (
+                        <BoardMemberCard key={advisor.id} member={advisor} />
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+
             <ul className="grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 desktop:grid-cols-4">
               {data.boardSection.members.map((member) => (
-                <li key={member.id} className="flex flex-col">
-                  <div
-                    data-slot="board-portrait"
-                    className={cn(
-                      "relative aspect-square w-full overflow-hidden rounded-xl ring-1 ring-white/10",
-                      !member.photo && PORTRAIT_BACKDROPS[member.accent]
-                    )}
-                  >
-                    {member.photo ? (
-                      <Image
-                        src={member.photo.src}
-                        alt={member.photo.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 960px) 48vw, 24vw"
-                        style={
-                          member.photo.objectPosition
-                            ? { objectPosition: member.photo.objectPosition }
-                            : undefined
-                        }
-                        className="object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 text-white/70">
-                        <UserRound
-                          className="size-16 text-white/45"
-                          strokeWidth={1.35}
-                          aria-hidden="true"
-                        />
-                        <span className="font-heading text-sm font-semibold tracking-wider text-white/55">
-                          {member.initials}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <h3 className="mt-4 font-heading text-base font-bold text-white">
-                    {member.name}
-                  </h3>
-                  <p
-                    className={cn(
-                      "mt-0.5 text-sm font-semibold",
-                      BOARD_ROLE_COLORS[member.accent]
-                    )}
-                  >
-                    {member.role}
-                  </p>
-                  {member.bio && (
-                    <p className="mt-2.5 flex-1 text-sm leading-[1.65] text-white/70">
-                      {member.bio}
-                    </p>
-                  )}
-
-                  {member.socials && (
-                    <div className="mt-auto flex items-center gap-3 pt-4 text-white/55">
-                      {member.socials.linkedin && (
-                        <a
-                          href={member.socials.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${member.name} on LinkedIn`}
-                          className="transition-colors duration-200 hover:text-white motion-reduce:transition-none"
-                        >
-                          <LinkedInIcon className="size-4" />
-                        </a>
-                      )}
-                      {member.socials.email && (
-                        <a
-                          href={`mailto:${member.socials.email}`}
-                          aria-label={`Email ${member.name}`}
-                          className="transition-colors duration-200 hover:text-white motion-reduce:transition-none"
-                        >
-                          <Mail className="size-4" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </li>
+                <BoardMemberCard key={member.id} member={member} />
               ))}
             </ul>
+
+            {data.boardSection.honoraryMembers &&
+              data.boardSection.honoraryMembers.length > 0 && (
+                <div
+                  data-slot="board-honorary"
+                  className="mt-14 border-t border-white/10 pt-12"
+                >
+                  <h3 className="mb-6 font-mono text-xs font-semibold tracking-[0.14em] text-[#fda4af] uppercase">
+                    {data.boardSection.honoraryHeading ?? "Honorary Board"}
+                  </h3>
+                  <ul className="grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 desktop:grid-cols-4">
+                    {data.boardSection.honoraryMembers.map((member) => (
+                      <BoardMemberCard key={member.id} member={member} />
+                    ))}
+                  </ul>
+                </div>
+              )}
           </div>
         </section>
       )}

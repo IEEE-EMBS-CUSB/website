@@ -328,7 +328,29 @@ export const ABOUT_PAGE_QUERY = defineQuery(`
     boardHeading,
     boardSubtitle,
     boardCta ${CTA_LINK_PROJECTION},
+    advisorHeading,
+    advisors[]-> {
+      _id,
+      name,
+      role,
+      bio,
+      accent,
+      photo ${IMAGE_PROJECTION},
+      linkedinUrl,
+      email
+    },
     boardMembers[]-> {
+      _id,
+      name,
+      role,
+      bio,
+      accent,
+      photo ${IMAGE_PROJECTION},
+      linkedinUrl,
+      email
+    },
+    honoraryBoardHeading,
+    honoraryBoardMembers[]-> {
       _id,
       name,
       role,

@@ -182,6 +182,17 @@ export interface RawHomePage {
   }> | null;
 }
 
+interface RawBoardMember {
+  _id?: string | null;
+  name?: string | null;
+  role?: string | null;
+  bio?: string | null;
+  accent?: string | null;
+  photo?: SanityImageField | null;
+  linkedinUrl?: string | null;
+  email?: string | null;
+}
+
 export interface RawAboutPage {
   title?: string | null;
   subtitle?: string | null;
@@ -198,16 +209,11 @@ export interface RawAboutPage {
   boardHeading?: string | null;
   boardSubtitle?: string | null;
   boardCta?: RawCtaLink | null;
-  boardMembers?: Array<{
-    _id?: string | null;
-    name?: string | null;
-    role?: string | null;
-    bio?: string | null;
-    accent?: string | null;
-    photo?: SanityImageField | null;
-    linkedinUrl?: string | null;
-    email?: string | null;
-  } | null> | null;
+  advisorHeading?: string | null;
+  advisors?: Array<RawBoardMember | null> | null;
+  boardMembers?: Array<RawBoardMember | null> | null;
+  honoraryBoardHeading?: string | null;
+  honoraryBoardMembers?: Array<RawBoardMember | null> | null;
   followEnabled?: boolean | null;
   followHeading?: string | null;
   followSubtitle?: string | null;
@@ -799,35 +805,45 @@ export function mapAboutPage(
     .map(mapPartner)
     .filter((p): p is PartnerLogo => p !== null);
 
-  const members = (raw.boardMembers ?? [])
-    .map((m, idx): BoardMember | null => {
-      if (!m?.name?.trim() || !m.role?.trim()) return null;
-      const accent: BoardAccentTone = VALID_BOARD_ACCENTS.has(
-        m.accent as BoardAccentTone
-      )
-        ? (m.accent as BoardAccentTone)
-        : "teal";
-      const photo = resolveMediaAsset(m.photo, {
-        width: 640,
-        fallbackAlt: m.name.trim(),
-      });
-      const socials: BoardMember["socials"] = {};
-      if (m.linkedinUrl?.trim()) socials.linkedin = m.linkedinUrl.trim();
-      if (m.email?.trim()) socials.email = m.email.trim();
+  const mapBoardMemberList = (
+    rawList: Array<RawBoardMember | null> | null | undefined,
+    prefix: string
+  ): BoardMember[] =>
+    (rawList ?? [])
+      .map((m, idx): BoardMember | null => {
+        if (!m?.name?.trim() || !m.role?.trim()) return null;
+        const accent: BoardAccentTone = VALID_BOARD_ACCENTS.has(
+          m.accent as BoardAccentTone
+        )
+          ? (m.accent as BoardAccentTone)
+          : "teal";
+        const photo = resolveMediaAsset(m.photo, {
+          width: 640,
+          fallbackAlt: m.name.trim(),
+        });
+        const socials: BoardMember["socials"] = {};
+        if (m.linkedinUrl?.trim()) socials.linkedin = m.linkedinUrl.trim();
+        if (m.email?.trim()) socials.email = m.email.trim();
 
-      return {
-        id: m._id || `board-${idx}`,
-        name: m.name.trim(),
-        initials: deriveInitials(m.name),
-        role: m.role.trim(),
-        bio: m.bio?.trim() || undefined,
-        accent,
-        photo,
-        socials:
-          socials.linkedin || socials.email ? socials : undefined,
-      };
-    })
-    .filter((m): m is BoardMember => m !== null);
+        return {
+          id: m._id || `${prefix}-${idx}`,
+          name: m.name.trim(),
+          initials: deriveInitials(m.name),
+          role: m.role.trim(),
+          bio: m.bio?.trim() || undefined,
+          accent,
+          photo,
+          socials: socials.linkedin || socials.email ? socials : undefined,
+        };
+      })
+      .filter((m): m is BoardMember => m !== null);
+
+  const advisors = mapBoardMemberList(raw.advisors, "advisor");
+  const members = mapBoardMemberList(raw.boardMembers, "board");
+  const honoraryMembers = mapBoardMemberList(
+    raw.honoraryBoardMembers,
+    "honorary"
+  );
 
   return {
     seasonLabel: siteSettings.currentSeasonLabel,
@@ -856,7 +872,15 @@ export function mapAboutPage(
       heading: nonEmpty(raw.boardHeading, fallback.boardSection.heading),
       subtitle: nonEmpty(raw.boardSubtitle, fallback.boardSection.subtitle),
       cta: mapCtaLink(raw.boardCta) ?? fallback.boardSection.cta,
+      advisorHeading: nonEmpty(raw.advisorHeading, "Chapter Advisor"),
+      advisors:
+        advisors.length > 0 ? advisors : fallback.boardSection.advisors,
       members: members.length > 0 ? members : fallback.boardSection.members,
+      honoraryHeading: nonEmpty(raw.honoraryBoardHeading, "Honorary Board"),
+      honoraryMembers:
+        honoraryMembers.length > 0
+          ? honoraryMembers
+          : fallback.boardSection.honoraryMembers,
     },
     followSection: {
       enabled: raw.followEnabled ?? fallback.followSection.enabled,

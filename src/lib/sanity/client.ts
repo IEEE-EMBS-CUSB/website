@@ -90,16 +90,21 @@ export async function sanityFetch<T>({
     }
   }
 
-  const effectiveRevalidate =
-    process.env.NODE_ENV === "development" ? 0 : revalidate;
+  const isDev = process.env.NODE_ENV === "development";
 
   try {
-    return await client.fetch<T>(query, params, {
-      next: {
-        revalidate: effectiveRevalidate,
-        tags: [...tags],
-      },
-    });
+    return await client.fetch<T>(
+      query,
+      params,
+      isDev
+        ? { cache: "no-store" }
+        : {
+            next: {
+              revalidate,
+              tags: [...tags],
+            },
+          }
+    );
   } catch (error) {
     console.warn(
       `[sanityFetch] Falling back to local defaults after fetch error:`,

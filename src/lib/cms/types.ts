@@ -248,7 +248,11 @@ export interface AboutPageData {
     heading: string;
     subtitle: string;
     cta: CtaLink | null;
+    advisorHeading?: string;
+    advisors?: readonly BoardMember[];
     members: readonly BoardMember[];
+    honoraryHeading?: string;
+    honoraryMembers?: readonly BoardMember[];
   };
   followSection: {
     enabled: boolean;

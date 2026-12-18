@@ -122,10 +122,52 @@ export const aboutPage = defineType({
       group: "board",
     }),
     defineField({
-      name: "boardMembers",
-      title: "Board members (ordered)",
+      name: "advisorHeading",
+      title: "Advisor area heading",
+      type: "string",
+      group: "board",
+      initialValue: "Chapter Advisor",
+    }),
+    defineField({
+      name: "advisors",
+      title: "Chapter advisor(s) — shown above the executive board",
       type: "array",
       group: "board",
+      description:
+        "Displayed in a dedicated highlight band above the executive board.",
+      of: [
+        defineArrayMember({
+          type: "reference",
+          to: [{ type: "boardMember" }],
+        }),
+      ],
+    }),
+    defineField({
+      name: "boardMembers",
+      title: "Executive board members (ordered)",
+      type: "array",
+      group: "board",
+      of: [
+        defineArrayMember({
+          type: "reference",
+          to: [{ type: "boardMember" }],
+        }),
+      ],
+    }),
+    defineField({
+      name: "honoraryBoardHeading",
+      title: "Honorary board heading",
+      type: "string",
+      group: "board",
+      initialValue: "Honorary Board",
+    }),
+    defineField({
+      name: "honoraryBoardMembers",
+      title: "Honorary board members — shown below the executive board",
+      type: "array",
+      group: "board",
+      description:
+        "Displayed in a dedicated section below the executive board.",
       of: [
         defineArrayMember({
           type: "reference",
