@@ -10,14 +10,16 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatDisplayName, getFullNameTitle } from "@/lib/display-name";
+import { buildLeaderboardHref } from "@/lib/leaderboards-api";
 import { cn } from "@/lib/utils";
-import type { LeaderboardEntry, MonthKey } from "@/types";
+import type { LeaderboardAudience, LeaderboardEntry, MonthKey } from "@/types";
 
 interface RankingTableProps {
   entries: LeaderboardEntry[];
   month: MonthKey;
   showCommittee?: boolean;
   highlightMemberId?: string;
+  audience?: LeaderboardAudience;
 }
 
 function RankBadge({ rank }: { rank: number }) {
@@ -98,7 +100,9 @@ export function RankingTable({
   month,
   showCommittee = true,
   highlightMemberId,
+  audience = "members",
 }: RankingTableProps) {
+  const isAttendees = audience === "attendees";
   if (entries.length === 0) {
     return (
       <EmptyState
@@ -121,7 +125,8 @@ export function RankingTable({
             Boolean(entry.role) &&
             normalizedRole !== "member" &&
             normalizedRole !== "hr_member" &&
-            normalizedRole !== "hr member";
+            normalizedRole !== "hr member" &&
+            normalizedRole !== "attendee";
           return (
             <li
               key={entry.memberId}
@@ -151,7 +156,10 @@ export function RankingTable({
                       )}
                       {showCommittee && (
                         <Link
-                          href={`/leaderboards/committees/${entry.committeeSlug}?month=${month}`}
+                          href={buildLeaderboardHref(
+                            `/leaderboards/committees/${entry.committeeSlug}`,
+                            { audience, month }
+                          )}
                           className="font-medium text-[#00629b] hover:underline"
                         >
                           {entry.committeeName}
@@ -185,7 +193,7 @@ export function RankingTable({
                 Rank
               </TableHead>
               <TableHead className="font-semibold text-[#002855]">
-                Member
+                {isAttendees ? "Attendee" : "Member"}
               </TableHead>
               {showCommittee && (
                 <TableHead className="font-semibold text-[#002855]">
@@ -209,7 +217,8 @@ export function RankingTable({
                 Boolean(entry.role) &&
                 normalizedRole !== "member" &&
                 normalizedRole !== "hr_member" &&
-                normalizedRole !== "hr member";
+                normalizedRole !== "hr member" &&
+                normalizedRole !== "attendee";
               return (
                 <TableRow
                   key={entry.memberId}
@@ -241,7 +250,10 @@ export function RankingTable({
                   {showCommittee && (
                     <TableCell className="py-3.5">
                       <Link
-                        href={`/leaderboards/committees/${entry.committeeSlug}?month=${month}`}
+                        href={buildLeaderboardHref(
+                          `/leaderboards/committees/${entry.committeeSlug}`,
+                          { audience, month }
+                        )}
                         className="text-sm font-medium text-[#00629b] hover:text-[#002855] hover:underline"
                       >
                         {entry.committeeName}

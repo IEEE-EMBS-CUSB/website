@@ -8,8 +8,9 @@ import {
   resolveCommitteeTrackMeta,
 } from "@/lib/committee-catalog";
 import { formatDisplayName, getFullNameTitle } from "@/lib/display-name";
+import { buildLeaderboardHref } from "@/lib/leaderboards-api";
 import { cn } from "@/lib/utils";
-import type { CommitteeLeaderSpotlight } from "@/types";
+import type { CommitteeLeaderSpotlight, LeaderboardAudience } from "@/types";
 
 type TrackFilter = "all" | string;
 
@@ -34,6 +35,7 @@ interface CommitteeLeadersShowcaseProps {
   monthLabel: string;
   month?: string;
   embedded?: boolean;
+  audience?: LeaderboardAudience;
 }
 
 export function CommitteeLeadersShowcase({
@@ -41,7 +43,9 @@ export function CommitteeLeadersShowcase({
   monthLabel,
   month,
   embedded = false,
+  audience = "members",
 }: CommitteeLeadersShowcaseProps) {
+  const isAttendees = audience === "attendees";
   const [trackFilter, setTrackFilter] = useState<TrackFilter>("all");
 
   const trackGroups = useMemo(
@@ -91,17 +95,24 @@ export function CommitteeLeadersShowcase({
               !embedded && "sm:text-2xl"
             )}
           >
-            {monthLabel} Committee Leaders
+            {monthLabel}{" "}
+            {isAttendees ? "Workshop Leaders" : "Committee Leaders"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Top-ranked member leading each committee this month.
+            {isAttendees
+              ? "Top-ranked attendee leading each workshop this month."
+              : "Top-ranked member leading each committee this month."}
           </p>
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 sm:justify-end">
           <div
             role="group"
-            aria-label="Filter committees by track"
+            aria-label={
+              isAttendees
+                ? "Filter workshops by track"
+                : "Filter committees by track"
+            }
             className="inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-lg border border-border bg-white p-1 sm:flex-nowrap"
           >
             {filterOptions.map((option) => {
@@ -137,7 +148,7 @@ export function CommitteeLeadersShowcase({
 
           {!embedded && (
             <Link
-              href="/leaderboards"
+              href={buildLeaderboardHref("/leaderboards", { audience })}
               className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-[#00629b] hover:text-[#002855] hover:underline"
             >
               <span>All standings</span>
@@ -163,9 +174,10 @@ export function CommitteeLeadersShowcase({
           const avatarBg =
             AVATAR_BG_BY_SLUG[committee.slug] ??
             (committee.track === "technical" ? "bg-[#00629b]" : "bg-[#772583]");
-          const committeeHref = month
-            ? `/leaderboards/committees/${committee.slug}?month=${month}`
-            : `/leaderboards/committees/${committee.slug}`;
+          const committeeHref = buildLeaderboardHref(
+            `/leaderboards/committees/${committee.slug}`,
+            { audience, month }
+          );
 
           return (
             <li key={committee.id} className="flex justify-center">

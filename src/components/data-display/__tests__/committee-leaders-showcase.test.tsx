@@ -165,4 +165,31 @@ describe("CommitteeLeadersShowcase", () => {
     expect(screen.queryByText("Mona Adel")).not.toBeInTheDocument();
     expect(screen.queryByText("Karim Nabil")).not.toBeInTheDocument();
   });
+
+  it("adapts headings and preserves audience=attendees on spotlight links", () => {
+    render(
+      <CommitteeLeadersShowcase
+        spotlights={[SAMPLE_SPOTLIGHTS[0]]}
+        monthLabel="October 2026"
+        month="2026-10"
+        audience="attendees"
+      />
+    );
+
+    expect(
+      screen.getByRole("heading", { name: "October 2026 Workshop Leaders" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/top-ranked attendee leading each workshop/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Salma El-Sayed/i })
+    ).toHaveAttribute(
+      "href",
+      "/leaderboards/committees/ai-and-machine-learning?audience=attendees&month=2026-10"
+    );
+    expect(
+      screen.getByRole("link", { name: /all standings/i })
+    ).toHaveAttribute("href", "/leaderboards?audience=attendees");
+  });
 });

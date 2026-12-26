@@ -168,4 +168,49 @@ describe("RankingTable", () => {
     expect(screen.getAllByText("Laila Amr").length).toBeGreaterThanOrEqual(1);
     expect(container.textContent).not.toContain("hr_member");
   });
+
+  it("uses Attendee column header, suppresses raw attendee role, and preserves audience=attendees on committee links", () => {
+    const { container } = render(
+      <RankingTable
+        entries={[
+          {
+            rank: 1,
+            previousRank: null,
+            memberId: "att-1",
+            memberName: "Mariam Youssef",
+            committeeSlug: "ai-and-machine-learning",
+            committeeName: "AI and Machine Learning",
+            role: "attendee",
+            monthlyScore: 75,
+          },
+        ]}
+        month="2026-10"
+        showCommittee={true}
+        audience="attendees"
+      />
+    );
+
+    expect(
+      screen.getByRole("columnheader", { name: "Attendee" })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("columnheader", { name: "Member" })
+    ).not.toBeInTheDocument();
+    expect(container.querySelector("tbody")!.textContent).not.toContain(
+      "attendee"
+    );
+    expect(container.querySelector("ol")!.textContent).not.toContain(
+      "attendee"
+    );
+
+    const committeeLinks = screen.getAllByRole("link", {
+      name: "AI and Machine Learning",
+    });
+    for (const link of committeeLinks) {
+      expect(link).toHaveAttribute(
+        "href",
+        "/leaderboards/committees/ai-and-machine-learning?audience=attendees&month=2026-10"
+      );
+    }
+  });
 });

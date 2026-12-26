@@ -3,6 +3,7 @@ import type {
   Committee,
   CommitteeLeaderEntry,
   CommitteeLeaderSpotlight,
+  LeaderboardAudience,
   LeaderboardEntry,
   LeaderboardHistorySummary,
   MonthlyLeaderboard,
@@ -101,6 +102,29 @@ export function isValidMonthKey(value: string): value is MonthKey {
   return MONTH_KEY_PATTERN.test(value);
 }
 
+export function parseLeaderboardAudience(
+  value?: string | string[] | null
+): LeaderboardAudience {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return raw === "attendees" ? "attendees" : "members";
+}
+
+export function buildLeaderboardHref(
+  path: string,
+  options?: { month?: string | null; audience?: LeaderboardAudience }
+): string {
+  const params = new URLSearchParams();
+  if (options?.audience === "attendees") {
+    params.set("audience", "attendees");
+  }
+  const month = options?.month?.trim();
+  if (month) {
+    params.set("month", month);
+  }
+  const query = params.toString();
+  return query ? `${path}?${query}` : path;
+}
+
 function getPortalApiBaseUrl(): string {
   const configured =
     process.env.PORTAL_API_URL ?? process.env.NEXT_PUBLIC_PORTAL_API_URL;
@@ -188,16 +212,18 @@ async function fetchJson<T>(
 }
 
 export async function fetchPublicLeaderboards(
-  month?: string
+  month?: string,
+  audience: LeaderboardAudience = "members"
 ): Promise<PublicLeaderboardsData> {
   const baseUrl = getPortalApiBaseUrl();
   const hasMonthParam = Boolean(month && month.trim().length > 0);
   const validMonth = hasMonthParam && month && isValidMonthKey(month);
 
-  const query = validMonth ? `?month=${encodeURIComponent(month)}` : "";
-  const data = await fetchJson<PublicLeaderboardsResponseDto>(
-    `${baseUrl}/api/public/leaderboards${query}`
-  );
+  const url = buildLeaderboardHref(`${baseUrl}/api/public/leaderboards`, {
+    audience,
+    month: validMonth ? month : undefined,
+  });
+  const data = await fetchJson<PublicLeaderboardsResponseDto>(url);
 
   if (!data) {
     throw new Error("Portal leaderboards endpoint returned an empty response.");
@@ -228,7 +254,8 @@ export async function fetchPublicLeaderboards(
 
 export async function fetchPublicCommitteeLeaderboard(
   slug: string,
-  month?: string
+  month?: string,
+  audience: LeaderboardAudience = "members"
 ): Promise<PublicCommitteeLeaderboardData | null> {
   const hasMonthParam = Boolean(month && month.trim().length > 0);
   if (hasMonthParam && (!month || !isValidMonthKey(month))) {
@@ -236,11 +263,11 @@ export async function fetchPublicCommitteeLeaderboard(
   }
 
   const baseUrl = getPortalApiBaseUrl();
-  const query = month ? `?month=${encodeURIComponent(month)}` : "";
-  const data = await fetchJson<PublicCommitteeStandingsResponseDto>(
-    `${baseUrl}/api/public/leaderboards/committees/${encodeURIComponent(slug)}${query}`,
-    true
+  const url = buildLeaderboardHref(
+    `${baseUrl}/api/public/leaderboards/committees/${encodeURIComponent(slug)}`,
+    { audience, month }
   );
+  const data = await fetchJson<PublicCommitteeStandingsResponseDto>(url, true);
 
   if (!data) {
     return null;
@@ -261,11 +288,15 @@ export async function fetchPublicCommitteeLeaderboard(
   };
 }
 
-export async function fetchPublicLeaderboardHistory(): Promise<PublicLeaderboardHistoryData> {
+export async function fetchPublicLeaderboardHistory(
+  audience: LeaderboardAudience = "members"
+): Promise<PublicLeaderboardHistoryData> {
   const baseUrl = getPortalApiBaseUrl();
-  const data = await fetchJson<PublicHistoryResponseDto>(
-    `${baseUrl}/api/public/leaderboards/history`
+  const url = buildLeaderboardHref(
+    `${baseUrl}/api/public/leaderboards/history`,
+    { audience }
   );
+  const data = await fetchJson<PublicHistoryResponseDto>(url);
 
   if (!data) {
     throw new Error("Portal leaderboard history endpoint returned an empty response.");

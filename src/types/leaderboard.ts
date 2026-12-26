@@ -1,5 +1,7 @@
 import type { Committee, MonthKey } from "./common";
 
+export type LeaderboardAudience = "members" | "attendees";
+
 export type LeaderboardStatus = "draft" | "published";
 
 /**

@@ -104,4 +104,89 @@ describe("LeaderboardNav — Committee Leaders & Per-Committee navigation", () =
     expect(screen.getAllByText(/^operations$/i).length).toBeGreaterThan(0);
     expect(screen.queryByText(/non-technical/i)).not.toBeInTheDocument();
   });
+
+  it("preserves audience=attendees across all links and switches labels to workshops", () => {
+    render(
+      <LeaderboardNav
+        committees={[
+          {
+            id: "c-ai",
+            slug: "ai-and-machine-learning",
+            name: "AI and Machine Learning",
+            shortName: "AI & ML",
+            track: "technical",
+            trackSlug: "technical",
+            trackName: "Technical",
+            trackSortOrder: 1,
+            description: "",
+          },
+        ]}
+        months={[
+          {
+            month: "2026-11",
+            monthLabel: "November 2026",
+            publishedAt: "2026-12-01",
+          },
+          {
+            month: "2026-10",
+            monthLabel: "October 2026",
+            publishedAt: "2026-11-01",
+          },
+        ]}
+        activeMonth="2026-11"
+        audience="attendees"
+      />
+    );
+
+    const leadersLinks = screen.getAllByRole("link", {
+      name: /workshop leaders/i,
+    });
+    expect(leadersLinks.length).toBeGreaterThanOrEqual(2);
+    for (const link of leadersLinks) {
+      expect(link).toHaveAttribute(
+        "href",
+        "/leaderboards?audience=attendees&month=2026-11"
+      );
+    }
+
+    const historyLinks = screen.getAllByRole("link", {
+      name: /history|previous months/i,
+    });
+    expect(historyLinks.length).toBeGreaterThanOrEqual(2);
+    for (const link of historyLinks) {
+      expect(link).toHaveAttribute(
+        "href",
+        "/leaderboards/history?audience=attendees"
+      );
+    }
+
+    const octLinks = screen.getAllByRole("link", { name: "October 2026" });
+    expect(octLinks[0]).toHaveAttribute(
+      "href",
+      "/leaderboards?audience=attendees&month=2026-10"
+    );
+
+    const committeeLinks = screen.getAllByRole("link", {
+      name: "AI and Machine Learning",
+    });
+    expect(committeeLinks[0]).toHaveAttribute(
+      "href",
+      "/leaderboards/committees/ai-and-machine-learning?audience=attendees&month=2026-11"
+    );
+
+    expect(screen.getByText(/filter by workshop \(1\)/i)).toBeInTheDocument();
+  });
+
+  it("omits the committee filter when no committees are available", () => {
+    render(
+      <LeaderboardNav
+        committees={[]}
+        months={[]}
+        activeMonth={"" as never}
+        audience="attendees"
+      />
+    );
+
+    expect(screen.queryByText(/filter by workshop/i)).not.toBeInTheDocument();
+  });
 });

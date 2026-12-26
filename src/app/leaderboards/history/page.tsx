@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, Users } from "lucide-react";
+import { LeaderboardAudienceSwitcher } from "@/components/data-display/leaderboard-audience-switcher";
 import { LeaderboardNav } from "@/components/data-display/leaderboard-nav";
 import { EmptyState } from "@/components/states/empty-state";
 import { formatDisplayDate } from "@/lib/format";
 import {
+  buildLeaderboardHref,
   fetchPublicLeaderboardHistory,
   fetchPublicLeaderboards,
+  parseLeaderboardAudience,
 } from "@/lib/leaderboards-api";
 import type { MonthKey } from "@/types";
 
@@ -15,18 +18,33 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Previous months leaderboards",
   description:
-    "Archive of published monthly leaderboards for IEEE EMBS CUSB.",
+    "Archive of published monthly member and workshop attendee leaderboards for IEEE EMBS CUSB.",
 };
 
-export default async function LeaderboardHistoryPage() {
+interface LeaderboardHistoryPageProps {
+  searchParams?: Promise<{ audience?: string }>;
+}
+
+export default async function LeaderboardHistoryPage({
+  searchParams,
+}: LeaderboardHistoryPageProps = {}) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const audience = parseLeaderboardAudience(resolvedSearchParams?.audience);
+  const isAttendees = audience === "attendees";
+
   const [overview, historyData] = await Promise.all([
-    fetchPublicLeaderboards(),
-    fetchPublicLeaderboardHistory(),
+    fetchPublicLeaderboards(undefined, audience),
+    fetchPublicLeaderboardHistory(audience),
   ]);
 
-  const { committees, publishedMonths: months } = overview;
+  const { committees, publishedMonths: months, leaders: spotlights } = overview;
   const history = historyData.months;
   const latestMonth = (months[0]?.month ?? "") as MonthKey;
+  const navCommittees = isAttendees
+    ? spotlights
+        .filter((item) => item.leader !== null)
+        .map((item) => item.committee)
+    : committees;
 
   return (
     <main id="main-content" className="flex-1">
@@ -37,13 +55,16 @@ export default async function LeaderboardHistoryPage() {
           </h1>
         </div>
 
+        <LeaderboardAudienceSwitcher audience={audience} target="history" />
+
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-4 xl:col-span-3">
             <LeaderboardNav
-              committees={committees}
+              committees={navCommittees}
               months={months}
               activeMonth={latestMonth}
               isHistoryPage={true}
+              audience={audience}
             />
           </div>
 
@@ -51,7 +72,11 @@ export default async function LeaderboardHistoryPage() {
             {history.length === 0 ? (
               <EmptyState
                 title="No archived months yet"
-                description="Published monthly leaderboards will appear here once released."
+                description={
+                  isAttendees
+                    ? "Published monthly workshop leaderboards will appear here once released."
+                    : "Published monthly leaderboards will appear here once released."
+                }
               />
             ) : (
               <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-white">
@@ -82,17 +107,23 @@ export default async function LeaderboardHistoryPage() {
                         </span>
                         <span className="inline-flex items-center gap-1 tabular-nums">
                           <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                          {item.committeeCount} committees represented ·{" "}
-                          {item.totalRankedMembers} ranked members
+                          {isAttendees
+                            ? `${item.committeeCount} ${item.committeeCount === 1 ? "workshop" : "workshops"} represented · ${item.totalRankedMembers} ranked attendees`
+                            : `${item.committeeCount} committees represented · ${item.totalRankedMembers} ranked members`}
                         </span>
                       </div>
                     </div>
 
                     <Link
-                      href={`/leaderboards?month=${item.month}`}
+                      href={buildLeaderboardHref("/leaderboards", {
+                        audience,
+                        month: item.month,
+                      })}
                       className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#00629b]/30 bg-[#ebf3f8]/50 px-3.5 py-2 text-sm font-semibold text-[#002855] transition-colors hover:bg-[#ebf3f8]"
                     >
-                      View committee leaders
+                      {isAttendees
+                        ? "View workshop leaders"
+                        : "View committee leaders"}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
