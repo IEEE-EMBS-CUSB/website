@@ -343,6 +343,21 @@ export interface EventBrandingConfig {
   accentColor?: string;
 }
 
+export interface EventHeaderLogo {
+  id: string;
+  name: string;
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  href?: string;
+}
+
+export interface EventHeaderConfig {
+  showEmbsLogo: boolean;
+  logos: readonly EventHeaderLogo[];
+}
+
 export interface EventAgendaItem {
   id: string;
   time: string;
@@ -396,6 +411,8 @@ export interface EventFaqItem {
 export interface EventOverviewBlock {
   _type: "overviewBlock";
   _key: string;
+  showInNav?: boolean;
+  navLabel?: string;
   heading?: string;
   paragraphs: readonly string[];
   showHighlights?: boolean;
@@ -406,6 +423,8 @@ export interface EventOverviewBlock {
 export interface EventGalleryBlock {
   _type: "galleryBlock";
   _key: string;
+  showInNav?: boolean;
+  navLabel?: string;
   heading?: string;
   subtitle?: string;
   photos: readonly EventGalleryPhoto[];
@@ -414,6 +433,8 @@ export interface EventGalleryBlock {
 export interface EventAgendaBlock {
   _type: "agendaBlock";
   _key: string;
+  showInNav?: boolean;
+  navLabel?: string;
   heading?: string;
   subtitle?: string;
   items: readonly EventAgendaItem[];
@@ -422,6 +443,8 @@ export interface EventAgendaBlock {
 export interface EventSessionsBlock {
   _type: "sessionsBlock";
   _key: string;
+  showInNav?: boolean;
+  navLabel?: string;
   heading?: string;
   openSubtitle?: string;
   closedSubtitle?: string;
@@ -430,6 +453,8 @@ export interface EventSessionsBlock {
 export interface EventSpeakersBlock {
   _type: "speakersBlock";
   _key: string;
+  showInNav?: boolean;
+  navLabel?: string;
   heading?: string;
   speakers: readonly EventSpeaker[];
 }
@@ -437,6 +462,8 @@ export interface EventSpeakersBlock {
 export interface EventSponsorsBlock {
   _type: "sponsorsBlock";
   _key: string;
+  showInNav?: boolean;
+  navLabel?: string;
   heading?: string;
   subtitle?: string;
   sponsors: readonly EventSponsor[];
@@ -445,6 +472,8 @@ export interface EventSponsorsBlock {
 export interface EventFaqBlock {
   _type: "faqBlock";
   _key: string;
+  showInNav?: boolean;
+  navLabel?: string;
   heading?: string;
   items: readonly EventFaqItem[];
 }
@@ -452,6 +481,8 @@ export interface EventFaqBlock {
 export interface EventCtaBlock {
   _type: "ctaBlock";
   _key: string;
+  showInNav?: boolean;
+  navLabel?: string;
   banner: CtaBannerConfig;
 }
 
@@ -479,6 +510,7 @@ export interface EventDocument {
   locationUrl?: string;
   summary: string;
   branding: EventBrandingConfig;
+  header?: EventHeaderConfig;
   showBackLink?: boolean;
   showLogo?: boolean;
   showRegistration?: boolean;

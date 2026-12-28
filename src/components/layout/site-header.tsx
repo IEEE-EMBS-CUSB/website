@@ -7,19 +7,25 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { getSiteSettingsSync } from "@/lib/cms/site-settings-defaults";
 import type { SiteSettings } from "@/lib/cms/types";
+import { isEventDetailPath } from "@/lib/event-nav";
 import { cn } from "@/lib/utils";
 
 interface SiteHeaderProps {
   settings?: SiteSettings;
+  forceVisible?: boolean;
 }
 
-export function SiteHeader({ settings = getSiteSettingsSync() }: SiteHeaderProps) {
+export function SiteHeader({
+  settings = getSiteSettingsSync(),
+  forceVisible = false,
+}: SiteHeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const hiddenForEventPage = !forceVisible && isEventDetailPath(pathname);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || hiddenForEventPage) return;
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -30,7 +36,9 @@ export function SiteHeader({ settings = getSiteSettingsSync() }: SiteHeaderProps
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open]);
+  }, [open, hiddenForEventPage]);
+
+  if (hiddenForEventPage) return null;
 
   const headerCtaClassName =
     "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-embs-purple px-3 text-[0.8rem] font-semibold text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-px hover:bg-embs-purple-deep hover:shadow-[0_8px_18px_rgba(0,0,0,0.16)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 desktop:h-10 desktop:gap-2 desktop:px-[18px] desktop:text-[0.88rem]";

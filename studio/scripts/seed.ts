@@ -766,6 +766,24 @@ async function buildDocuments(uploader: AssetUploader) {
         alt: "CUBES Summit logo",
       }),
       accentColor: "#ffc627",
+      showEmbsLogoInHeader: true,
+      headerLogos: [
+        {
+          _type: "eventHeaderLogo",
+          _key: "cubes27-hdr-cubes",
+          name: "CUBES",
+          href: "#top",
+          logo: await img({
+            src: "/images/cubes-logo.png",
+            alt: "CUBES",
+          }),
+        },
+        {
+          _type: "eventHeaderPartnerLogo",
+          _key: "cubes27-hdr-sbme",
+          partner: ref("partner-sbme"),
+        },
+      ],
       showBackLink: true,
       showLogo: true,
       showRegistration: true,
@@ -983,6 +1001,24 @@ async function buildDocuments(uploader: AssetUploader) {
         alt: "CUBES Summit logo",
       }),
       accentColor: "#ffc627",
+      showEmbsLogoInHeader: true,
+      headerLogos: [
+        {
+          _type: "eventHeaderLogo",
+          _key: "cubes26-hdr-cubes",
+          name: "CUBES",
+          href: "#top",
+          logo: await img({
+            src: "/images/cubes-logo.png",
+            alt: "CUBES",
+          }),
+        },
+        {
+          _type: "eventHeaderPartnerLogo",
+          _key: "cubes26-hdr-sbme",
+          partner: ref("partner-sbme"),
+        },
+      ],
       showBackLink: true,
       showLogo: true,
       showRegistration: false,

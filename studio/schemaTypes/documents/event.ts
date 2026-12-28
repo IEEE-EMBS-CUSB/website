@@ -8,6 +8,7 @@ export const eventDocument = defineType({
   groups: [
     { name: "basics", title: "Basics & Logistics", default: true },
     { name: "branding", title: "Hero & Branding" },
+    { name: "header", title: "Header & Navigation" },
     { name: "sections", title: "Page Builder Sections" },
   ],
   fields: [
@@ -188,6 +189,80 @@ export const eventDocument = defineType({
       type: "boolean",
       group: "branding",
       initialValue: true,
+    }),
+    defineField({
+      name: "showEmbsLogoInHeader",
+      title: "Show IEEE EMBS main logo in header",
+      type: "boolean",
+      group: "header",
+      description:
+        "Enabled by default (links back to /). Turn off to replace it completely with the custom logos below.",
+      initialValue: true,
+    }),
+    defineField({
+      name: "headerLogos",
+      title: "Additional header logos",
+      type: "array",
+      group: "header",
+      description:
+        "Logos shown next to (or instead of) the IEEE EMBS logo in this event's mini-site header. Drag to reorder.",
+      of: [
+        defineArrayMember({
+          name: "eventHeaderLogo",
+          title: "Custom Logo",
+          type: "object",
+          fields: [
+            defineField({
+              name: "name",
+              title: "Name (used for accessibility label)",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "logo",
+              title: "Logo image",
+              type: "imageAsset",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "href",
+              title: "Link URL (optional)",
+              type: "string",
+              description: "e.g. #top, /events, or https://...",
+            }),
+          ],
+          preview: {
+            select: { title: "name", subtitle: "href", media: "logo" },
+          },
+        }),
+        defineArrayMember({
+          name: "eventHeaderPartnerLogo",
+          title: "Partner / Sponsor Logo",
+          type: "object",
+          fields: [
+            defineField({
+              name: "partner",
+              title: "Partner / Sponsor",
+              type: "reference",
+              to: [{ type: "partner" }],
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "hrefOverride",
+              title: "Link URL override (optional)",
+              type: "string",
+              description: "Overrides the partner's default website URL if set.",
+            }),
+          ],
+          preview: {
+            select: {
+              title: "partner.name",
+              subtitle: "partner.href",
+              media: "partner.logo",
+            },
+          },
+        }),
+      ],
     }),
     defineField({
       name: "sections",

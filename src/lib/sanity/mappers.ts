@@ -18,6 +18,7 @@ import type {
   EventDocument,
   EventFaqItem,
   EventGalleryPhoto,
+  EventHeaderLogo,
   EventHighlightPillar,
   EventSectionBlock,
   EventsPageData,
@@ -298,6 +299,8 @@ export interface RawEventDocument {
   showLogo?: boolean | null;
   showRegistration?: boolean | null;
   showLogistics?: boolean | null;
+  showEmbsLogoInHeader?: boolean | null;
+  headerLogos?: Array<Record<string, unknown>> | null;
   sections?: Array<Record<string, unknown>> | null;
 }
 
@@ -1036,12 +1039,79 @@ export function mapContactPage(
   };
 }
 
+function mapEventHeaderLogos(
+  rawList: Array<Record<string, unknown>> | null | undefined
+): EventHeaderLogo[] {
+  return (rawList ?? [])
+    .map((item, idx): EventHeaderLogo | null => {
+      const type = typeof item._type === "string" ? item._type : "";
+      const id =
+        typeof item._key === "string" && item._key.trim()
+          ? item._key.trim()
+          : `hdr-logo-${idx}`;
+
+      if (type === "eventHeaderLogo") {
+        const name = typeof item.name === "string" ? item.name.trim() : "";
+        if (!name) return null;
+        const asset = resolveMediaAsset(
+          item.logo as SanityImageField | null | undefined,
+          { width: 320, fallbackAlt: name }
+        );
+        if (!asset) return null;
+        const href =
+          typeof item.href === "string" && item.href.trim()
+            ? item.href.trim()
+            : undefined;
+        return {
+          id,
+          name,
+          src: asset.src,
+          alt: asset.alt,
+          width: asset.width,
+          height: asset.height,
+          href,
+        };
+      }
+
+      if (type === "eventHeaderPartnerLogo") {
+        const partner = mapPartner(item.partner as RawPartner | null | undefined);
+        if (!partner) return null;
+        const hrefOverride =
+          typeof item.hrefOverride === "string" && item.hrefOverride.trim()
+            ? item.hrefOverride.trim()
+            : undefined;
+        return {
+          id,
+          name: partner.name,
+          src: partner.logoSrc,
+          alt: partner.alt,
+          width: partner.width,
+          height: partner.height,
+          href: hrefOverride ?? partner.href,
+        };
+      }
+
+      return null;
+    })
+    .filter((logo): logo is EventHeaderLogo => logo !== null);
+}
+
 function mapEventSectionBlock(
   raw: Record<string, unknown>,
   idx: number
 ): EventSectionBlock | null {
   const type = typeof raw._type === "string" ? raw._type : "";
   const key = typeof raw._key === "string" ? raw._key : `${type}-${idx}`;
+  const showInNav =
+    typeof raw.showInNav === "boolean" ? raw.showInNav : undefined;
+  const navLabel =
+    typeof raw.navLabel === "string" && raw.navLabel.trim()
+      ? raw.navLabel.trim()
+      : undefined;
+  const navMeta = {
+    ...(showInNav !== undefined ? { showInNav } : {}),
+    ...(navLabel !== undefined ? { navLabel } : {}),
+  };
 
   switch (type) {
     case "overviewBlock": {
@@ -1075,6 +1145,7 @@ function mapEventSectionBlock(
       return {
         _type: "overviewBlock",
         _key: key,
+        ...navMeta,
         heading: typeof raw.heading === "string" ? raw.heading.trim() : undefined,
         paragraphs,
         showHighlights:
@@ -1109,6 +1180,7 @@ function mapEventSectionBlock(
       return {
         _type: "galleryBlock",
         _key: key,
+        ...navMeta,
         heading: typeof raw.heading === "string" ? raw.heading.trim() : undefined,
         subtitle:
           typeof raw.subtitle === "string" ? raw.subtitle.trim() : undefined,
@@ -1158,6 +1230,7 @@ function mapEventSectionBlock(
       return {
         _type: "agendaBlock",
         _key: key,
+        ...navMeta,
         heading: typeof raw.heading === "string" ? raw.heading.trim() : undefined,
         subtitle:
           typeof raw.subtitle === "string" ? raw.subtitle.trim() : undefined,
@@ -1169,6 +1242,7 @@ function mapEventSectionBlock(
       return {
         _type: "sessionsBlock",
         _key: key,
+        ...navMeta,
         heading: typeof raw.heading === "string" ? raw.heading.trim() : undefined,
         openSubtitle:
           typeof raw.openSubtitle === "string"
@@ -1214,6 +1288,7 @@ function mapEventSectionBlock(
       return {
         _type: "speakersBlock",
         _key: key,
+        ...navMeta,
         heading: typeof raw.heading === "string" ? raw.heading.trim() : undefined,
         speakers,
       };
@@ -1247,6 +1322,7 @@ function mapEventSectionBlock(
       return {
         _type: "sponsorsBlock",
         _key: key,
+        ...navMeta,
         heading: typeof raw.heading === "string" ? raw.heading.trim() : undefined,
         subtitle:
           typeof raw.subtitle === "string" ? raw.subtitle.trim() : undefined,
@@ -1278,6 +1354,7 @@ function mapEventSectionBlock(
       return {
         _type: "faqBlock",
         _key: key,
+        ...navMeta,
         heading: typeof raw.heading === "string" ? raw.heading.trim() : undefined,
         items,
       };
@@ -1293,6 +1370,7 @@ function mapEventSectionBlock(
       return {
         _type: "ctaBlock",
         _key: key,
+        ...navMeta,
         banner: {
           enabled: rawBanner.enabled ?? true,
           surface: rawBanner.surface === "white" ? "white" : "paper",
@@ -1359,6 +1437,10 @@ export function mapEventDocument(
       logoUrl: logoUrl ?? undefined,
       gradientColor: raw.gradientColor?.trim() || undefined,
       accentColor: raw.accentColor?.trim() || "#ffc627",
+    },
+    header: {
+      showEmbsLogo: raw.showEmbsLogoInHeader ?? true,
+      logos: mapEventHeaderLogos(raw.headerLogos),
     },
     showBackLink: raw.showBackLink ?? true,
     showLogo: raw.showLogo ?? Boolean(logoUrl),

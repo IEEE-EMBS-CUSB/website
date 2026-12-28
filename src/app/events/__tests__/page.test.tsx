@@ -106,14 +106,48 @@ describe("Event detail template (/events/[slug])", () => {
     const logoImg = screen.getByAltText(/CUBES 2027 logo/i);
     expect(detailsRail).toContainElement(logoImg);
 
-    // Single crisp Register CTA (no duplicate button wall)
-    const registerLinks = screen.getAllByRole("link", { name: /^Register$/i });
-    expect(registerLinks).toHaveLength(1);
-    expect(registerLinks[0]).toHaveAttribute(
+    // Event header renders IEEE EMBS logo + co-host logos + dynamic section anchor links
+    const eventHeader = document.querySelector('[data-slot="event-header"]');
+    expect(eventHeader).toBeInTheDocument();
+    expect(
+      eventHeader?.querySelector('img[alt*="EMBS"]')
+    ).toBeInTheDocument();
+    expect(eventHeader?.querySelector('img[alt="CUBES"]')).toBeInTheDocument();
+    expect(
+      eventHeader?.querySelector('img[alt*="Biomedical"]')
+    ).toBeInTheDocument();
+
+    for (const [label, hash] of [
+      ["Overview", "#overview"],
+      ["Sessions", "#sessions"],
+      ["Sponsors", "#sponsors"],
+      ["FAQ", "#faq"],
+    ] as const) {
+      const link = eventHeader?.querySelector(`a[href="${hash}"]`);
+      expect(link, label).toBeInTheDocument();
+      expect(document.getElementById(hash.slice(1))).toBeInTheDocument();
+    }
+
+    // One Register CTA inside the hero banner and one inside the event header
+    const bannerRegisterLinks = Array.from(
+      banner?.querySelectorAll("a") ?? []
+    ).filter((a) => /^Register$/i.test(a.textContent?.trim() ?? ""));
+    expect(bannerRegisterLinks).toHaveLength(1);
+    expect(bannerRegisterLinks[0]).toHaveAttribute(
       "href",
       expect.stringContaining("/e/cubes-2027/register")
     );
-    expect(registerLinks[0]).toHaveAttribute("target", "_blank");
+    expect(bannerRegisterLinks[0]).toHaveAttribute("target", "_blank");
+
+    const headerRegisterLinks = Array.from(
+      eventHeader?.querySelectorAll("a") ?? []
+    ).filter((a) => /^Register$/i.test(a.textContent?.trim() ?? ""));
+    expect(headerRegisterLinks).toHaveLength(1);
+    expect(headerRegisterLinks[0]).toHaveAttribute(
+      "href",
+      expect.stringContaining("/e/cubes-2027/register")
+    );
+    expect(headerRegisterLinks[0]).toHaveAttribute("target", "_blank");
 
     expect(
       screen.getByRole("heading", { level: 2, name: /About this event/i })
@@ -139,6 +173,21 @@ describe("Event detail template (/events/[slug])", () => {
     expect(
       screen.queryByRole("link", { name: /^Register$/i })
     ).not.toBeInTheDocument();
+
+    // Event header lists rendered sections with matching anchor IDs and balances with All events
+    const eventHeader = document.querySelector('[data-slot="event-header"]');
+    expect(eventHeader).toBeInTheDocument();
+    expect(eventHeader?.querySelector('a[href="/events"]')).toBeInTheDocument();
+    for (const hash of [
+      "#overview",
+      "#gallery",
+      "#agenda",
+      "#speakers",
+      "#sponsors",
+    ]) {
+      expect(eventHeader?.querySelector(`a[href="${hash}"]`)).toBeInTheDocument();
+      expect(document.getElementById(hash.slice(1))).toBeInTheDocument();
+    }
 
     // Event recap sits above Event gallery in document order
     const recapHeading = screen.getByRole("heading", {

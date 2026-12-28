@@ -8,6 +8,8 @@ import type { EventGalleryPhoto } from "@/lib/events";
 import { cn } from "@/lib/utils";
 
 interface EventGalleryProps {
+  id?: string;
+  headingId?: string;
   photos: readonly EventGalleryPhoto[];
   eventTitle: string;
   heading?: string;
@@ -121,6 +123,8 @@ function getGalleryTileLayout(index: number, total: number): GalleryTileLayout {
 }
 
 export function EventGallery({
+  id,
+  headingId = "event-gallery-heading",
   photos,
   eventTitle,
   heading = "Event gallery",
@@ -136,15 +140,16 @@ export function EventGallery({
 
   return (
     <section
-      aria-labelledby="event-gallery-heading"
+      id={id}
+      aria-labelledby={headingId}
       data-slot="event-gallery"
-      className="border-t border-border bg-white"
+      className="scroll-mt-24 border-t border-border bg-white desktop:scroll-mt-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 py-16 desktop:px-8 desktop:py-24">
         <div className="flex flex-col justify-between gap-3 pb-10 desktop:flex-row desktop:items-end">
           <div>
             <h2
-              id="event-gallery-heading"
+              id={headingId}
               className="text-balance text-[clamp(1.85rem,3.2vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.03em] text-ieee-navy"
             >
               {heading}

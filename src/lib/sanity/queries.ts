@@ -143,9 +143,25 @@ const EVENT_PROJECTION = `{
   showLogo,
   showRegistration,
   showLogistics,
+  showEmbsLogoInHeader,
+  headerLogos[] {
+    _type,
+    _key,
+    _type == "eventHeaderLogo" => {
+      name,
+      href,
+      logo ${IMAGE_PROJECTION}
+    },
+    _type == "eventHeaderPartnerLogo" => {
+      hrefOverride,
+      partner-> ${PARTNER_PROJECTION}
+    }
+  },
   sections[] {
     _type,
     _key,
+    showInNav,
+    navLabel,
     _type == "overviewBlock" => {
       heading,
       paragraphs,

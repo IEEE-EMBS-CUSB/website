@@ -1,8 +1,22 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SiteHeader } from "@/components/layout/site-header";
 import { NAV_LINKS, PORTAL_URL } from "@/lib/site";
+
+let mockPathname = "/";
+
+vi.mock("next/navigation", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("next/navigation")>();
+  return {
+    ...actual,
+    usePathname: () => mockPathname,
+  };
+});
+
+beforeEach(() => {
+  mockPathname = "/";
+});
 
 afterEach(cleanup);
 
@@ -66,5 +80,22 @@ describe("SiteHeader", () => {
     const primary = screen.getByRole("navigation", { name: "Primary" });
     expect(primary.className).toContain("w-full");
     expect(primary.className).toContain("px-3");
+  });
+
+  it("hides itself on event detail routes unless forceVisible is true", () => {
+    mockPathname = "/events/cubes-2027";
+    const { container, rerender } = render(<SiteHeader />);
+    expect(container.firstChild).toBeNull();
+
+    rerender(<SiteHeader forceVisible />);
+    expect(
+      screen.getByRole("navigation", { name: "Primary" })
+    ).toBeInTheDocument();
+
+    mockPathname = "/events";
+    rerender(<SiteHeader />);
+    expect(
+      screen.getByRole("navigation", { name: "Primary" })
+    ).toBeInTheDocument();
   });
 });

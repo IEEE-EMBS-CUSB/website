@@ -81,11 +81,34 @@ describe("Sanity helpers & mappers", () => {
       platformEventSlug: "cubes-2027",
       coverImage: SANITY_IMAGE_STUB,
       headerImage: SANITY_IMAGE_STUB,
+      showEmbsLogoInHeader: false,
+      headerLogos: [
+        {
+          _type: "eventHeaderLogo",
+          _key: "hdr-custom-1",
+          name: "CUBES",
+          href: "#top",
+          logo: SANITY_IMAGE_STUB,
+        },
+        {
+          _type: "eventHeaderPartnerLogo",
+          _key: "hdr-partner-1",
+          hrefOverride: "https://sbme.cu.edu.eg",
+          partner: {
+            _id: "partner-sbme",
+            name: "SBME Department",
+            href: "https://eng.cu.edu.eg",
+            logo: SANITY_IMAGE_STUB,
+          },
+        },
+      ],
       showRegistration: true,
       sections: [
         {
           _type: "overviewBlock",
           _key: "ov-1",
+          showInNav: true,
+          navLabel: "Intro",
           heading: "Event recap",
           paragraphs: ["Paragraph one."],
           showHighlights: true,
@@ -96,6 +119,7 @@ describe("Sanity helpers & mappers", () => {
         {
           _type: "galleryBlock",
           _key: "gal-1",
+          showInNav: false,
           heading: "Gallery",
           photos: [{ ...SANITY_IMAGE_STUB, _key: "p-1", caption: "Main hall" }],
         },
@@ -120,9 +144,24 @@ describe("Sanity helpers & mappers", () => {
     expect(mapped).not.toBeNull();
     expect(mapped?.slug).toBe("cubes-2027");
     expect(mapped?.coverImage.objectPosition).toBe("68% 45%");
+    expect(mapped?.header?.showEmbsLogo).toBe(false);
+    expect(mapped?.header?.logos).toHaveLength(2);
+    expect(mapped?.header?.logos[0]).toMatchObject({
+      id: "hdr-custom-1",
+      name: "CUBES",
+      href: "#top",
+    });
+    expect(mapped?.header?.logos[1]).toMatchObject({
+      id: "hdr-partner-1",
+      name: "SBME Department",
+      href: "https://sbme.cu.edu.eg",
+    });
     expect(mapped?.sections).toHaveLength(3);
     expect(mapped?.sections[0]._type).toBe("overviewBlock");
+    expect(mapped?.sections[0].showInNav).toBe(true);
+    expect(mapped?.sections[0].navLabel).toBe("Intro");
     expect(mapped?.sections[1]._type).toBe("galleryBlock");
+    expect(mapped?.sections[1].showInNav).toBe(false);
     expect(mapped?.sections[2]._type).toBe("sponsorsBlock");
   });
 

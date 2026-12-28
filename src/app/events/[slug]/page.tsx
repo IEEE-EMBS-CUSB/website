@@ -12,9 +12,12 @@ import {
 } from "lucide-react";
 import { EventAgenda } from "@/components/events/event-agenda";
 import { EventGallery } from "@/components/events/event-gallery";
+import { EventHeader } from "@/components/events/event-header";
 import { CtaBanner } from "@/components/layout/cta-banner";
 import { buildEventHeroScrims } from "@/lib/banner-scrim";
+import { getSiteSettings } from "@/lib/cms/site-settings";
 import type { EventSectionBlock, EventSponsor } from "@/lib/cms/types";
+import { buildEventSectionNavigation } from "@/lib/event-nav";
 import { getEventBySlug } from "@/lib/events";
 import { fetchPortalEventAvailability } from "@/lib/events-availability-api";
 import { formatDisplayDate } from "@/lib/format";
@@ -62,23 +65,28 @@ export async function generateMetadata({
 }
 
 function SponsorsBand({
+  id,
+  headingId = "event-sponsors-heading",
   heading = "Sponsors & Partners",
   subtitle = "Academic institutions and industry partners supporting this event.",
   sponsors,
 }: {
+  id?: string;
+  headingId?: string;
   heading?: string;
   subtitle?: string;
   sponsors: readonly EventSponsor[];
 }) {
   return (
     <section
-      aria-labelledby="event-sponsors-heading"
-      className="border-t border-border bg-white"
+      id={id}
+      aria-labelledby={headingId}
+      className="scroll-mt-24 border-t border-border bg-white desktop:scroll-mt-28"
     >
       <div className="mx-auto max-w-[1200px] px-5 py-14 desktop:px-8 desktop:py-20">
         <div className="pb-10">
           <h2
-            id="event-sponsors-heading"
+            id={headingId}
             className="text-balance text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ieee-navy"
           >
             {heading}
@@ -141,7 +149,10 @@ export default async function EventDetailPage({
   params,
 }: EventDetailPageProps) {
   const { slug } = await params;
-  const event = await getEventBySlug(slug);
+  const [event, settings] = await Promise.all([
+    getEventBySlug(slug),
+    getSiteSettings(),
+  ]);
 
   if (!event) {
     notFound();
@@ -178,6 +189,17 @@ export default async function EventDetailPage({
   const firstOverviewKey = event.sections.find(
     (block) => block._type === "overviewBlock"
   )?._key;
+  const hasRenderableSessions = Boolean(
+    availability?.hasSessions && availability.sessions.length > 0
+  );
+  const { anchorIdsByKey, navItems } = buildEventSectionNavigation({
+    sections: event.sections,
+    firstOverviewKey,
+    showDetailsRail,
+    hasRenderableSessions,
+  });
+  const showEmbsLogo = event.header?.showEmbsLogo ?? true;
+  const extraLogos = event.header?.logos ?? [];
 
   const renderDetailsRail = (horizontal: boolean) => {
     if (!showDetailsRail) return null;
@@ -292,6 +314,8 @@ export default async function EventDetailPage({
   };
 
   const renderSection = (block: EventSectionBlock): ReactNode => {
+    const sectionId = anchorIdsByKey[block._key];
+
     switch (block._type) {
       case "overviewBlock": {
         const hasParagraphs = block.paragraphs.length > 0;
@@ -305,11 +329,12 @@ export default async function EventDetailPage({
         return (
           <section
             key={block._key}
+            id={sectionId}
             aria-labelledby={
               hasParagraphs ? `event-overview-${block._key}` : undefined
             }
             aria-label={!hasParagraphs ? "Event overview and details" : undefined}
-            className="bg-white"
+            className="scroll-mt-24 bg-white desktop:scroll-mt-28"
           >
             <div className="mx-auto max-w-[1200px] px-5 py-16 desktop:px-8 desktop:py-24">
               {hasParagraphs || hasHighlights ? (
@@ -375,6 +400,8 @@ export default async function EventDetailPage({
         return (
           <EventGallery
             key={block._key}
+            id={sectionId}
+            headingId={`event-gallery-heading-${block._key}`}
             photos={block.photos}
             eventTitle={event.title}
             heading={block.heading}
@@ -387,10 +414,12 @@ export default async function EventDetailPage({
         return (
           <div
             key={block._key}
-            className="border-t border-border bg-[var(--paper)] py-14 desktop:py-20"
+            id={sectionId}
+            className="scroll-mt-24 border-t border-border bg-[var(--paper)] py-14 desktop:scroll-mt-28 desktop:py-20"
           >
             <div className="mx-auto max-w-[1200px] px-5 desktop:px-8">
               <EventAgenda
+                headingId={`event-agenda-heading-${block._key}`}
                 items={block.items}
                 accentColor={accentColor}
                 heading={block.heading}
@@ -401,22 +430,20 @@ export default async function EventDetailPage({
         );
 
       case "sessionsBlock":
-        if (
-          !availability?.hasSessions ||
-          availability.sessions.length === 0
-        ) {
+        if (!hasRenderableSessions || !availability) {
           return null;
         }
         return (
           <section
             key={block._key}
-            aria-labelledby="event-sessions-heading"
-            className="border-t border-border bg-white"
+            id={sectionId}
+            aria-labelledby={`event-sessions-heading-${block._key}`}
+            className="scroll-mt-24 border-t border-border bg-white desktop:scroll-mt-28"
           >
             <div className="mx-auto max-w-[1200px] px-5 py-14 desktop:px-8 desktop:py-20">
               <div className="pb-8">
                 <h2
-                  id="event-sessions-heading"
+                  id={`event-sessions-heading-${block._key}`}
                   className="text-balance text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ieee-navy"
                 >
                   {block.heading ?? "Sessions & Workshops"}
@@ -514,12 +541,13 @@ export default async function EventDetailPage({
         return (
           <section
             key={block._key}
-            aria-labelledby="event-speakers-heading"
-            className="border-t border-border bg-white"
+            id={sectionId}
+            aria-labelledby={`event-speakers-heading-${block._key}`}
+            className="scroll-mt-24 border-t border-border bg-white desktop:scroll-mt-28"
           >
             <div className="mx-auto max-w-[1200px] px-5 py-14 desktop:px-8 desktop:py-20">
               <h2
-                id="event-speakers-heading"
+                id={`event-speakers-heading-${block._key}`}
                 className="text-balance text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ieee-navy"
               >
                 {block.heading ?? "Featured speakers"}
@@ -548,6 +576,8 @@ export default async function EventDetailPage({
         return (
           <SponsorsBand
             key={block._key}
+            id={sectionId}
+            headingId={`event-sponsors-heading-${block._key}`}
             heading={block.heading}
             subtitle={block.subtitle}
             sponsors={block.sponsors}
@@ -559,12 +589,13 @@ export default async function EventDetailPage({
         return (
           <section
             key={block._key}
-            aria-labelledby="event-faq-heading"
-            className="border-t border-border bg-white"
+            id={sectionId}
+            aria-labelledby={`event-faq-heading-${block._key}`}
+            className="scroll-mt-24 border-t border-border bg-white desktop:scroll-mt-28"
           >
             <div className="mx-auto max-w-[1200px] px-5 py-14 desktop:px-8 desktop:py-20">
               <h2
-                id="event-faq-heading"
+                id={`event-faq-heading-${block._key}`}
                 className="text-balance text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ieee-navy"
               >
                 {block.heading ?? "Frequently asked questions"}
@@ -589,6 +620,7 @@ export default async function EventDetailPage({
         return (
           <CtaBanner
             key={block._key}
+            id={sectionId}
             config={block.banner}
             headingId={`event-cta-${block._key}`}
           />
@@ -600,10 +632,21 @@ export default async function EventDetailPage({
   };
 
   return (
-    <main id="main-content" className="flex-1 bg-white">
-      {/* Full-bleed photographic hero with above-the-fold Back link and single primary CTA */}
-      <section
-        data-slot="event-banner"
+    <>
+      <EventHeader
+        eventTitle={event.title}
+        embsLogo={showEmbsLogo ? settings.brandLogo : null}
+        siteTitle={settings.siteTitle}
+        extraLogos={extraLogos}
+        navItems={navItems}
+        accentColor={accentColor}
+        registerUrl={canRegister && availability ? availability.registerUrl : null}
+      />
+      <main id="main-content" className="flex-1 bg-white">
+        {/* Full-bleed photographic hero with above-the-fold Back link and single primary CTA */}
+        <section
+          id="top"
+          data-slot="event-banner"
         aria-labelledby="event-detail-heading"
         style={{ backgroundColor: heroScrims.backgroundColor }}
         className="relative flex min-h-[70svh] flex-col justify-between overflow-hidden bg-ieee-navy desktop:min-h-[78svh]"
@@ -707,6 +750,7 @@ export default async function EventDetailPage({
 
       {/* Sanity Page Builder sections[] rendered in configured order */}
       {event.sections.map((block) => renderSection(block))}
-    </main>
+      </main>
+    </>
   );
 }

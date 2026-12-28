@@ -5,6 +5,7 @@ import type { CtaBannerConfig, CtaLink } from "@/lib/cms/types";
 import { cn } from "@/lib/utils";
 
 interface CtaBannerProps {
+  id?: string;
   config: CtaBannerConfig;
   headingId?: string;
 }
@@ -50,6 +51,7 @@ function ActionButton({
 }
 
 export function CtaBanner({
+  id,
   config,
   headingId = "cta-banner-heading",
 }: CtaBannerProps) {
@@ -57,9 +59,10 @@ export function CtaBanner({
 
   return (
     <section
+      id={id}
       aria-labelledby={headingId}
       className={cn(
-        "border-t border-border",
+        "scroll-mt-24 border-t border-border desktop:scroll-mt-28",
         config.surface === "white" ? "bg-white" : "bg-[var(--paper)]"
       )}
     >

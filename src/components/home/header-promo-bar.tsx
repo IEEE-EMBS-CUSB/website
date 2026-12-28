@@ -1,18 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Megaphone, X } from "lucide-react";
 import type { PromoBannerConfig } from "@/lib/cms/types";
+import { isEventDetailPath } from "@/lib/event-nav";
 
 interface HeaderPromoBarProps {
   promo: PromoBannerConfig | null;
 }
 
 export function HeaderPromoBar({ promo }: HeaderPromoBarProps) {
+  const pathname = usePathname();
   const [dismissed, setDismissed] = useState(false);
   const pillRef = useRef<HTMLDivElement>(null);
-  const isVisible = Boolean(promo?.enabled && !dismissed);
+  const isVisible = Boolean(
+    promo?.enabled && !dismissed && !isEventDetailPath(pathname)
+  );
 
   useEffect(() => {
     const root = document.documentElement;

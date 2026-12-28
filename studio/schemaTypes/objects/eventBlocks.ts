@@ -1,11 +1,32 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { BulkGalleryImageArrayInput } from "../../components/BulkImageArrayInput";
 
+function sectionNavFields(defaultShowInNav: boolean) {
+  return [
+    defineField({
+      name: "showInNav",
+      title: "Show in event header navigation",
+      type: "boolean",
+      initialValue: defaultShowInNav,
+    }),
+    defineField({
+      name: "navLabel",
+      title: "Header navigation label (optional)",
+      type: "string",
+      description:
+        "Short label for the floating event header. Leave blank to use the default section name.",
+      hidden: ({ parent }) => parent?.showInNav === false,
+      validation: (rule) => rule.max(32),
+    }),
+  ];
+}
+
 export const overviewBlock = defineType({
   name: "overviewBlock",
   title: "Overview / Event Recap",
   type: "object",
   fields: [
+    ...sectionNavFields(true),
     defineField({
       name: "heading",
       title: "Section heading",
@@ -79,6 +100,7 @@ export const galleryBlock = defineType({
   title: "Event Gallery",
   type: "object",
   fields: [
+    ...sectionNavFields(true),
     defineField({
       name: "heading",
       title: "Heading",
@@ -123,6 +145,7 @@ export const agendaBlock = defineType({
   title: "Agenda / Schedule",
   type: "object",
   fields: [
+    ...sectionNavFields(true),
     defineField({
       name: "heading",
       title: "Heading",
@@ -220,6 +243,7 @@ export const sessionsBlock = defineType({
   description:
     "Automatically fetches live session slots from EMBS-PLATFORM using this event's platformEventSlug.",
   fields: [
+    ...sectionNavFields(true),
     defineField({
       name: "heading",
       title: "Heading",
@@ -256,6 +280,7 @@ export const speakersBlock = defineType({
   title: "Featured Speakers",
   type: "object",
   fields: [
+    ...sectionNavFields(true),
     defineField({
       name: "heading",
       title: "Heading",
@@ -325,6 +350,7 @@ export const sponsorsBlock = defineType({
   title: "Sponsors & Partners",
   type: "object",
   fields: [
+    ...sectionNavFields(true),
     defineField({
       name: "heading",
       title: "Heading",
@@ -392,6 +418,7 @@ export const faqBlock = defineType({
   title: "Frequently Asked Questions",
   type: "object",
   fields: [
+    ...sectionNavFields(true),
     defineField({
       name: "heading",
       title: "Heading",
@@ -444,6 +471,7 @@ export const ctaBlock = defineType({
   title: "Call-to-Action Banner",
   type: "object",
   fields: [
+    ...sectionNavFields(false),
     defineField({
       name: "banner",
       title: "Banner settings",

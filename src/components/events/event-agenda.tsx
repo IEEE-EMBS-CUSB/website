@@ -6,6 +6,7 @@ import type { EventAgendaItem } from "@/lib/events";
 import { cn } from "@/lib/utils";
 
 interface EventAgendaProps {
+  headingId?: string;
   items: readonly EventAgendaItem[];
   accentColor: string;
   heading?: string;
@@ -13,6 +14,7 @@ interface EventAgendaProps {
 }
 
 export function EventAgenda({
+  headingId = "event-agenda-heading",
   items,
   accentColor,
   heading = "Agenda",
@@ -30,13 +32,13 @@ export function EventAgenda({
 
   return (
     <section
-      aria-labelledby="event-agenda-heading"
+      aria-labelledby={headingId}
       className="rounded-xl border border-border bg-white p-6 shadow-xs desktop:p-8"
     >
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 desktop:flex-row desktop:items-end">
         <div>
           <h2
-            id="event-agenda-heading"
+            id={headingId}
             className="font-heading text-xl font-bold text-ieee-navy desktop:text-2xl"
           >
             {heading}
