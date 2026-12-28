@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+
+const emptySubscribe = () => () => {};
 
 export interface LightboxPhoto {
   id: string;
@@ -23,6 +26,12 @@ export function ImageLightbox({
   activeIndex,
   onChangeIndex,
 }: ImageLightboxProps) {
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
   useEffect(() => {
     if (activeIndex === null || photos.length === 0) return;
 
@@ -40,12 +49,12 @@ export function ImageLightbox({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [activeIndex, photos.length, onChangeIndex]);
 
-  if (activeIndex === null || photos.length === 0) return null;
+  if (activeIndex === null || photos.length === 0 || !mounted) return null;
 
   const activePhoto = photos[activeIndex];
   if (!activePhoto) return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -123,6 +132,7 @@ export function ImageLightbox({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

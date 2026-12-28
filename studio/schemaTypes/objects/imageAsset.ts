@@ -27,5 +27,20 @@ export const imageAsset = defineType({
       description: "Optional short caption (used in event galleries).",
       hidden: ({ path }) => path.includes("helixMoments"),
     }),
+    defineField({
+      name: "originalAsset",
+      title: "Original asset (internal)",
+      type: "reference",
+      to: [{ type: "sanity.imageAsset" }],
+      hidden: true,
+      readOnly: true,
+    }),
+    defineField({
+      name: "editedAssetRef",
+      title: "Edited asset reference (internal)",
+      type: "string",
+      hidden: true,
+      readOnly: true,
+    }),
   ],
 });

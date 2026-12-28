@@ -23,6 +23,7 @@ import {
   setIfMissing,
   useClient,
 } from "sanity";
+import { StudioPortal } from "../lib/StudioPortal";
 
 const UPLOAD_CONCURRENCY = 4;
 const LIBRARY_PAGE_SIZE = 120;
@@ -190,8 +191,6 @@ function LibraryPickerModal({
     });
   }, [assets, searchQuery]);
 
-  if (!open) return null;
-
   const toggleAsset = (assetId: string) => {
     setSelectedIds((prev) =>
       prev.includes(assetId)
@@ -201,23 +200,25 @@ function LibraryPickerModal({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Select previously uploaded images"
-      onClick={onClose}
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 10000,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 20,
-        background: "rgba(10, 14, 22, 0.68)",
-        backdropFilter: "blur(3px)",
-      }}
-    >
+    <StudioPortal open={open}>
+      {open ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Select previously uploaded images"
+          onClick={onClose}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 100000,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 20,
+            background: "rgba(10, 14, 22, 0.68)",
+            backdropFilter: "blur(3px)",
+          }}
+        >
       <div
         onClick={(event) => event.stopPropagation()}
         style={{
@@ -615,6 +616,8 @@ function LibraryPickerModal({
         </div>
       </div>
     </div>
+      ) : null}
+    </StudioPortal>
   );
 }
 
