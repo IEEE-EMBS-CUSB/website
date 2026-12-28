@@ -1,5 +1,6 @@
 allowBuilds:
   esbuild: true
+  protobufjs: false
 minimumReleaseAgeExclude:
   - '@sanity/access-ui@7.1.0'
   - '@sanity/cli-core@3.19.1'

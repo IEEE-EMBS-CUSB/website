@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import EventsPage from "@/app/events/page";
 import EventDetailPage from "@/app/events/[slug]/page";
 import { EventsListView } from "@/components/events/events-list-view";
+import * as eventsModule from "@/lib/events";
 import { getEventsPageData } from "@/lib/events";
 import { MOCK_PORTAL_EVENT_AVAILABILITY } from "@/lib/events-availability-api";
 
@@ -79,6 +80,44 @@ describe("Events page", () => {
     expect(screen.getByText("Ramadan Iftar")).toBeInTheDocument();
     expect(screen.queryByText("CUBES 2027")).not.toBeInTheDocument();
   });
+
+  it("renders uncropped poster frames for 4:5 Instagram cover images and wide frames for landscape images", async () => {
+    const data = await getEventsPageData();
+    const posterEvent = {
+      ...data.events[0]!,
+      id: "poster-evt",
+      slug: "poster-evt",
+      title: "Poster Event",
+      coverImage: {
+        ...data.events[0]!.coverImage,
+        width: 819,
+        height: 1024,
+      },
+    };
+    const wideEvent = {
+      ...data.events[1]!,
+      id: "wide-evt",
+      slug: "wide-evt",
+      title: "Wide Event",
+      coverImage: {
+        ...data.events[1]!.coverImage,
+        width: 1920,
+        height: 1080,
+      },
+    };
+
+    render(<EventsListView events={[posterEvent, wideEvent]} ongoingBanner={null} />);
+
+    const mediaCards = Array.from(
+      document.querySelectorAll('[data-slot="event-card-media"]')
+    );
+    expect(mediaCards.map((el) => el.getAttribute("data-layout"))).toEqual([
+      "poster",
+      "wide",
+    ]);
+    expect(mediaCards[0]).not.toHaveClass("bg-ieee-navy");
+    expect(mediaCards[0]?.querySelectorAll("img")).toHaveLength(1);
+  });
 });
 
 describe("Event detail template (/events/[slug])", () => {
@@ -135,7 +174,7 @@ describe("Event detail template (/events/[slug])", () => {
     expect(bannerRegisterLinks).toHaveLength(1);
     expect(bannerRegisterLinks[0]).toHaveAttribute(
       "href",
-      expect.stringContaining("/e/cubes-2027/register")
+      "https://events.embs.ieeecusb.org/cubes-2027/register"
     );
     expect(bannerRegisterLinks[0]).toHaveAttribute("target", "_blank");
 
@@ -145,7 +184,7 @@ describe("Event detail template (/events/[slug])", () => {
     expect(headerRegisterLinks).toHaveLength(1);
     expect(headerRegisterLinks[0]).toHaveAttribute(
       "href",
-      expect.stringContaining("/e/cubes-2027/register")
+      "https://events.embs.ieeecusb.org/cubes-2027/register"
     );
     expect(headerRegisterLinks[0]).toHaveAttribute("target", "_blank");
 
@@ -274,5 +313,84 @@ describe("Event detail template (/events/[slug])", () => {
         params: Promise.resolve({ slug: "unlisted-platform-only-event" }),
       })
     ).rejects.toThrow("NEXT_NOT_FOUND");
+  });
+
+  it("renders direct Register links and Open status for an external registrationUrl", async () => {
+    const baseEvent = await eventsModule.getEventBySlug("smartx");
+    const spy = vi
+      .spyOn(eventsModule, "getEventBySlug")
+      .mockResolvedValueOnce({
+        ...baseEvent!,
+        showRegistration: true,
+        registrationUrl: "https://forms.gle/smartx-demo",
+        platformEventSlug: null,
+      });
+
+    try {
+      render(
+        await EventDetailPage({
+          params: Promise.resolve({ slug: "smartx" }),
+        })
+      );
+
+      const banner = document.querySelector('[data-slot="event-banner"]');
+      const eventHeader = document.querySelector('[data-slot="event-header"]');
+      const detailsRail = document.querySelector(
+        '[data-slot="event-details-rail"]'
+      );
+
+      const bannerRegisterLinks = Array.from(
+        banner?.querySelectorAll("a") ?? []
+      ).filter((a) => /^Register$/i.test(a.textContent?.trim() ?? ""));
+      expect(bannerRegisterLinks).toHaveLength(1);
+      expect(bannerRegisterLinks[0]).toHaveAttribute(
+        "href",
+        "https://forms.gle/smartx-demo"
+      );
+
+      const headerRegisterLinks = Array.from(
+        eventHeader?.querySelectorAll("a") ?? []
+      ).filter((a) => /^Register$/i.test(a.textContent?.trim() ?? ""));
+      expect(headerRegisterLinks).toHaveLength(1);
+      expect(headerRegisterLinks[0]).toHaveAttribute(
+        "href",
+        "https://forms.gle/smartx-demo"
+      );
+
+      expect(detailsRail).toHaveTextContent(/Open/);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it("renders a split uncropped poster hero when header image has 4:5 Instagram dimensions", async () => {
+    const baseEvent = await eventsModule.getEventBySlug("smartx");
+    const spy = vi
+      .spyOn(eventsModule, "getEventBySlug")
+      .mockResolvedValueOnce({
+        ...baseEvent!,
+        branding: {
+          ...baseEvent!.branding,
+          headerImageWidth: 819,
+          headerImageHeight: 1024,
+          heroLayout: "auto",
+        },
+      });
+
+    try {
+      render(
+        await EventDetailPage({
+          params: Promise.resolve({ slug: "smartx" }),
+        })
+      );
+
+      const banner = document.querySelector('[data-slot="event-banner"]');
+      expect(banner).toHaveAttribute("data-layout", "poster");
+      expect(
+        document.querySelector('[data-slot="event-hero-poster"]')
+      ).toBeInTheDocument();
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

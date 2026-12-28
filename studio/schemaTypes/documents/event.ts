@@ -7,6 +7,7 @@ export const eventDocument = defineType({
   type: "document",
   groups: [
     { name: "basics", title: "Basics & Logistics", default: true },
+    { name: "registration", title: "Registration" },
     { name: "branding", title: "Hero & Branding" },
     { name: "header", title: "Header & Navigation" },
     { name: "sections", title: "Page Builder Sections" },
@@ -106,25 +107,70 @@ export const eventDocument = defineType({
       group: "basics",
     }),
     defineField({
-      name: "platformEventSlug",
-      title: "EMBS-PLATFORM event slug (optional)",
-      type: "string",
-      group: "basics",
+      name: "showRegistration",
+      title: "Enable registration",
+      type: "boolean",
+      group: "registration",
       description:
-        "Loose link to portal.embs.ieeecusb.org/api/public/events/<slug>/availability. Leave empty for archive or non-portal events.",
+        "Toggle ON to display Register buttons (in the header and hero) and the Registration row using the URL below.",
+      initialValue: false,
+    }),
+    defineField({
+      name: "registrationUrl",
+      title: "Event registration URL",
+      type: "url",
+      group: "registration",
+      description:
+        "Paste the event link from events.embs.ieeecusb.org (or portal.embs.ieeecusb.org) to sync live seats, deadlines, and bookable sessions automatically — or paste any external form URL (e.g. Google Forms).",
+      validation: (rule) => rule.uri({ scheme: ["http", "https"] }),
+    }),
+    defineField({
+      name: "platformEventSlug",
+      title: "Legacy EMBS-PLATFORM event slug",
+      type: "string",
+      group: "registration",
+      deprecated: {
+        reason:
+          "Paste the full event link into 'Event registration URL' above instead.",
+      },
+      hidden: ({ document }) =>
+        Boolean(document?.registrationUrl) || !document?.platformEventSlug,
+      description:
+        "Legacy link to portal.embs.ieeecusb.org/api/public/events/<slug>/availability. Kept for backwards compatibility.",
     }),
     defineField({
       name: "coverImage",
-      title: "List thumbnail image",
+      title: "Event poster / list image (4:5 Instagram or wide photo)",
       type: "imageAsset",
       group: "branding",
+      description:
+        "Upload the existing 4:5 Instagram post (e.g. 819×1024 or 1080×1350) directly — no redesign needed. Cards adapt automatically so nothing gets cropped.",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "headerImage",
-      title: "Full-width hero photograph",
+      title: "Hero poster or post-event photo (optional)",
       type: "imageAsset",
       group: "branding",
+      description:
+        "Leave empty to reuse the event poster above. Upload a wide post-event photo here after the event ends for a full-bleed hero banner.",
+    }),
+    defineField({
+      name: "heroLayout",
+      title: "Hero layout mode",
+      type: "string",
+      group: "branding",
+      description:
+        "Auto detects portrait/square 4:5 Instagram posts and shows them uncropped beside the title, while wide photos fill the hero edge-to-edge.",
+      options: {
+        list: [
+          { title: "Auto (detect from image dimensions)", value: "auto" },
+          { title: "Poster split (4:5 / square uncropped)", value: "poster" },
+          { title: "Full-bleed banner (wide photo)", value: "full-bleed" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "auto",
     }),
     defineField({
       name: "logo",
@@ -175,13 +221,6 @@ export const eventDocument = defineType({
       type: "boolean",
       group: "branding",
       initialValue: true,
-    }),
-    defineField({
-      name: "showRegistration",
-      title: "Enable portal Registration CTA & availability check",
-      type: "boolean",
-      group: "branding",
-      initialValue: false,
     }),
     defineField({
       name: "showLogistics",

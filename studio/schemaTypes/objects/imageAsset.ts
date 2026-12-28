@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { ImageStudioInput } from "../../components/ImageStudioInput";
 
 export const imageAsset = defineType({
   name: "imageAsset",
@@ -6,6 +7,9 @@ export const imageAsset = defineType({
   type: "image",
   options: {
     hotspot: true,
+  },
+  components: {
+    input: ImageStudioInput,
   },
   fields: [
     defineField({

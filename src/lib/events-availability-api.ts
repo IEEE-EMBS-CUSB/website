@@ -1,4 +1,15 @@
-import { PORTAL_URL } from "@/lib/site";
+import { EVENTS_PORTAL_URL, PORTAL_URL } from "@/lib/site";
+
+export interface ParsedEventRegistration {
+  isPortalEvent: boolean;
+  slug: string | null;
+  directUrl: string | null;
+}
+
+const KNOWN_PORTAL_EVENT_HOSTS = new Set([
+  "events.embs.ieeecusb.org",
+  "portal.embs.ieeecusb.org",
+]);
 
 export interface PortalEventSessionSlot {
   start: string;
@@ -56,6 +67,105 @@ function getPortalApiBaseUrl(): string {
   return (configured?.trim() || PORTAL_URL).replace(/\/+$/, "");
 }
 
+function getKnownPortalHosts(): Set<string> {
+  const hosts = new Set(KNOWN_PORTAL_EVENT_HOSTS);
+  try {
+    hosts.add(new URL(getPortalApiBaseUrl()).hostname.toLowerCase());
+  } catch {
+    // Ignore invalid env URL override when matching hosts
+  }
+  return hosts;
+}
+
+function safeDecodeSegment(segment: string): string {
+  try {
+    return decodeURIComponent(segment).trim();
+  } catch {
+    return segment.trim();
+  }
+}
+
+export function parseEventRegistrationUrl(
+  rawUrl: string | null | undefined
+): ParsedEventRegistration | null {
+  const trimmed = rawUrl?.trim();
+  if (!trimmed) return null;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return null;
+  }
+
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return null;
+  }
+
+  const hostname = parsed.hostname.toLowerCase();
+  const knownHosts = getKnownPortalHosts();
+
+  if (!knownHosts.has(hostname)) {
+    return {
+      isPortalEvent: false,
+      slug: null,
+      directUrl: trimmed,
+    };
+  }
+
+  const segments = parsed.pathname
+    .split("/")
+    .map(safeDecodeSegment)
+    .filter(Boolean);
+
+  let slug: string | null = null;
+  if (
+    segments.length >= 4 &&
+    segments[0] === "api" &&
+    segments[1] === "public" &&
+    segments[2] === "events"
+  ) {
+    slug = segments[3] || null;
+  } else if (
+    segments.length >= 2 &&
+    (segments[0] === "e" || segments[0] === "events")
+  ) {
+    slug = segments[1] || null;
+  } else if (
+    hostname === "events.embs.ieeecusb.org" &&
+    segments.length >= 1 &&
+    segments[0] !== "api"
+  ) {
+    slug = segments[0] || null;
+  }
+
+  return {
+    isPortalEvent: true,
+    slug,
+    directUrl: trimmed,
+  };
+}
+
+export function resolveEventRegistration(input: {
+  registrationUrl?: string | null;
+  platformEventSlug?: string | null;
+}): ParsedEventRegistration | null {
+  if (input.registrationUrl?.trim()) {
+    return parseEventRegistrationUrl(input.registrationUrl);
+  }
+
+  const legacySlug = input.platformEventSlug?.trim();
+  if (legacySlug) {
+    return {
+      isPortalEvent: true,
+      slug: legacySlug,
+      directUrl: `${EVENTS_PORTAL_URL}/${encodeURIComponent(legacySlug)}/register`,
+    };
+  }
+
+  return null;
+}
+
 /**
  * Local mock responses mirroring EMBS-PLATFORM's public events availability API.
  * Used as fallback when a Sanity event points to a mock platform slug not yet
@@ -84,7 +194,7 @@ export const MOCK_PORTAL_EVENT_AVAILABILITY: Record<
     maxRegistrations: 400,
     registeredCount: 246,
     remainingRegistrations: 154,
-    registerUrl: `${PORTAL_URL}/e/cubes-2027/register`,
+    registerUrl: `${EVENTS_PORTAL_URL}/cubes-2027/register`,
     sessions: [
       {
         id: "sess-cv-clinic",
@@ -100,7 +210,7 @@ export const MOCK_PORTAL_EVENT_AVAILABILITY: Record<
         bookedCount: 11,
         remainingSlots: 7,
         isFull: false,
-        bookingUrl: `${PORTAL_URL}/e/cubes-2027/sessions/sess-cv-clinic`,
+        bookingUrl: `${EVENTS_PORTAL_URL}/cubes-2027/sessions/sess-cv-clinic`,
         slots: [
           {
             start: "2027-03-14T10:30:00.000Z",
@@ -132,7 +242,7 @@ export const MOCK_PORTAL_EVENT_AVAILABILITY: Record<
         bookedCount: 8,
         remainingSlots: 4,
         isFull: false,
-        bookingUrl: `${PORTAL_URL}/e/cubes-2027/sessions/sess-emg-booth`,
+        bookingUrl: `${EVENTS_PORTAL_URL}/cubes-2027/sessions/sess-emg-booth`,
         slots: [
           {
             start: "2027-03-14T12:00:00.000Z",
@@ -164,7 +274,7 @@ export const MOCK_PORTAL_EVENT_AVAILABILITY: Record<
     maxRegistrations: 120,
     registeredCount: 78,
     remainingRegistrations: 42,
-    registerUrl: `${PORTAL_URL}/e/clinical-imaging-seminar/register`,
+    registerUrl: `${EVENTS_PORTAL_URL}/clinical-imaging-seminar/register`,
     sessions: [],
   },
   "prototype-demo-day": {
@@ -186,7 +296,7 @@ export const MOCK_PORTAL_EVENT_AVAILABILITY: Record<
     maxRegistrations: 150,
     registeredCount: 64,
     remainingRegistrations: 86,
-    registerUrl: `${PORTAL_URL}/e/prototype-demo-day/register`,
+    registerUrl: `${EVENTS_PORTAL_URL}/prototype-demo-day/register`,
     sessions: [],
   },
 };

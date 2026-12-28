@@ -750,6 +750,7 @@ async function buildDocuments(uploader: AssetUploader) {
       venue: "Faculty of Engineering, Cairo University, Giza",
       locationUrl:
         "https://maps.google.com/?q=Faculty+of+Engineering+Cairo+University",
+      registrationUrl: "https://events.embs.ieeecusb.org/cubes-2027",
       platformEventSlug: "cubes-2027",
       coverImage: await img({
         src: "/images/events-cubes-keynote.jpg",

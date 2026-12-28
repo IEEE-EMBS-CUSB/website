@@ -136,14 +136,14 @@ describe("EventHeader", () => {
         extraLogos={[]}
         navItems={NAV_ITEMS}
         accentColor="#ffc627"
-        registerUrl="https://portal.embs.ieeecusb.org/e/cubes-2027/register"
+        registerUrl="https://events.embs.ieeecusb.org/cubes-2027/register"
       />
     );
 
     const register = screen.getByRole("link", { name: /Register/i });
     expect(register).toHaveAttribute(
       "href",
-      "https://portal.embs.ieeecusb.org/e/cubes-2027/register"
+      "https://events.embs.ieeecusb.org/cubes-2027/register"
     );
     expect(register).toHaveAttribute("target", "_blank");
     expect(register).toHaveAttribute("rel", expect.stringContaining("noreferrer"));

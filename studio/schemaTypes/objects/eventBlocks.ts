@@ -241,7 +241,7 @@ export const sessionsBlock = defineType({
   title: "Bookable Portal Sessions (EMBS-PLATFORM)",
   type: "object",
   description:
-    "Automatically fetches live session slots from EMBS-PLATFORM using this event's platformEventSlug.",
+    "Automatically fetches live session slots from EMBS-PLATFORM when this event's 'Event registration URL' (in the Registration tab) points to events.embs.ieeecusb.org or portal.embs.ieeecusb.org.",
   fields: [
     ...sectionNavFields(true),
     defineField({

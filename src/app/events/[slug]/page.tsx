@@ -18,8 +18,12 @@ import { buildEventHeroScrims } from "@/lib/banner-scrim";
 import { getSiteSettings } from "@/lib/cms/site-settings";
 import type { EventSectionBlock, EventSponsor } from "@/lib/cms/types";
 import { buildEventSectionNavigation } from "@/lib/event-nav";
+import { resolveEventHeroLayout } from "@/lib/event-media";
 import { getEventBySlug } from "@/lib/events";
-import { fetchPortalEventAvailability } from "@/lib/events-availability-api";
+import {
+  fetchPortalEventAvailability,
+  resolveEventRegistration,
+} from "@/lib/events-availability-api";
 import { formatDisplayDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -166,10 +170,15 @@ export default async function EventDetailPage({
     (block) => block._type === "sessionsBlock"
   );
 
+  const registration = resolveEventRegistration({
+    registrationUrl: event.registrationUrl,
+    platformEventSlug: event.platformEventSlug,
+  });
+  const portalSlug = registration?.isPortalEvent ? registration.slug : null;
   const shouldFetchAvailability =
-    (showRegistration || hasSessionsBlock) && Boolean(event.platformEventSlug);
+    (showRegistration || hasSessionsBlock) && Boolean(portalSlug);
   const availability = shouldFetchAvailability
-    ? await fetchPortalEventAvailability(event.platformEventSlug)
+    ? await fetchPortalEventAvailability(portalSlug)
     : null;
 
   const accentColor =
@@ -178,12 +187,27 @@ export default async function EventDetailPage({
       ? event.branding.accentColor
       : "#ffc627";
   const heroScrims = buildEventHeroScrims(event.branding.gradientColor);
+  const heroLayout = resolveEventHeroLayout({
+    layout: event.branding.heroLayout,
+    width: event.branding.headerImageWidth,
+    height: event.branding.headerImageHeight,
+  });
+  const isPosterHero =
+    heroLayout === "poster" && Boolean(event.branding.headerImageUrl);
 
-  const canRegister = Boolean(
-    showRegistration &&
-      availability?.isRegistrationOpen &&
-      availability.registerUrl
-  );
+  let canRegister = false;
+  let registerUrl: string | null = null;
+  if (showRegistration) {
+    if (registration?.isPortalEvent) {
+      if (availability?.isRegistrationOpen && availability.registerUrl) {
+        canRegister = true;
+        registerUrl = availability.registerUrl;
+      }
+    } else if (registration?.directUrl) {
+      canRegister = true;
+      registerUrl = registration.directUrl;
+    }
+  }
 
   const showDetailsRail = showLogo || showLogistics;
   const firstOverviewKey = event.sections.find(
@@ -296,8 +320,10 @@ export default async function EventDetailPage({
                         )}
                       </>
                     ) : (
-                      "Open on Member Portal"
+                      "Open on Event Portal"
                     )
+                  ) : canRegister ? (
+                    "Open"
                   ) : (
                     <span className="text-muted-foreground">
                       {availability?.registrationClosedReason ??
@@ -640,21 +666,28 @@ export default async function EventDetailPage({
         extraLogos={extraLogos}
         navItems={navItems}
         accentColor={accentColor}
-        registerUrl={canRegister && availability ? availability.registerUrl : null}
+        registerUrl={registerUrl}
       />
       <main id="main-content" className="flex-1 bg-white">
-        {/* Full-bleed photographic hero with above-the-fold Back link and single primary CTA */}
+        {/* Adaptive event hero: split uncropped 4:5 poster or full-bleed landscape photo */}
         <section
           id="top"
           data-slot="event-banner"
-        aria-labelledby="event-detail-heading"
-        style={{ backgroundColor: heroScrims.backgroundColor }}
-        className="relative flex min-h-[70svh] flex-col justify-between overflow-hidden bg-ieee-navy desktop:min-h-[78svh]"
-      >
+          data-layout={heroLayout}
+          aria-labelledby="event-detail-heading"
+          style={{ backgroundColor: heroScrims.backgroundColor }}
+          className={cn(
+            "relative flex flex-col justify-between overflow-hidden bg-ieee-navy",
+            isPosterHero
+              ? "min-h-[68svh] desktop:min-h-[76svh]"
+              : "min-h-[70svh] desktop:min-h-[78svh]"
+          )}
+        >
         {event.branding.headerImageUrl && (
           <Image
             src={event.branding.headerImageUrl}
-            alt={event.branding.headerImageAlt ?? event.title}
+            alt={isPosterHero ? "" : (event.branding.headerImageAlt ?? event.title)}
+            aria-hidden={isPosterHero ? true : undefined}
             fill
             preload
             sizes="100vw"
@@ -663,7 +696,10 @@ export default async function EventDetailPage({
                 ? { objectPosition: event.branding.headerImagePosition }
                 : undefined
             }
-            className="object-cover"
+            className={cn(
+              "object-cover",
+              isPosterHero && "scale-110 opacity-35 blur-2xl"
+            )}
           />
         )}
         <div
@@ -689,45 +725,108 @@ export default async function EventDetailPage({
           )}
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pt-16 pb-14 desktop:px-8 desktop:pb-20">
-          <h1
-            id="event-detail-heading"
-            className="max-w-[16ch] text-balance text-[clamp(2.65rem,5.6vw,4.75rem)] leading-[0.96] font-extrabold tracking-[-0.04em] text-white"
-          >
-            {event.title}
-          </h1>
-          <p className="mt-4 max-w-[54ch] text-base leading-[1.68] text-white/86 desktop:text-[1.06rem]">
-            {event.tagline}
-          </p>
-
-          {canRegister && availability && (
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <a
-                href={availability.registerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-gold px-6 text-sm font-bold text-ieee-navy transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+        {isPosterHero && event.branding.headerImageUrl ? (
+          <div className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 px-5 pt-10 pb-14 desktop:grid-cols-12 desktop:gap-12 desktop:px-8 desktop:pb-20">
+            <div className="desktop:col-span-7">
+              <h1
+                id="event-detail-heading"
+                className="max-w-[16ch] text-balance text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[0.96] font-extrabold tracking-[-0.04em] text-white"
               >
-                <span>Register</span>
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+                {event.title}
+              </h1>
+              <p className="mt-4 max-w-[54ch] text-base leading-[1.68] text-white/86 desktop:text-[1.06rem]">
+                {event.tagline}
+              </p>
 
-              {availability.remainingRegistrations !== null &&
-                availability.maxRegistrations !== null && (
-                  <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/84 tabular-nums">
-                    <Users
-                      className="size-4 text-brand-gold"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {availability.remainingRegistrations} of{" "}
-                      {availability.maxRegistrations} seats left
-                    </span>
-                  </p>
-                )}
+              {canRegister && registerUrl && (
+                <div className="mt-8 flex flex-wrap items-center gap-5">
+                  <a
+                    href={registerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-gold px-6 text-sm font-bold text-ieee-navy transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <span>Register</span>
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+
+                  {availability &&
+                    availability.remainingRegistrations !== null &&
+                    availability.maxRegistrations !== null && (
+                      <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/84 tabular-nums">
+                        <Users
+                          className="size-4 text-brand-gold"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {availability.remainingRegistrations} of{" "}
+                          {availability.maxRegistrations} seats left
+                        </span>
+                      </p>
+                    )}
+                </div>
+              )}
             </div>
-          )}
-        </div>
+
+            <div className="desktop:col-span-5">
+              <div
+                data-slot="event-hero-poster"
+                className="mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.45)] ring-1 ring-white/15 desktop:mr-0 desktop:ml-auto"
+              >
+                <Image
+                  src={event.branding.headerImageUrl}
+                  alt={event.branding.headerImageAlt ?? event.title}
+                  width={event.branding.headerImageWidth ?? 819}
+                  height={event.branding.headerImageHeight ?? 1024}
+                  preload
+                  sizes="(max-width: 960px) 90vw, 360px"
+                  className="block h-auto w-full"
+                />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pt-16 pb-14 desktop:px-8 desktop:pb-20">
+            <h1
+              id="event-detail-heading"
+              className="max-w-[16ch] text-balance text-[clamp(2.65rem,5.6vw,4.75rem)] leading-[0.96] font-extrabold tracking-[-0.04em] text-white"
+            >
+              {event.title}
+            </h1>
+            <p className="mt-4 max-w-[54ch] text-base leading-[1.68] text-white/86 desktop:text-[1.06rem]">
+              {event.tagline}
+            </p>
+
+            {canRegister && registerUrl && (
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <a
+                  href={registerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-brand-gold px-6 text-sm font-bold text-ieee-navy transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ffd24d] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                >
+                  <span>Register</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+
+                {availability &&
+                  availability.remainingRegistrations !== null &&
+                  availability.maxRegistrations !== null && (
+                    <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/84 tabular-nums">
+                      <Users
+                        className="size-4 text-brand-gold"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {availability.remainingRegistrations} of{" "}
+                        {availability.maxRegistrations} seats left
+                      </span>
+                    </p>
+                  )}
+              </div>
+            )}
+          </div>
+        )}
 
         <div
           aria-hidden="true"

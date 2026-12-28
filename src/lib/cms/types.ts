@@ -32,12 +32,17 @@ export interface CtaBannerConfig {
   surface?: "white" | "paper";
 }
 
+export type EventHeroLayout = "auto" | "poster" | "full-bleed";
+
 export interface PageBannerConfig {
   title: string;
   subtitle: string;
   imageSrc: string;
   imageAlt: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imagePosition?: string;
+  layout?: EventHeroLayout;
   logoSrc?: string;
   logoAlt?: string;
   logoInvert?: boolean;
@@ -337,7 +342,10 @@ export type EventStatus = "ongoing" | "upcoming" | "past";
 export interface EventBrandingConfig {
   headerImageUrl?: string;
   headerImageAlt?: string;
+  headerImageWidth?: number;
+  headerImageHeight?: number;
   headerImagePosition?: string;
+  heroLayout?: EventHeroLayout;
   logoUrl?: string;
   gradientColor?: string;
   accentColor?: string;
@@ -499,6 +507,7 @@ export type EventSectionBlock =
 export interface EventDocument {
   id: string;
   slug: string;
+  registrationUrl?: string | null;
   platformEventSlug: string | null;
   status: EventStatus;
   title: string;

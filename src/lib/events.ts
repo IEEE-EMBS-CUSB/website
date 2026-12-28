@@ -122,6 +122,7 @@ const EVENTS_LIST: readonly EventDocument[] = [
   {
     id: "cubes-2027",
     slug: "cubes-2027",
+    registrationUrl: "https://events.embs.ieeecusb.org/cubes-2027",
     platformEventSlug: "cubes-2027",
     status: "upcoming",
     title: "CUBES 2027",

@@ -79,6 +79,7 @@ describe("Sanity helpers & mappers", () => {
       timeLabel: "10:00 AM - 6:00 PM",
       venue: "Grand Hall",
       platformEventSlug: "cubes-2027",
+      registrationUrl: " https://events.embs.ieeecusb.org/cubes-2027 ",
       coverImage: SANITY_IMAGE_STUB,
       headerImage: SANITY_IMAGE_STUB,
       showEmbsLogoInHeader: false,
@@ -143,7 +144,13 @@ describe("Sanity helpers & mappers", () => {
 
     expect(mapped).not.toBeNull();
     expect(mapped?.slug).toBe("cubes-2027");
+    expect(mapped?.registrationUrl).toBe(
+      "https://events.embs.ieeecusb.org/cubes-2027"
+    );
     expect(mapped?.coverImage.objectPosition).toBe("68% 45%");
+    expect(mapped?.branding.headerImageWidth).toBe(1600);
+    expect(mapped?.branding.headerImageHeight).toBe(900);
+    expect(mapped?.branding.heroLayout).toBe("auto");
     expect(mapped?.header?.showEmbsLogo).toBe(false);
     expect(mapped?.header?.logos).toHaveLength(2);
     expect(mapped?.header?.logos[0]).toMatchObject({
@@ -211,6 +218,60 @@ describe("Sanity helpers & mappers", () => {
     expect(mapped.ongoingBanner).toBeNull();
     expect(mapped.events).toHaveLength(1);
     expect(mapped.events[0].slug).toBe("archive-summit");
+  });
+
+  it("propagates poster dimensions and heroLayout into ongoingBanner", () => {
+    const posterImage = {
+      asset: {
+        _id: "image-poster-819x1024-jpg",
+        url: "https://cdn.sanity.io/images/1w7c1fvd/production/poster-819x1024.jpg",
+        metadata: { dimensions: { width: 819, height: 1024 } },
+      },
+      alt: "CUBES poster",
+    };
+
+    const mapped = mapEventsPage(
+      {
+        page: { title: "Events", subtitle: "Upcoming" },
+        events: [
+          {
+            _id: "event-poster",
+            title: "Poster Summit",
+            slug: "poster-summit",
+            status: "ongoing",
+            tagline: "Instagram 4:5 poster.",
+            summary: "Summary.",
+            dateLabel: "Mar 2027",
+            timeLabel: "Full day",
+            venue: "Main Hall",
+            coverImage: posterImage,
+            heroLayout: "poster",
+            sections: [],
+          },
+        ],
+      },
+      {
+        title: "Fallback",
+        subtitle: "Fallback",
+        seoTitle: "Events",
+        seoDescription: "Events",
+        listHeading: "Events",
+        listSubtitle: "All events",
+        showStatusFilters: true,
+        ongoingBanner: null,
+        events: [],
+        bottomCta: {
+          enabled: true,
+          heading: "Sponsor",
+          body: "Reach out",
+          primaryAction: { label: "Contact", href: "/contact" },
+        },
+      }
+    );
+
+    expect(mapped.ongoingBanner?.imageWidth).toBe(819);
+    expect(mapped.ongoingBanner?.imageHeight).toBe(1024);
+    expect(mapped.ongoingBanner?.layout).toBe("poster");
   });
 
   it("maps Sanity webhook document types to precise cache tags", () => {

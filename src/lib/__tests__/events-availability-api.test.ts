@@ -2,11 +2,61 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   fetchPortalEventAvailability,
   MOCK_PORTAL_EVENT_AVAILABILITY,
+  parseEventRegistrationUrl,
+  resolveEventRegistration,
 } from "@/lib/events-availability-api";
-import { PORTAL_URL } from "@/lib/site";
+import { EVENTS_PORTAL_URL, PORTAL_URL } from "@/lib/site";
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe("parseEventRegistrationUrl & resolveEventRegistration", () => {
+  it.each([
+    "https://events.embs.ieeecusb.org/cubes-2027",
+    "https://events.embs.ieeecusb.org/cubes-2027/register",
+    "https://events.embs.ieeecusb.org/e/cubes-2027",
+    "https://events.embs.ieeecusb.org/e/cubes-2027/register",
+    "https://events.embs.ieeecusb.org/api/public/events/cubes-2027/availability",
+    "https://portal.embs.ieeecusb.org/e/cubes-2027",
+    "https://portal.embs.ieeecusb.org/e/cubes-2027/register",
+    "https://portal.embs.ieeecusb.org/events/cubes-2027",
+    "https://portal.embs.ieeecusb.org/api/public/events/cubes-2027/availability",
+  ])("extracts portal event slug from %s", (url) => {
+    expect(parseEventRegistrationUrl(url)).toEqual({
+      isPortalEvent: true,
+      slug: "cubes-2027",
+      directUrl: url,
+    });
+  });
+
+  it("treats external http(s) URLs as direct registration links", () => {
+    expect(parseEventRegistrationUrl("https://forms.gle/abc123")).toEqual({
+      isPortalEvent: false,
+      slug: null,
+      directUrl: "https://forms.gle/abc123",
+    });
+  });
+
+  it("rejects empty and non-http(s) URLs", () => {
+    expect(parseEventRegistrationUrl("")).toBeNull();
+    expect(parseEventRegistrationUrl("   ")).toBeNull();
+    expect(parseEventRegistrationUrl(null)).toBeNull();
+    expect(parseEventRegistrationUrl("javascript:alert(1)")).toBeNull();
+  });
+
+  it("falls back to legacy platformEventSlug when registrationUrl is absent", () => {
+    expect(
+      resolveEventRegistration({
+        registrationUrl: null,
+        platformEventSlug: "cubes-2027",
+      })
+    ).toEqual({
+      isPortalEvent: true,
+      slug: "cubes-2027",
+      directUrl: `${EVENTS_PORTAL_URL}/cubes-2027/register`,
+    });
+  });
 });
 
 describe("events-availability-api", () => {
@@ -20,7 +70,9 @@ describe("events-availability-api", () => {
     const result = await fetchPortalEventAvailability("cubes-2027");
     expect(result).not.toBeNull();
     expect(result?.slug).toBe("cubes-2027");
-    expect(result?.registerUrl).toBe(`${PORTAL_URL}/e/cubes-2027/register`);
+    expect(result?.registerUrl).toBe(
+      `${EVENTS_PORTAL_URL}/cubes-2027/register`
+    );
     expect(result?.remainingRegistrations).toBe(
       MOCK_PORTAL_EVENT_AVAILABILITY["cubes-2027"].remainingRegistrations
     );
@@ -45,7 +97,7 @@ describe("events-availability-api", () => {
       maxRegistrations: 300,
       registeredCount: 120,
       remainingRegistrations: 180,
-      registerUrl: `${PORTAL_URL}/e/cubes-live/register`,
+      registerUrl: `${EVENTS_PORTAL_URL}/cubes-live/register`,
       sessions: [],
     };
 

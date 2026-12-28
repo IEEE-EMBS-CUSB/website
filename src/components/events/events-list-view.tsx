@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import { PageHero, type PageBannerConfig } from "@/components/layout/page-hero";
 import type { EventStatus, SanityEventDocument } from "@/lib/events";
+import { isPosterDimensions } from "@/lib/event-media";
 import { cn } from "@/lib/utils";
 
 type FilterOption = "all" | EventStatus;
@@ -117,33 +118,63 @@ export function EventsListView({
             <div className="divide-y divide-border border-y border-border">
               {visibleEvents.map((event) => {
                 const statusMeta = STATUS_LABEL_STYLES[event.status];
+                const isPoster = isPosterDimensions(
+                  event.coverImage.width,
+                  event.coverImage.height
+                );
                 return (
                   <article
                     key={event.id}
                     className="grid grid-cols-1 gap-6 py-8 desktop:grid-cols-12 desktop:items-center desktop:gap-10 desktop:py-10"
                   >
-                    <Link
-                      href={`/events/${event.slug}`}
-                      className="group block overflow-hidden rounded-[8px] bg-[var(--photo-placeholder)] ring-1 ring-inset ring-ieee-navy/8 desktop:col-span-4"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden">
-                        <Image
-                          src={event.coverImage.src}
-                          alt={event.coverImage.alt}
-                          fill
-                          sizes="(max-width: 960px) 100vw, 32vw"
-                          style={
-                            event.coverImage.objectPosition
-                              ? {
-                                  objectPosition:
-                                    event.coverImage.objectPosition,
-                                }
-                              : undefined
-                          }
-                          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                        />
-                      </div>
-                    </Link>
+                    {isPoster ? (
+                      <Link
+                        href={`/events/${event.slug}`}
+                        className="group flex items-center justify-center desktop:col-span-4"
+                      >
+                        <div
+                          data-slot="event-card-media"
+                          data-layout="poster"
+                          className="w-full max-w-[210px] overflow-hidden rounded-[8px] shadow-[0_12px_28px_rgba(15,28,46,0.12)] ring-1 ring-ieee-navy/10"
+                        >
+                          <Image
+                            src={event.coverImage.src}
+                            alt={event.coverImage.alt}
+                            width={event.coverImage.width ?? 819}
+                            height={event.coverImage.height ?? 1024}
+                            sizes="210px"
+                            className="block h-auto max-h-[270px] w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                          />
+                        </div>
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/events/${event.slug}`}
+                        className="group block overflow-hidden rounded-[8px] bg-[var(--photo-placeholder)] ring-1 ring-inset ring-ieee-navy/8 desktop:col-span-4"
+                      >
+                        <div
+                          data-slot="event-card-media"
+                          data-layout="wide"
+                          className="relative aspect-[16/10] w-full overflow-hidden"
+                        >
+                          <Image
+                            src={event.coverImage.src}
+                            alt={event.coverImage.alt}
+                            fill
+                            sizes="(max-width: 960px) 100vw, 32vw"
+                            style={
+                              event.coverImage.objectPosition
+                                ? {
+                                    objectPosition:
+                                      event.coverImage.objectPosition,
+                                  }
+                                : undefined
+                            }
+                            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                          />
+                        </div>
+                      </Link>
+                    )}
 
                     <div className="desktop:col-span-5">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">

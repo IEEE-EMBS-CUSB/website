@@ -1,6 +1,7 @@
 import type { PartnerLogo, SiteSettings } from "@/lib/cms/types";
 
 export const PORTAL_URL = "https://portal.embs.ieeecusb.org";
+export const EVENTS_PORTAL_URL = "https://events.embs.ieeecusb.org";
 
 export const CHAPTER_PARTNER_LOGOS: Record<string, PartnerLogo> = {
   sbme: {

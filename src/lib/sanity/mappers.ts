@@ -19,6 +19,7 @@ import type {
   EventFaqItem,
   EventGalleryPhoto,
   EventHeaderLogo,
+  EventHeroLayout,
   EventHighlightPillar,
   EventSectionBlock,
   EventsPageData,
@@ -289,9 +290,11 @@ export interface RawEventDocument {
   timeLabel?: string | null;
   venue?: string | null;
   locationUrl?: string | null;
+  registrationUrl?: string | null;
   platformEventSlug?: string | null;
   coverImage?: SanityImageField | null;
   headerImage?: SanityImageField | null;
+  heroLayout?: string | null;
   logo?: SanityImageField | null;
   gradientColor?: string | null;
   accentColor?: string | null;
@@ -1408,6 +1411,11 @@ export function mapEventDocument(
     width: 1920,
     quality: 82,
   });
+  const headerDims = getImageDimensions(raw.headerImage);
+  const heroLayout: EventHeroLayout =
+    raw.heroLayout === "poster" || raw.heroLayout === "full-bleed"
+      ? raw.heroLayout
+      : "auto";
   const logoUrl = urlForImage(raw.logo, { width: 420 });
 
   const sections = (raw.sections ?? [])
@@ -1417,6 +1425,7 @@ export function mapEventDocument(
   return {
     id: raw._id || raw.slug.trim(),
     slug: raw.slug.trim(),
+    registrationUrl: raw.registrationUrl?.trim() || null,
     platformEventSlug: raw.platformEventSlug?.trim() || null,
     status,
     title: raw.title.trim(),
@@ -1431,9 +1440,12 @@ export function mapEventDocument(
       headerImageUrl: headerImageUrl ?? coverImage.src,
       headerImageAlt:
         raw.headerImage?.alt?.trim() || coverImage.alt || raw.title.trim(),
+      headerImageWidth: headerDims.width ?? coverImage.width,
+      headerImageHeight: headerDims.height ?? coverImage.height,
       headerImagePosition:
         hotspotToObjectPosition(raw.headerImage?.hotspot) ??
         coverImage.objectPosition,
+      heroLayout,
       logoUrl: logoUrl ?? undefined,
       gradientColor: raw.gradientColor?.trim() || undefined,
       accentColor: raw.accentColor?.trim() || "#ffc627",
@@ -1478,9 +1490,16 @@ export function mapEventsPage(
           ongoingEvent.branding.headerImageUrl ?? ongoingEvent.coverImage.src,
         imageAlt:
           ongoingEvent.branding.headerImageAlt ?? ongoingEvent.coverImage.alt,
+        imageWidth:
+          ongoingEvent.branding.headerImageWidth ??
+          ongoingEvent.coverImage.width,
+        imageHeight:
+          ongoingEvent.branding.headerImageHeight ??
+          ongoingEvent.coverImage.height,
         imagePosition:
           ongoingEvent.branding.headerImagePosition ??
           ongoingEvent.coverImage.objectPosition,
+        layout: ongoingEvent.branding.heroLayout,
         ctaHref: `/events/${ongoingEvent.slug}`,
         ctaLabel: "View ongoing event",
         scrimDirection: "left",

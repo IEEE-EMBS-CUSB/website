@@ -1,11 +1,12 @@
 import {
+  EVENTS_PORTAL_URL,
   PORTAL_URL,
   getSiteSettingsSync,
 } from "@/lib/cms/site-settings-defaults";
 
 const defaultSettings = getSiteSettingsSync();
 
-export { PORTAL_URL, getSiteSettingsSync };
+export { EVENTS_PORTAL_URL, PORTAL_URL, getSiteSettingsSync };
 
 export const NAV_LINKS = defaultSettings.navLinks;
 export const FOOTER_CHAPTER_LINKS = defaultSettings.footerChapterLinks;
