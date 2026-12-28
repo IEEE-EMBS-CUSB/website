@@ -136,8 +136,8 @@ export function ImageStudioInput(props: ObjectInputProps) {
   const assetRef =
     (value as { asset?: { _ref?: string } } | undefined)?.asset?._ref ?? null;
   const originalAssetRef =
-    (value as { originalAsset?: { _ref?: string } } | undefined)?.originalAsset
-      ?._ref ?? null;
+    (value as { originalAssetRef?: string } | undefined)?.originalAssetRef ??
+    null;
   const editedAssetRef =
     (value as { editedAssetRef?: string } | undefined)?.editedAssetRef ?? null;
   const effectiveOriginalRef =
@@ -679,7 +679,7 @@ export function ImageStudioInput(props: ObjectInputProps) {
       onChange([
         set({ _type: "reference", _ref: uploaded._id }, ["asset"]),
         ...(originalRefToKeep
-          ? [set({ _type: "reference", _ref: originalRefToKeep }, ["originalAsset"])]
+          ? [set(originalRefToKeep, ["originalAssetRef"])]
           : []),
         set(uploaded._id, ["editedAssetRef"]),
         unset(["crop"]),

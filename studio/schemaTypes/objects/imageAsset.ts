@@ -28,10 +28,9 @@ export const imageAsset = defineType({
       hidden: ({ path }) => path.includes("helixMoments"),
     }),
     defineField({
-      name: "originalAsset",
-      title: "Original asset (internal)",
-      type: "reference",
-      to: [{ type: "sanity.imageAsset" }],
+      name: "originalAssetRef",
+      title: "Original asset reference (internal)",
+      type: "string",
       hidden: true,
       readOnly: true,
     }),
