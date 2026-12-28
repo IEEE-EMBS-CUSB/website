@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata, Viewport } from "next";
 import {
   Caveat,
@@ -10,6 +11,7 @@ import { HeaderPromoBar } from "@/components/home/header-promo-bar";
 import { DraftModeControls } from "@/components/layout/draft-mode-controls";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { getGaMeasurementId } from "@/lib/analytics";
 import { getSiteSettings } from "@/lib/cms/site-settings";
 import { isDraftModeEnabled } from "@/lib/sanity/client";
 import { getSiteUrl } from "@/lib/site-url";
@@ -115,6 +117,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     settings.headerPromo?.enabled && settings.headerPromo.scope === "sitewide"
       ? settings.headerPromo
       : null;
+  const gaId = getGaMeasurementId({ isDraftMode });
 
   return (
     <html
@@ -139,6 +142,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter settings={settings} />
         {isDraftMode && <DraftModeControls />}
       </body>
+      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }
