@@ -1,8 +1,30 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 
+vi.mock("next/font/google", () => {
+  const font = () => ({ variable: "mock-font" });
+  return {
+    Caveat: font,
+    IBM_Plex_Mono: font,
+    Open_Sans: font,
+    Plus_Jakarta_Sans: font,
+  };
+});
+
+vi.mock("@/components/layout/draft-mode-controls", () => ({
+  DraftModeControls: () => null,
+}));
+
 describe("SEO metadata routes", () => {
+  it("exposes the Google Search Console verification token in root metadata", async () => {
+    const { generateMetadata } = await import("@/app/layout");
+    const metadata = await generateMetadata();
+    expect(metadata.verification).toMatchObject({
+      google: "bT-ZJy1K63-hXrzsqFW3cv3T1N1FKxs2EHR2cmTZ90Y",
+    });
+  });
+
   it("generates robots.txt disallowing /api/ and pointing to sitemap.xml", () => {
     const result = robots();
     expect(result.sitemap).toBe("https://embs.ieeecusb.org/sitemap.xml");

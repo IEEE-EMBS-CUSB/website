@@ -84,6 +84,9 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${title}`,
     },
     description,
+    verification: {
+      google: "bT-ZJy1K63-hXrzsqFW3cv3T1N1FKxs2EHR2cmTZ90Y",
+    },
     openGraph: {
       type: "website",
       locale: "en_US",
