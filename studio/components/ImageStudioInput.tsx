@@ -148,6 +148,7 @@ export function ImageStudioInput(props: ObjectInputProps) {
       ? originalAssetRef
       : null;
 
+  const knownAssetsRef = useRef<Map<string, AssetMeta>>(new Map());
   const [assetMeta, setAssetMeta] = useState<AssetMeta | null>(null);
   const [originalAssetMeta, setOriginalAssetMeta] = useState<AssetMeta | null>(
     null
@@ -198,45 +199,115 @@ export function ImageStudioInput(props: ObjectInputProps) {
 
   useEffect(() => {
     let active = true;
+    let timerId: number | null = null;
     if (!assetRef) {
       setAssetMeta(null);
       return;
     }
-    void client
-      .fetch<AssetMeta | null>(
-        `*[_id == $id][0]{ _id, url, originalFilename, mimeType, metadata { dimensions { width, height } } }`,
-        { id: assetRef }
-      )
-      .then((meta) => {
-        if (active) setAssetMeta(meta);
-      })
-      .catch(() => {
-        if (active) setAssetMeta(null);
-      });
+
+    const cached = knownAssetsRef.current.get(assetRef);
+    if (cached) {
+      setAssetMeta(cached);
+      return;
+    }
+
+    const delays = [400, 1000, 2000];
+    const fetchWithRetry = (attempt: number) => {
+      void client
+        .fetch<AssetMeta | null>(
+          `*[_id == $id][0]{ _id, url, originalFilename, mimeType, metadata { dimensions { width, height } } }`,
+          { id: assetRef }
+        )
+        .then((meta) => {
+          if (!active) return;
+          if (meta?.url) {
+            knownAssetsRef.current.set(meta._id, meta);
+            setAssetMeta(meta);
+            return;
+          }
+          if (attempt < delays.length) {
+            timerId = window.setTimeout(
+              () => fetchWithRetry(attempt + 1),
+              delays[attempt]
+            );
+          } else if (!knownAssetsRef.current.has(assetRef)) {
+            setAssetMeta(null);
+          }
+        })
+        .catch(() => {
+          if (!active) return;
+          if (attempt < delays.length) {
+            timerId = window.setTimeout(
+              () => fetchWithRetry(attempt + 1),
+              delays[attempt]
+            );
+          } else if (!knownAssetsRef.current.has(assetRef)) {
+            setAssetMeta(null);
+          }
+        });
+    };
+
+    fetchWithRetry(0);
     return () => {
       active = false;
+      if (timerId !== null) window.clearTimeout(timerId);
     };
   }, [assetRef, client]);
 
   useEffect(() => {
     let active = true;
+    let timerId: number | null = null;
     if (!effectiveOriginalRef) {
       setOriginalAssetMeta(null);
       return;
     }
-    void client
-      .fetch<AssetMeta | null>(
-        `*[_id == $id][0]{ _id, url, originalFilename, mimeType, metadata { dimensions { width, height } } }`,
-        { id: effectiveOriginalRef }
-      )
-      .then((meta) => {
-        if (active) setOriginalAssetMeta(meta);
-      })
-      .catch(() => {
-        if (active) setOriginalAssetMeta(null);
-      });
+
+    const cached = knownAssetsRef.current.get(effectiveOriginalRef);
+    if (cached) {
+      setOriginalAssetMeta(cached);
+      return;
+    }
+
+    const delays = [400, 1000, 2000];
+    const fetchWithRetry = (attempt: number) => {
+      void client
+        .fetch<AssetMeta | null>(
+          `*[_id == $id][0]{ _id, url, originalFilename, mimeType, metadata { dimensions { width, height } } }`,
+          { id: effectiveOriginalRef }
+        )
+        .then((meta) => {
+          if (!active) return;
+          if (meta?.url) {
+            knownAssetsRef.current.set(meta._id, meta);
+            setOriginalAssetMeta(meta);
+            return;
+          }
+          if (attempt < delays.length) {
+            timerId = window.setTimeout(
+              () => fetchWithRetry(attempt + 1),
+              delays[attempt]
+            );
+          } else if (!knownAssetsRef.current.has(effectiveOriginalRef)) {
+            setOriginalAssetMeta(null);
+          }
+        })
+        .catch(() => {
+          if (!active) return;
+          if (attempt < delays.length) {
+            timerId = window.setTimeout(
+              () => fetchWithRetry(attempt + 1),
+              delays[attempt]
+            );
+          } else if (!knownAssetsRef.current.has(effectiveOriginalRef)) {
+            setOriginalAssetMeta(null);
+          }
+        });
+    };
+
+    fetchWithRetry(0);
     return () => {
       active = false;
+      if (timerId !== null) window.clearTimeout(timerId);
     };
   }, [effectiveOriginalRef, client]);
 
@@ -402,6 +473,12 @@ export function ImageStudioInput(props: ObjectInputProps) {
 
   const handleRevertToOriginalAsset = () => {
     if (!effectiveOriginalRef || readOnly) return;
+    const cachedOrig =
+      knownAssetsRef.current.get(effectiveOriginalRef) ?? originalAssetMeta;
+    if (cachedOrig?.url) {
+      knownAssetsRef.current.set(cachedOrig._id, cachedOrig);
+      setAssetMeta(cachedOrig);
+    }
     onChange([
       set({ _type: "reference", _ref: effectiveOriginalRef }, ["asset"]),
       unset(["editedAssetRef"]),
@@ -644,6 +721,12 @@ export function ImageStudioInput(props: ObjectInputProps) {
         cropRect.width < 0.998 ||
         cropRect.height < 0.998;
       if (!isCropped && effectiveOriginalRef && workingCanvas === originalCanvas) {
+        const cachedOrig =
+          knownAssetsRef.current.get(effectiveOriginalRef) ?? originalAssetMeta;
+        if (cachedOrig?.url) {
+          knownAssetsRef.current.set(cachedOrig._id, cachedOrig);
+          setAssetMeta(cachedOrig);
+        }
         onChange([
           set({ _type: "reference", _ref: effectiveOriginalRef }, ["asset"]),
           unset(["editedAssetRef"]),
@@ -675,7 +758,29 @@ export function ImageStudioInput(props: ObjectInputProps) {
         contentType: mimeType,
       });
 
+      const uploadedMeta: AssetMeta = {
+        _id: uploaded._id,
+        url: uploaded.url,
+        originalFilename: uploaded.originalFilename ?? fileName,
+        mimeType: uploaded.mimeType ?? mimeType,
+        metadata: uploaded.metadata ?? {
+          dimensions: {
+            width: finalCanvas.width,
+            height: finalCanvas.height,
+          },
+        },
+      };
+      knownAssetsRef.current.set(uploaded._id, uploadedMeta);
+
       const originalRefToKeep = effectiveOriginalRef ?? assetRef;
+      if (assetMeta?._id) {
+        knownAssetsRef.current.set(assetMeta._id, assetMeta);
+        if (originalRefToKeep === assetMeta._id) {
+          setOriginalAssetMeta(assetMeta);
+        }
+      }
+
+      setAssetMeta(uploadedMeta);
       onChange([
         set({ _type: "reference", _ref: uploaded._id }, ["asset"]),
         ...(originalRefToKeep
@@ -706,7 +811,7 @@ export function ImageStudioInput(props: ObjectInputProps) {
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       <div onClickCapture={handleDefaultClickCapture}>{renderDefault(props)}</div>
 
-      {assetMeta?.url && (
+      {Boolean(assetRef) && (
         <div
           style={{
             display: "flex",
@@ -731,6 +836,7 @@ export function ImageStudioInput(props: ObjectInputProps) {
               {!readOnly && (
                 <button
                   type="button"
+                  disabled={!assetMeta?.url}
                   onClick={() => void openEditor()}
                   style={{
                     display: "inline-flex",
@@ -744,7 +850,8 @@ export function ImageStudioInput(props: ObjectInputProps) {
                     color: "#ffffff",
                     fontSize: 12,
                     fontWeight: 600,
-                    cursor: "pointer",
+                    opacity: assetMeta?.url ? 1 : 0.6,
+                    cursor: assetMeta?.url ? "pointer" : "wait",
                   }}
                 >
                   <Crop size={14} />
@@ -811,7 +918,7 @@ export function ImageStudioInput(props: ObjectInputProps) {
             )}
           </div>
 
-          {quickPreview !== "none" && (
+          {quickPreview !== "none" && assetMeta?.url && (
             <div
               style={{
                 display: "flex",
